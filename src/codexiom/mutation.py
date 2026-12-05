@@ -6,6 +6,7 @@ Docker image and never modify the accepted solution.
 """
 from __future__ import annotations
 import ast
+import json
 from pathlib import Path
 import shutil
 from .builder import patch_text, write_json
@@ -26,6 +27,8 @@ class NegateIf(ast.NodeTransformer):
 
 
 def alternatives(repo: Path, changes: dict[str, str], symbols: list[str], limit: int):
+    if limit <= 0:
+        return
     count = 0
     for path, source in sorted(changes.items()):
         tree = ast.parse(source)
@@ -55,8 +58,24 @@ def alternatives(repo: Path, changes: dict[str, str], symbols: list[str], limit:
                     return
 
 
+def classify(feature: dict, regression: dict, feature_ids: set[str], regression_ids: set[str]) -> str:
+    """Only count executable mutations against the complete calibrated suites."""
+    f, r = feature.get("outcomes", {}), regression.get("outcomes", {})
+    if (not feature_ids or set(f) != feature_ids or not regression_ids
+            or not regression_ids <= {key for key, value in r.items() if value == "pass"}
+            or feature.get("collection_errors") or regression.get("collection_errors")
+            or not set(f.values()) <= {"pass", "fail"}
+            or feature.get("exit_code") != (1 if "fail" in f.values() else 0)
+            or regression.get("exit_code") != 0
+            or not set(r.values()) <= {"pass", "skip", "xfail"}):
+        return "invalid"
+    return "killed" if "fail" in f.values() else "survived"
+
+
 def evaluate(repo: Path, task: Path, image: str, changes: dict, symbols: list[str], out: Path, limit: int) -> dict:
     out.mkdir(parents=True, exist_ok=True)
+    feature_ids = set(json.loads((task / "tests/fail_to_pass.json").read_text()))
+    regression_ids = set(json.loads((task / "tests/pass_to_pass.json").read_text()))
     records = []
     for index, (name, mutant) in enumerate(alternatives(repo, changes, symbols, limit), 1):
         folder = out / f"mutant-{index:02d}"
@@ -67,11 +86,7 @@ def evaluate(repo: Path, task: Path, image: str, changes: dict, symbols: list[st
         try:
             feature, regression = docker_suite(task, image, folder / "run", solution)
             f = feature.get("outcomes", {})
-            r = regression.get("outcomes", {})
-            if not f or feature.get("collection_errors") or regression.get("collection_errors") or not set(f.values()) <= {"pass", "fail"} or regression.get("exit_code") != 0 or not set(r.values()) <= {"pass", "skip", "xfail"}:
-                status = "invalid"
-            else:
-                status = "killed" if "fail" in f.values() else "survived"
+            status = classify(feature, regression, feature_ids, regression_ids)
             records.append({"name": name, "status": status, "feature_failed": sum(v == "fail" for v in f.values())})
         except Exception as exc:
             records.append({"name": name, "status": "invalid", "reason": str(exc)})

@@ -21,6 +21,7 @@ def main(argv=None) -> int:
     gen.add_argument("--seed", type=int, default=42)
     gen.add_argument("--provider", choices=["rules", "ollama", "openai"], default="rules")
     gen.add_argument("--model")
+    gen.add_argument("--grammar", choices=["types", "multi-module"], default="types", help="Finite rules grammar; types preserves Phase 2 generation")
     gen.add_argument("--max-candidates", type=int, default=15)
     gen.add_argument("--run-id")
     gen.add_argument("--draft-only", action="store_true", help="Build unvalidated draft packages only; no accepted tasks")
@@ -55,7 +56,7 @@ def main(argv=None) -> int:
             if not 1 <= args.count <= 25 or not 1 <= args.max_candidates <= 100 or not 0 <= args.mutants <= 5:
                 raise ValueError("Use count 1-25, max-candidates 1-100 and mutants 0-5")
             manifest, out = pipeline.generate(root, count=args.count, seed=args.seed, provider=args.provider, model=args.model,
-                max_candidates=args.max_candidates, draft_only=args.draft_only, run_id=args.run_id, mutants=args.mutants)
+                max_candidates=args.max_candidates, draft_only=args.draft_only, run_id=args.run_id, mutants=args.mutants, grammar=args.grammar)
             print(f"\nAccepted: {len(manifest['accepted'])}/{args.count}; rejected: {len(manifest['rejected'])}; drafts: {len(manifest['drafts'])}")
             print(f"Report: {out / 'validation_summary.md'}\nManifest: {out / 'dataset_manifest.json'}")
             return 0 if manifest["complete"] or manifest["draft_complete"] else 1

@@ -7,7 +7,7 @@ import random
 import re
 import shutil
 from pathlib import Path
-from . import repository, rules, cases
+from . import repository, rules, cases, features
 from .builder import package, slug, write_json, checksum
 from .providers import ModelProvider, ProviderError, live_candidate
 from . import validator
@@ -27,7 +27,9 @@ def offline_candidate(spec: rules.Spec, repo: Path, seed: int) -> dict:
 
 
 def spec_record(candidate: dict) -> dict:
-    return {k: candidate[k] for k in ("symbol", "symbols", "title", "families", "specification", "provider", "model", "seed")}
+    record = {k: candidate[k] for k in ("symbol", "symbols", "title", "families", "specification", "provider", "model", "seed")}
+    record.update({k: candidate[k] for k in ("modules", "category", "complexity") if k in candidate})
+    return record
 
 
 def check_diversity(candidate: dict, accepted: list[dict], count: int) -> None:
@@ -37,6 +39,11 @@ def check_diversity(candidate: dict, accepted: list[dict], count: int) -> None:
             raise ValueError("Duplicate public API")
         if count <= 5 and candidate["provider"] == "rules" and set(candidate["families"]) & set(prior["families"]):
             raise ValueError("Duplicate rule family in the five-task dataset")
+        if count <= 5 and candidate.get("modules") and prior.get("modules"):
+            if set(candidate["modules"]) & set(prior["modules"]):
+                raise ValueError("Duplicate target module in the multi-module dataset")
+            if candidate.get("category") == prior.get("category"):
+                raise ValueError("Duplicate behavioral category in the multi-module dataset")
         if candidate["provider"] != "rules":
             a = set(re.findall(r"\w+", json.dumps(candidate["specification"].get("requirements", [])).lower()))
             b = set(re.findall(r"\w+", json.dumps(prior["specification"].get("requirements", [])).lower()))
@@ -54,11 +61,15 @@ def report_markdown(manifest: dict) -> str:
         text.append(f"| {row['symbol']} | {', '.join(row['families'])} | {v['nop']['reward']} | {v['oracle']['reward']} | {v['oracle']['feature_passed']}/{v['oracle']['feature_total']} | {v['oracle']['regression_required']} |")
     if manifest["rejected"]:
         text += ["", "## Rejected candidates", ""] + [f"- {row['candidate']}: {row['reason']}" for row in manifest["rejected"]]
-    text += ["", "## Limitations", "", "The upstream default suite excludes stress tests. Exact-symbol novelty checks do not prove semantic novelty; review the generated features against current upstream documentation. Rule mode synthesizes Click parameter types from a finite composable grammar; it is not a live LLM. Live mode requires authorized model access. Each accepted row must have genuine Harbor and verifier evidence. Drafts are not accepted tasks.", ""]
+    text += ["", "## Limitations", "", "The upstream default suite excludes stress tests. Exact-symbol novelty checks do not prove semantic novelty. Multi-module specifications include baseline overlap reviews. Rule mode uses finite feature grammars; it is not a live LLM. Live mode requires authorized model access. Each accepted row must have genuine Harbor and verifier evidence. Drafts are not accepted tasks.", ""]
     return "\n".join(text)
 
 
-def generate(root: Path, *, count: int, seed: int, provider: str, model: str | None, max_candidates: int, draft_only: bool, run_id: str | None, mutants: int = 0) -> tuple[dict, Path]:
+def generate(root: Path, *, count: int, seed: int, provider: str, model: str | None, max_candidates: int, draft_only: bool, run_id: str | None, mutants: int = 0, grammar: str = "types") -> tuple[dict, Path]:
+    if grammar not in {"types", "multi-module"}:
+        raise ValueError("Unknown rule grammar")
+    if provider != "rules" and grammar != "types":
+        raise ValueError("--grammar applies only to the rules provider")
     root = root.resolve()
     repo = root / "repositories/click"
     repository.verify(repo)
@@ -82,12 +93,13 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
     write_json(evidence / "repository_analysis.json", context)
     manifest = {"run_id": run_id, "repository": repository.REPOSITORY, "base_commit": repository.BASE,
                 "baseline_archive_sha256": archive_hash, "provider": provider, "model": engine.model if engine else None,
-                "seed": seed, "requested": count, "accepted": [], "rejected": [], "drafts": [], "complete": False}
+                "seed": seed, "grammar": grammar, "requested": count, "accepted": [], "rejected": [], "drafts": [], "complete": False}
     def save():
         write_json(evidence / "dataset_manifest.json", manifest)
         (evidence / "validation_summary.md").write_text(report_markdown(manifest))
     save()
-    rule_specs = rules.discover(context, seed) if engine is None else []
+    discover = features.discover if grammar == "multi-module" else rules.discover
+    rule_specs = discover(context, seed) if engine is None else []
     limit = min(max_candidates, len(rule_specs)) if engine is None else max_candidates
     image = "codexiom-factory:" + archive_hash[:16]
     built = False
@@ -102,7 +114,8 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
             if engine:
                 candidate = live_candidate(engine, repo, context, seed, index, prior_specs)
             else:
-                candidate = offline_candidate(rule_specs[index], repo, seed + index)
+                emit = features.candidate if grammar == "multi-module" else offline_candidate
+                candidate = emit(rule_specs[index], repo, seed + index)
             record = spec_record(candidate)
             prior_specs.append({"title": record["title"], "families": record["families"], "symbols": record["symbols"]})
             write_json(candidate_dir / "specification.json", record)
