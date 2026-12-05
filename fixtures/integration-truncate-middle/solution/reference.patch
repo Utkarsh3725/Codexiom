@@ -1,0 +1,37 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..d8f2ed8 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -237,6 +237,32 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++def truncate_middle(text: str, max_length: int) -> str:
++    """Shorten ``text`` to at most ``max_length`` characters.
++
++    If ``text`` already fits, it is returned unchanged. Otherwise the middle
++    is replaced by ``"..."`` so that the result is exactly ``max_length``
++    characters long and keeps as much of the start and end as possible. When
++    the number of kept characters is odd, the extra character goes to the start.
++
++    :param text: The string to shorten.
++    :param max_length: The maximum length of the result. Must be at least 3.
++    :raises ValueError: If ``max_length`` is less than 3.
++
++    .. versionadded:: 8.5.2
++    """
++    if max_length < 3:
++        raise ValueError("max_length must be at least 3")
++
++    if len(text) <= max_length:
++        return text
++
++    keep = max_length - 3
++    head = (keep + 1) // 2
++    tail = keep // 2
++    return f"{text[:head]}...{text[len(text) - tail :]}"
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,

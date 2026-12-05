@@ -1,0 +1,16 @@
+[
+  "test_feature.py::test_empty_text_is_unchanged_for_valid_max_length",
+  "test_feature.py::test_even_kept_count_example",
+  "test_feature.py::test_five_kept_characters_split_three_and_two",
+  "test_feature.py::test_function_is_public_in_click_utils",
+  "test_feature.py::test_length_four_keeps_one_leading_character",
+  "test_feature.py::test_max_length_below_three_raises_even_for_short_text",
+  "test_feature.py::test_max_length_below_three_raises_value_error",
+  "test_feature.py::test_minimum_length_returns_only_ellipsis",
+  "test_feature.py::test_negative_max_length_raises_value_error",
+  "test_feature.py::test_non_ascii_counts_code_points",
+  "test_feature.py::test_odd_extra_character_goes_to_leading_part",
+  "test_feature.py::test_result_is_exactly_max_length_when_truncated",
+  "test_feature.py::test_short_text_is_returned_unchanged",
+  "test_feature.py::test_text_equal_to_max_length_is_unchanged"
+]
