@@ -1,0 +1,111 @@
+{
+  "symbol": "TextCanonical",
+  "symbols": [
+    "TextCanonical"
+  ],
+  "title": "Add TextCanonical public parameter type",
+  "families": [
+    "normalization"
+  ],
+  "specification": {
+    "symbol": "TextCanonical",
+    "keys": [
+      "canonical"
+    ],
+    "base": "STRING",
+    "output": "str",
+    "requirements": [
+      "Optionally strip surrounding whitespace, then optionally apply Unicode casefolding, then apply Unicode normalization.",
+      "Support NFC, NFD, NFKC and NFKD. Any other form raises ValueError at construction.",
+      "Return the transformed text, rather than only checking it."
+    ],
+    "examples": [
+      [
+        {},
+        " plain ",
+        " plain ",
+        true
+      ],
+      [
+        {
+          "form": "NFC"
+        },
+        " x ",
+        " x ",
+        true
+      ],
+      [
+        {
+          "form": "NFKC",
+          "strip": true,
+          "casefold": true
+        },
+        "é",
+        "é",
+        true
+      ],
+      [
+        {
+          "form": "NFD"
+        },
+        "é",
+        "é",
+        true
+      ],
+      [
+        {
+          "form": "NFKD"
+        },
+        " plain ",
+        " plain ",
+        true
+      ],
+      [
+        {
+          "form": "NFC"
+        },
+        " plain ",
+        " plain ",
+        true
+      ],
+      [
+        {
+          "form": "NFC"
+        },
+        "",
+        "",
+        true
+      ],
+      [
+        {
+          "form": "NFKC",
+          "strip": true,
+          "casefold": true
+        },
+        "  Straße  ",
+        "strasse",
+        true
+      ],
+      [
+        {
+          "form": "NFKD"
+        },
+        "",
+        "",
+        true
+      ],
+      [
+        {
+          "form": "NFC"
+        },
+        "  ＡＢＣ  ",
+        "  ＡＢＣ  ",
+        true
+      ]
+    ],
+    "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 45
+}

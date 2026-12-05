@@ -1,0 +1,76 @@
+{
+  "symbol": "FloatFinite",
+  "symbols": [
+    "FloatFinite"
+  ],
+  "title": "Add FloatFinite public parameter type",
+  "families": [
+    "finite-number"
+  ],
+  "specification": {
+    "symbol": "FloatFinite",
+    "keys": [
+      "finite"
+    ],
+    "base": "FLOAT",
+    "output": "float",
+    "requirements": [
+      "Convert using FLOAT and reject positive infinity, negative infinity and NaN, including their string representations.",
+      "Accept finite values, including zero, negative numbers and scientific notation."
+    ],
+    "examples": [
+      [
+        {},
+        "0",
+        0.0,
+        true
+      ],
+      [
+        {},
+        "-Infinity",
+        null,
+        false
+      ],
+      [
+        {},
+        "-1.5",
+        -1.5,
+        true
+      ],
+      [
+        {},
+        "not-a-number",
+        null,
+        false
+      ],
+      [
+        {},
+        "1e3",
+        1000.0,
+        true
+      ],
+      [
+        {},
+        2.5,
+        2.5,
+        true
+      ],
+      [
+        {},
+        "inf",
+        null,
+        false
+      ],
+      [
+        {},
+        "nan",
+        null,
+        false
+      ]
+    ],
+    "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 44
+}

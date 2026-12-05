@@ -1,0 +1,35 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,4 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++from .utils import echo_records as echo_records
+diff --git a/src/click/utils.py b/src/click/utils.py
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -674,3 +674,23 @@
+         return globals()[f"_{name}"]
+ 
+     raise AttributeError(name)
++
++def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
++    """Echo string records with optional prefixes and numbering; return their count."""
++    if not isinstance(prefix, str):
++        raise TypeError('prefix must be a string')
++    if not isinstance(start, int) or isinstance(start, bool):
++        raise ValueError('start must be an integer')
++    count = 0
++    for record in records:
++        if not isinstance(record, str):
++            raise TypeError('records must contain strings')
++        if skip_empty and record == '':
++            continue
++        label = prefix
++        if not numbered:
++            label += str(start + count) + ': '
++        echo(label + record, file=file, err=err, color=color)
++        count += 1
++    return count
++

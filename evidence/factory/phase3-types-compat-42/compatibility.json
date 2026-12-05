@@ -1,0 +1,10 @@
+{
+  "original_run": "20261205T203905467864Z",
+  "draft_run": "phase3-types-compat-42",
+  "identical_non_calibrated_package_files": 65,
+  "exclusions": [
+    "tests/fail_to_pass.json",
+    "tests/pass_to_pass.json"
+  ],
+  "reason": "Draft manifests are empty until actual Docker calibration."
+}

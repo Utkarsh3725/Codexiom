@@ -1,0 +1,99 @@
+{
+  "accepted": true,
+  "sha256": "87a9f004e407e56c7ce296e6b2e203afc33fba34ff8b5742c56cbc5d76c8eb72",
+  "duration_sec": 24.06,
+  "nop": {
+    "reward": 0.0,
+    "feature_total": 14,
+    "feature_passed": 0,
+    "regression_required": 2434,
+    "regression_outcomes": {
+      "pass": 2434,
+      "xfail": 1,
+      "skip": 24
+    },
+    "network": {
+      "schema": 2,
+      "isolated": true,
+      "interfaces": [
+        "lo",
+        "tunl0",
+        "gre0",
+        "gretap0",
+        "erspan0",
+        "ip_vti0",
+        "ip6_vti0",
+        "sit0",
+        "ip6tnl0",
+        "ip6gre0"
+      ],
+      "interface_flags": {
+        "lo": 9,
+        "tunl0": 128,
+        "gre0": 128,
+        "gretap0": 4098,
+        "erspan0": 4098,
+        "ip_vti0": 128,
+        "ip6_vti0": 128,
+        "sit0": 128,
+        "ip6tnl0": 128,
+        "ip6gre0": 128
+      },
+      "ipv4_route_interfaces": [],
+      "ipv6_route_interfaces": [
+        "lo",
+        "lo",
+        "lo"
+      ]
+    },
+    "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-03/harbor/nop/2026-12-06__02-54-15/result.json",
+    "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-03/harbor/nop/2026-12-06__02-54-15/echo-records__smsNkQG/verifier/result.json"
+  },
+  "oracle": {
+    "reward": 1.0,
+    "feature_total": 14,
+    "feature_passed": 14,
+    "regression_required": 2434,
+    "regression_outcomes": {
+      "pass": 2434,
+      "xfail": 1,
+      "skip": 24
+    },
+    "network": {
+      "schema": 2,
+      "isolated": true,
+      "interfaces": [
+        "lo",
+        "tunl0",
+        "gre0",
+        "gretap0",
+        "erspan0",
+        "ip_vti0",
+        "ip6_vti0",
+        "sit0",
+        "ip6tnl0",
+        "ip6gre0"
+      ],
+      "interface_flags": {
+        "lo": 9,
+        "tunl0": 128,
+        "gre0": 128,
+        "gretap0": 4098,
+        "erspan0": 4098,
+        "ip_vti0": 128,
+        "ip6_vti0": 128,
+        "sit0": 128,
+        "ip6tnl0": 128,
+        "ip6gre0": 128
+      },
+      "ipv4_route_interfaces": [],
+      "ipv6_route_interfaces": [
+        "lo",
+        "lo",
+        "lo"
+      ]
+    },
+    "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-03/harbor/oracle/2026-12-06__02-54-27/result.json",
+    "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-03/harbor/oracle/2026-12-06__02-54-27/echo-records__YB8bhKm/verifier/result.json"
+  }
+}

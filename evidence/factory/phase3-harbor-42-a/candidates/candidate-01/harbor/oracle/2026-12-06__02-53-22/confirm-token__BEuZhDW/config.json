@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-a/confirm-token"
+    },
+    "trial_name": "confirm-token__BEuZhDW",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-01/harbor/oracle/2026-12-06__02-53-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "38d1b482-a022-41c7-b1c1-3beedf5ea216"
+}

@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__02-58-45",
+    "jobs_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-b/candidates/candidate-04/harbor/oracle",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-b/prefix-group"
+        }
+    ]
+}

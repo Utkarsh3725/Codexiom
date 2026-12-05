@@ -1,0 +1,843 @@
+{
+  "run_id": "phase3-types-compat-42",
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_archive_sha256": "5759183edc76aef412ff0ac6c71c7ae5491df523d96fff7e190d1c8c0dceb34e",
+  "provider": "rules",
+  "model": null,
+  "seed": 42,
+  "grammar": "types",
+  "requested": 5,
+  "accepted": [],
+  "rejected": [],
+  "drafts": [
+    {
+      "symbol": "DelimitedText",
+      "symbols": [
+        "DelimitedText"
+      ],
+      "title": "Add DelimitedText public parameter type",
+      "families": [
+        "collection"
+      ],
+      "specification": {
+        "symbol": "DelimitedText",
+        "keys": [
+          "split_text"
+        ],
+        "base": "STRING",
+        "output": "tuple[str, ...]",
+        "requirements": [
+          "Split converted text on the exact nonempty separator; strip surrounding whitespace from each item.",
+          "Reject empty items, including empty input and leading or trailing separators.",
+          "Return a tuple of strings in input order. With unique true, reject duplicate stripped values.",
+          "Invalid separators raise ValueError at construction."
+        ],
+        "examples": [
+          [
+            {},
+            "x::",
+            [
+              "x::"
+            ],
+            true
+          ],
+          [
+            {},
+            "a, ,b",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "x::",
+            [
+              "x::"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "a,",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "a,",
+            [
+              "a,"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "a, a",
+            [
+              "a, a"
+            ],
+            true
+          ],
+          [
+            {},
+            "solo",
+            [
+              "solo"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "  a , β ",
+            [
+              "a",
+              "β"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "solo",
+            [
+              "solo"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "a,b",
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "solo",
+            [
+              "solo"
+            ],
+            true
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "x::y::x",
+            [
+              "x",
+              "y",
+              "x"
+            ],
+            true
+          ],
+          [
+            {},
+            "",
+            null,
+            false
+          ],
+          [
+            {},
+            "a,",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "a, ,b",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": ",",
+              "unique": true
+            },
+            "a, a",
+            null,
+            false
+          ],
+          [
+            {
+              "separator": "::",
+              "unique": false
+            },
+            "x::",
+            null,
+            false
+          ]
+        ],
+        "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 42,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-types-compat-42/01-delimited-text",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "DelimitedText"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "IntMultiple",
+      "symbols": [
+        "IntMultiple"
+      ],
+      "title": "Add IntMultiple public parameter type",
+      "families": [
+        "divisibility"
+      ],
+      "specification": {
+        "symbol": "IntMultiple",
+        "keys": [
+          "multiple"
+        ],
+        "base": "INT",
+        "output": "int",
+        "requirements": [
+          "Convert using Click's existing INT converter and accept only exact integer multiples of divisor, including zero and negative multiples.",
+          "Raise ValueError at construction unless divisor is a positive integer."
+        ],
+        "examples": [
+          [
+            {},
+            "0",
+            0,
+            true
+          ],
+          [
+            {},
+            "-1",
+            null,
+            false
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            3,
+            3,
+            true
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            "abc",
+            null,
+            false
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            "0",
+            0,
+            true
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            "abc",
+            null,
+            false
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            "-3",
+            -3,
+            true
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            "9",
+            9,
+            true
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            "-3",
+            -3,
+            true
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            3,
+            3,
+            true
+          ],
+          [
+            {
+              "divisor": 1
+            },
+            "4",
+            4,
+            true
+          ],
+          [
+            {},
+            "4",
+            4,
+            true
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            "9",
+            9,
+            true
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            "-1",
+            null,
+            false
+          ],
+          [
+            {},
+            "abc",
+            null,
+            false
+          ],
+          [
+            {},
+            "3",
+            null,
+            false
+          ],
+          [
+            {},
+            "-3",
+            null,
+            false
+          ],
+          [
+            {},
+            "9",
+            null,
+            false
+          ],
+          [
+            {
+              "divisor": 3
+            },
+            "4",
+            null,
+            false
+          ],
+          [
+            {},
+            3,
+            null,
+            false
+          ]
+        ],
+        "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 43,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-types-compat-42/02-int-multiple",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "IntMultiple"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "FloatFinite",
+      "symbols": [
+        "FloatFinite"
+      ],
+      "title": "Add FloatFinite public parameter type",
+      "families": [
+        "finite-number"
+      ],
+      "specification": {
+        "symbol": "FloatFinite",
+        "keys": [
+          "finite"
+        ],
+        "base": "FLOAT",
+        "output": "float",
+        "requirements": [
+          "Convert using FLOAT and reject positive infinity, negative infinity and NaN, including their string representations.",
+          "Accept finite values, including zero, negative numbers and scientific notation."
+        ],
+        "examples": [
+          [
+            {},
+            "0",
+            0.0,
+            true
+          ],
+          [
+            {},
+            "-Infinity",
+            null,
+            false
+          ],
+          [
+            {},
+            "-1.5",
+            -1.5,
+            true
+          ],
+          [
+            {},
+            "not-a-number",
+            null,
+            false
+          ],
+          [
+            {},
+            "1e3",
+            1000.0,
+            true
+          ],
+          [
+            {},
+            2.5,
+            2.5,
+            true
+          ],
+          [
+            {},
+            "inf",
+            null,
+            false
+          ],
+          [
+            {},
+            "nan",
+            null,
+            false
+          ]
+        ],
+        "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 44,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-types-compat-42/03-float-finite",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "FloatFinite"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "TextCanonical",
+      "symbols": [
+        "TextCanonical"
+      ],
+      "title": "Add TextCanonical public parameter type",
+      "families": [
+        "normalization"
+      ],
+      "specification": {
+        "symbol": "TextCanonical",
+        "keys": [
+          "canonical"
+        ],
+        "base": "STRING",
+        "output": "str",
+        "requirements": [
+          "Optionally strip surrounding whitespace, then optionally apply Unicode casefolding, then apply Unicode normalization.",
+          "Support NFC, NFD, NFKC and NFKD. Any other form raises ValueError at construction.",
+          "Return the transformed text, rather than only checking it."
+        ],
+        "examples": [
+          [
+            {},
+            " plain ",
+            " plain ",
+            true
+          ],
+          [
+            {
+              "form": "NFC"
+            },
+            " x ",
+            " x ",
+            true
+          ],
+          [
+            {
+              "form": "NFKC",
+              "strip": true,
+              "casefold": true
+            },
+            "é",
+            "é",
+            true
+          ],
+          [
+            {
+              "form": "NFD"
+            },
+            "é",
+            "é",
+            true
+          ],
+          [
+            {
+              "form": "NFKD"
+            },
+            " plain ",
+            " plain ",
+            true
+          ],
+          [
+            {
+              "form": "NFC"
+            },
+            " plain ",
+            " plain ",
+            true
+          ],
+          [
+            {
+              "form": "NFC"
+            },
+            "",
+            "",
+            true
+          ],
+          [
+            {
+              "form": "NFKC",
+              "strip": true,
+              "casefold": true
+            },
+            "  Straße  ",
+            "strasse",
+            true
+          ],
+          [
+            {
+              "form": "NFKD"
+            },
+            "",
+            "",
+            true
+          ],
+          [
+            {
+              "form": "NFC"
+            },
+            "  ＡＢＣ  ",
+            "  ＡＢＣ  ",
+            true
+          ]
+        ],
+        "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 45,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-types-compat-42/04-text-canonical",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "TextCanonical"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "IntExcluded",
+      "symbols": [
+        "IntExcluded"
+      ],
+      "title": "Add IntExcluded public parameter type",
+      "families": [
+        "exclusion"
+      ],
+      "specification": {
+        "symbol": "IntExcluded",
+        "keys": [
+          "exclude"
+        ],
+        "base": "INT",
+        "output": "int",
+        "requirements": [
+          "Convert using INT and reject only explicitly excluded integer values; all other valid integers are accepted.",
+          "Snapshot the excluded iterable at construction. Empty exclusions are allowed. Non-integer entries raise ValueError."
+        ],
+        "examples": [
+          [
+            {},
+            "-3",
+            -3,
+            true
+          ],
+          [
+            {},
+            "abc",
+            null,
+            false
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "4",
+            4,
+            true
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            3,
+            null,
+            false
+          ],
+          [
+            {
+              "excluded": []
+            },
+            "-3",
+            -3,
+            true
+          ],
+          [
+            {
+              "excluded": []
+            },
+            "abc",
+            null,
+            false
+          ],
+          [
+            {},
+            3,
+            3,
+            true
+          ],
+          [
+            {},
+            "01",
+            1,
+            true
+          ],
+          [
+            {
+              "excluded": []
+            },
+            "01",
+            1,
+            true
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "-1",
+            -1,
+            true
+          ],
+          [
+            {
+              "excluded": []
+            },
+            3,
+            3,
+            true
+          ],
+          [
+            {},
+            "4",
+            4,
+            true
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "01",
+            1,
+            true
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "abc",
+            null,
+            false
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "3",
+            null,
+            false
+          ],
+          [
+            {},
+            "0",
+            null,
+            false
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "0",
+            null,
+            false
+          ],
+          [
+            {
+              "excluded": [
+                0,
+                3,
+                -3
+              ]
+            },
+            "-3",
+            null,
+            false
+          ]
+        ],
+        "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 46,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-types-compat-42/05-int-excluded",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "IntExcluded"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    }
+  ],
+  "complete": false,
+  "draft_complete": true
+}

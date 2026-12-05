@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-b/prefix-group"
+    },
+    "trial_name": "prefix-group__mfNqPkb",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-b/candidates/candidate-04/harbor/oracle/2026-12-06__02-58-45",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a432e466-338f-4485-bffb-75039561f5f5"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-0/confirm-token"
+    },
+    "trial_name": "confirm-token__Rb78Jtz",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-05/harbor/nop/2026-12-06__03-02-33",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "81496cb8-2255-4099-aad0-d344341185b6"
+}

@@ -1,0 +1,5 @@
+{
+  "candidate": "PrefixGroup",
+  "reason": "Duplicate public API",
+  "evidence": "evidence/factory/phase3-harbor-42-a/candidates/candidate-07"
+}

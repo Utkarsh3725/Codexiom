@@ -1,0 +1,28 @@
+Command: /Users/utkarsharya/Desktop/Codexiom/.venv/bin/harbor run -p /Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-a/list-formatter -a oracle -k 1 -n 1 -o /Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-10/harbor/oracle --no-delete -y
+
+  1/1 Mean: 0.929 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.929 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Reward             ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ 0.9285714285714286 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 9s
+Results written to 
+/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidat
+es/candidate-10/harbor/oracle/2026-12-06__02-56-04/result.json
+Inspect results by running `harbor view 
+/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidat
+es/candidate-10/harbor/oracle`
+Share results by running `harbor upload 
+/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidat
+es/candidate-10/harbor/oracle/2026-12-06__02-56-04`
+

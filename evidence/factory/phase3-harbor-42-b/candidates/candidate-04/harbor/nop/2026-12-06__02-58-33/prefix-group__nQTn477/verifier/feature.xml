@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="16" skipped="0" tests="16" time="0.297" timestamp="2026-12-05T21:28:37.096221+00:00" hostname="253cf84b7332"><testcase classname="test_feature" name="test_public_export" time="0.000"><failure message="AttributeError: PrefixGroup">def test_public_export():
+&gt;       assert api() is getattr(click, 'PrefixGroup')
+               ^^^^^
+
+/tests/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[star-start]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'star', want = 'start'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[stop-stop]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'stop', want = 'stop'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[secret-secret]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'secret', want = 'secret'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[se-None]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'se', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[missing-None]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'missing', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_lookup[STAR-None]" time="0.000"><failure message="AttributeError: PrefixGroup">token = 'STAR', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_default_minimum" time="0.000"><failure message="AttributeError: PrefixGroup">def test_default_minimum():
+&gt;       root = api()("tool")
+               ^^^^^
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_ambiguity_and_resilient_parsing" time="0.000"><failure message="AttributeError: PrefixGroup">def test_ambiguity_and_resilient_parsing():
+&gt;       root = group()
+               ^^^^^^^
+
+/tests/test_feature.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_exact_wins_and_dynamic_registry" time="0.000"><failure message="AttributeError: PrefixGroup">def test_exact_wins_and_dynamic_registry():
+&gt;       root = group(min_prefix=10)
+               ^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in group
+    cls = api()
+          ^^^^^
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_decorator_options_help_and_completion" time="0.000"><failure message="AttributeError: PrefixGroup">def test_decorator_options_help_and_completion():
+&gt;       @click.group(cls=api())
+                         ^^^^^
+
+/tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[0]" time="0.000"><failure message="AttributeError: PrefixGroup">value = 0
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+&gt;       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[-1]" time="0.000"><failure message="AttributeError: PrefixGroup">value = -1
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+&gt;       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[True]" time="0.000"><failure message="AttributeError: PrefixGroup">value = True
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+&gt;       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[1.5]" time="0.000"><failure message="AttributeError: PrefixGroup">value = 1.5
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+&gt;       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[2]" time="0.000"><failure message="AttributeError: PrefixGroup">value = '2'
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+&gt;       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.core, 'PrefixGroup')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'PrefixGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: PrefixGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,172 @@
+{
+  "symbol": "IntMultiple",
+  "symbols": [
+    "IntMultiple"
+  ],
+  "title": "Add IntMultiple public parameter type",
+  "families": [
+    "divisibility"
+  ],
+  "specification": {
+    "symbol": "IntMultiple",
+    "keys": [
+      "multiple"
+    ],
+    "base": "INT",
+    "output": "int",
+    "requirements": [
+      "Convert using Click's existing INT converter and accept only exact integer multiples of divisor, including zero and negative multiples.",
+      "Raise ValueError at construction unless divisor is a positive integer."
+    ],
+    "examples": [
+      [
+        {},
+        "0",
+        0,
+        true
+      ],
+      [
+        {},
+        "-1",
+        null,
+        false
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        3,
+        3,
+        true
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        "abc",
+        null,
+        false
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        "0",
+        0,
+        true
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        "abc",
+        null,
+        false
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        "-3",
+        -3,
+        true
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        "9",
+        9,
+        true
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        "-3",
+        -3,
+        true
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        3,
+        3,
+        true
+      ],
+      [
+        {
+          "divisor": 1
+        },
+        "4",
+        4,
+        true
+      ],
+      [
+        {},
+        "4",
+        4,
+        true
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        "9",
+        9,
+        true
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        "-1",
+        null,
+        false
+      ],
+      [
+        {},
+        "abc",
+        null,
+        false
+      ],
+      [
+        {},
+        "3",
+        null,
+        false
+      ],
+      [
+        {},
+        "-3",
+        null,
+        false
+      ],
+      [
+        {},
+        "9",
+        null,
+        false
+      ],
+      [
+        {
+          "divisor": 3
+        },
+        "4",
+        null,
+        false
+      ],
+      [
+        {},
+        3,
+        null,
+        false
+      ]
+    ],
+    "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 43
+}

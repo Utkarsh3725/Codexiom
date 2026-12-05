@@ -1,0 +1,20 @@
+{
+  "attempted": 2,
+  "killed": 2,
+  "survived": 0,
+  "invalid": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "negate-if-assert_output_lines-L824",
+      "status": "killed",
+      "feature_failed": 15
+    },
+    {
+      "name": "negate-if-assert_output_lines-L821",
+      "status": "killed",
+      "feature_failed": 4
+    }
+  ],
+  "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+}

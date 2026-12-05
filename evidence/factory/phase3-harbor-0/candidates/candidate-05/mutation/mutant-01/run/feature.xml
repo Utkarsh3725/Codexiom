@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="22" time="0.062" timestamp="2026-12-05T21:32:58.568947+00:00" hostname="ad31924f5ff2"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-GO\n-kwargs0-True-1]" time="0.001"><failure message="assert [False] == [True]&#10;  &#10;  At index 0 diff: False != True&#10;  Use -v to get more diff">token = 'GO', input = 'GO\n', kwargs = {}, want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs1-True-2]" time="0.000"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = &lt;built-in method count of str object at 0xffff844df970&gt;('Confirm: ')&#10; +    where &lt;built-in method count of str object at 0xffff844df970&gt; = 'Confirm: no\n'.count&#10; +      where 'Confirm: no\n' = &lt;Result okay&gt;.output">token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+        assert received == [want]
+&gt;       assert result.output.count("Confirm: ") == prompts
+E       AssertionError: assert 1 == 2
+E        +  where 1 = &lt;built-in method count of str object at 0xffff844df970&gt;('Confirm: ')
+E        +    where &lt;built-in method count of str object at 0xffff844df970&gt; = 'Confirm: no\n'.count
+E        +      where 'Confirm: no\n' = &lt;Result okay&gt;.output
+
+/tests/test_feature.py:43: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs2-False-1]" time="0.000"><failure message="assert [True] == [False]&#10;  &#10;  At index 0 diff: True != False&#10;  Use -v to get more diff">token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs3-True-2]" time="0.000"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = &lt;built-in method count of str object at 0xffff847af370&gt;('Confirm: ')&#10; +    where &lt;built-in method count of str object at 0xffff847af370&gt; = 'Confirm: \n'.count&#10; +      where 'Confirm: \n' = &lt;Result okay&gt;.output">token = 'GO', input = '\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+        assert received == [want]
+&gt;       assert result.output.count("Confirm: ") == prompts
+E       AssertionError: assert 1 == 2
+E        +  where 1 = &lt;built-in method count of str object at 0xffff847af370&gt;('Confirm: ')
+E        +    where &lt;built-in method count of str object at 0xffff847af370&gt; = 'Confirm: \n'.count
+E        +      where 'Confirm: \n' = &lt;Result okay&gt;.output
+
+/tests/test_feature.py:43: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs4-False-1]" time="0.000"><failure message="assert [True] == [False]&#10;  &#10;  At index 0 diff: True != False&#10;  Use -v to get more diff">token = 'GO', input = '\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO- GO \n-kwargs5-False-1]" time="0.000"><failure message="assert [True] == [False]&#10;  &#10;  At index 0 diff: True != False&#10;  Use -v to get more diff">token = 'GO', input = ' GO \n', kwargs = {'strip': False}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[ GO -GO\n-kwargs6-True-1]" time="0.000"><failure message="assert [False] == [True]&#10;  &#10;  At index 0 diff: False != True&#10;  Use -v to get more diff">token = ' GO ', input = 'GO\n', kwargs = {'strip': True}, want = True
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]" time="0.000"><failure message="assert [False] == [True]&#10;  &#10;  At index 0 diff: False != True&#10;  Use -v to get more diff">token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': False}
+want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]" time="0.000"><failure message="assert [True] == [False]&#10;  &#10;  At index 0 diff: True != False&#10;  Use -v to get more diff">token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': True}
+want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-go\n-kwargs9-True-1]" time="0.000"><failure message="assert [False] == [True]&#10;  &#10;  At index 0 diff: False != True&#10;  Use -v to get more diff">token = 'GO', input = 'go\n', kwargs = {}, want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, True, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+&gt;       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_stop_consuming_after_success_and_stderr" time="0.000"><failure message="AssertionError: SystemExit(1)&#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">def test_stop_consuming_after_success_and_stderr():
+        fn = api()
+        @click.command()
+        def cmd():
+            assert fn("Confirm", "GO", attempts=3, err=True) is True
+            click.echo(click.prompt("Next"))
+        result = CliRunner().invoke(cmd, input="GO\nremaining\n")
+&gt;       assert result.exit_code == 0, result.exception
+E       AssertionError: SystemExit(1)
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/tests/test_feature.py:53: AssertionError</failure></testcase><testcase classname="test_feature" name="test_eof_aborts" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[-kwargs0]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[None-kwargs1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[a\nb-kwargs2]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[a\rb-kwargs3]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[ -kwargs4]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs5]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs6]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs7]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs8]" time="0.000" /></testsuite></testsuites>

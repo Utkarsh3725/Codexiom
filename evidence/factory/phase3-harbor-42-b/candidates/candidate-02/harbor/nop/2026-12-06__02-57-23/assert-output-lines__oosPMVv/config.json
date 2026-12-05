@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-b/assert-output-lines"
+    },
+    "trial_name": "assert-output-lines__oosPMVv",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-b/candidates/candidate-02/harbor/nop/2026-12-06__02-57-23",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5d1c4845-0854-4a8f-85b0-50117511d30a"
+}

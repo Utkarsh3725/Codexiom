@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-0/assert-output-lines"
+    },
+    "trial_name": "assert-output-lines__aoBHQBL",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-01/harbor/oracle/2026-12-06__03-00-27",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "092ec8bb-7911-420e-86fd-b1071fe7ee3b"
+}

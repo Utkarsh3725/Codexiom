@@ -1,0 +1,20 @@
+{
+  "attempted": 2,
+  "killed": 2,
+  "survived": 0,
+  "invalid": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "negate-if-echo_records-L692",
+      "status": "killed",
+      "feature_failed": 10
+    },
+    {
+      "name": "negate-if-echo_records-L689",
+      "status": "killed",
+      "feature_failed": 10
+    }
+  ],
+  "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+}

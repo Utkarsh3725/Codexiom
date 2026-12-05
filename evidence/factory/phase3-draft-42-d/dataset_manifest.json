@@ -1,0 +1,300 @@
+{
+  "run_id": "phase3-draft-42-d",
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_archive_sha256": "5759183edc76aef412ff0ac6c71c7ae5491df523d96fff7e190d1c8c0dceb34e",
+  "provider": "rules",
+  "model": null,
+  "seed": 42,
+  "grammar": "multi-module",
+  "requested": 5,
+  "accepted": [],
+  "rejected": [],
+  "drafts": [
+    {
+      "symbol": "confirm_token",
+      "symbols": [
+        "confirm_token"
+      ],
+      "title": "Add confirm_token",
+      "families": [
+        "token-confirm"
+      ],
+      "specification": {
+        "family": "token-confirm",
+        "policy": {
+          "case_sensitive": true
+        },
+        "interface": "confirm_token(text, token, *, attempts=1, case_sensitive=True, strip=False, err=False) -> bool",
+        "requirements": [
+          "Prompt for a specified confirmation token up to attempts times and return True on the first match, False on exhaustion. Every entered line, including empty input, consumes an attempt; do not consume input after success.",
+          "Apply optional strip to both the entered value and token, then Unicode casefold to both when case_sensitive=False. Otherwise require exact equality.",
+          "Require token to be a nonempty string without CR or LF, remaining nonempty after optional stripping (ValueError), and attempts to be a positive integer excluding bool (ValueError). Validate before prompting.",
+          "Use Click prompt behavior with text and suffix \": \", without showing a default or choices. Route prompts to stderr when err=True. EOF and keyboard interrupts retain Click Abort behavior; mismatches need no extra diagnostic."
+        ],
+        "overlap_review": "confirm accepts yes/no and prompt(confirmation_prompt=True) repeats user input. Neither verifies a predetermined token with a finite attempt budget. This is typed-phrase confirmation, not authentication.",
+        "capabilities": [
+          {
+            "symbol": "prompt",
+            "methods": []
+          },
+          {
+            "symbol": "confirm",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 42,
+      "modules": [
+        "src/click/termui.py"
+      ],
+      "category": "interactive-input",
+      "complexity": 3,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-draft-42-d/01-confirm-token",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "confirm_token"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "assert_output_lines",
+      "symbols": [
+        "assert_output_lines"
+      ],
+      "title": "Add assert_output_lines",
+      "families": [
+        "output-assertion"
+      ],
+      "specification": {
+        "family": "output-assertion",
+        "policy": {
+          "mode": "exact"
+        },
+        "interface": "assert_output_lines(result, expected, *, stream=\"output\", mode='exact', strip_ansi=True, skip_empty=False) -> None",
+        "requirements": [
+          "Select result.output, result.stdout or result.stderr. Require stream in those three names and mode in exact/subsequence (ValueError). Consume expected string lines once; a bare string or any non-string entry raises TypeError.",
+          "Split the selected captured text with str.splitlines. Optionally remove ANSI styling from both actual and expected lines; optionally discard only empty lines from both sides. Preserve whitespace otherwise.",
+          "In exact mode require equal ordered line sequences. In subsequence mode every expected line must match a distinct actual line in order, allowing extra actual lines between matches. Duplicate expected lines require distinct occurrences.",
+          "Return None on success; otherwise raise AssertionError with a message identifying the stream and containing reprs of normalized expected and actual line lists. Do not mutate the Result or input expected collection.",
+          "Expose the helper in click.testing only. Support actual CliRunner results, including separate stdout/stderr and mixed output."
+        ],
+        "overlap_review": "Result exposes decoded streams and normalizes CRLF. It has no line-assertion API. This adds explicit ordered-subsequence and normalization policies over captured output; plain equality remains sufficient for simple snapshots.",
+        "capabilities": [
+          {
+            "symbol": "Result",
+            "methods": []
+          },
+          {
+            "symbol": "CliRunner",
+            "methods": [
+              "invoke"
+            ]
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 43,
+      "modules": [
+        "src/click/testing.py"
+      ],
+      "category": "test-observation",
+      "complexity": 1,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-draft-42-d/02-assert-output-lines",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "assert_output_lines"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "echo_records",
+      "symbols": [
+        "echo_records"
+      ],
+      "title": "Add echo_records",
+      "families": [
+        "records"
+      ],
+      "specification": {
+        "family": "records",
+        "policy": {
+          "numbered": true
+        },
+        "interface": "echo_records(records, *, prefix=\"\", numbered=True, start=1, skip_empty=False, file=None, err=False, color=None) -> int",
+        "requirements": [
+          "Consume an iterable of string records once, in order. Each record is one output unit, even if it contains embedded newlines. Non-string records raise TypeError when encountered.",
+          "Prefix each emitted record with prefix, then (when numbered) its decimal index followed by \": \". Append one newline using echo and preserve its file, err and color behavior.",
+          "With skip_empty=True, skip only the empty string; skipped records do not advance numbering. Return the number of emitted records, including when numbering is disabled.",
+          "Validate prefix as str (TypeError) and start as an integer excluding bool (ValueError) before consuming records. Negative and zero starts are valid. Partial output before an invalid record is retained."
+        ],
+        "overlap_review": "echo emits one object; echo_via_pager streams through a pager. Neither provides record numbering, filtering and an emitted-record count. This is a convenience composition, not a replacement for echo.",
+        "capabilities": [
+          {
+            "symbol": "echo",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 44,
+      "modules": [
+        "src/click/utils.py"
+      ],
+      "category": "stream-output",
+      "complexity": 2,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-draft-42-d/03-echo-records",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "echo_records"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "PrefixGroup",
+      "symbols": [
+        "PrefixGroup"
+      ],
+      "title": "Add PrefixGroup",
+      "families": [
+        "prefix-command"
+      ],
+      "specification": {
+        "family": "prefix-command",
+        "policy": {
+          "min_prefix": 2
+        },
+        "interface": "PrefixGroup(*args, min_prefix=2, **kwargs), a Group subclass",
+        "requirements": [
+          "Exact command names always win, including hidden commands. Otherwise resolve a unique visible command whose registered name starts with the requested token, case sensitively.",
+          "Prefix tokens shorter than min_prefix and unknown tokens return None from get_command. Exclude hidden commands from abbreviation matching. Resolve against current registered commands on every call.",
+          "Ambiguous prefixes raise UsageError mentioning all matches in sorted order; return None instead during resilient parsing. CLI invocations must retain ordinary Click usage-error exit behavior.",
+          "Require min_prefix to be a positive integer excluding bool (ValueError). Existing Group decorators, command options, help and completion must continue working; list_commands lists canonical names only.",
+          "Export PrefixGroup from click and click.core. Regular Group behavior must remain unchanged."
+        ],
+        "overlap_review": "Group.get_command uses exact lookup; resolve_command supports token normalization and NoSuchCommand suggestions. Custom Group subclasses can implement abbreviation. This promotes a bounded opt-in policy to a built-in API; it does not claim a new command-resolution concept.",
+        "capabilities": [
+          {
+            "symbol": "Group",
+            "methods": [
+              "get_command",
+              "list_commands"
+            ]
+          },
+          {
+            "symbol": "Context",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 45,
+      "modules": [
+        "src/click/core.py"
+      ],
+      "category": "command-resolution",
+      "complexity": 3,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-draft-42-d/04-prefix-group",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "PrefixGroup"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    },
+    {
+      "symbol": "ListFormatter",
+      "symbols": [
+        "ListFormatter"
+      ],
+      "title": "Add ListFormatter",
+      "families": [
+        "list-format"
+      ],
+      "specification": {
+        "family": "list-format",
+        "policy": {
+          "numbered": false
+        },
+        "interface": "ListFormatter(HelpFormatter); write_items(items, *, marker=\"*\", numbered=False, start=1) -> None",
+        "requirements": [
+          "Add an opt-in HelpFormatter subclass with write_items. Consume string items once; preserve order and the current formatter indentation.",
+          "Use marker plus one space, or decimal index plus \". \" when numbered. Numbering starts at start and advances for every item. Continuation lines align after the visible prefix.",
+          "Wrap each item with existing Click wrap_text semantics and the formatter width. Preserve ANSI sequences and measure prefix width without ANSI codes. Empty items emit only the indented marker with a newline (no trailing separator space).",
+          "Before consuming items, require a nonempty string marker without CR or LF (ValueError), an integer start excluding bool (ValueError), and space for at least one content character after the first prefix (ValueError). Recheck width for subsequent numbered prefixes. Non-string items raise TypeError.",
+          "Append to the existing buffer and leave current_indent unchanged. Inherited HelpFormatter behavior remains available."
+        ],
+        "overlap_review": "HelpFormatter.write_dl formats two-column definitions; write_text wraps prose. wrap_text already supplies ANSI-aware wrapping. The new API adds list enumeration and hanging indentation, delegating wrapping rather than reimplementing it.",
+        "capabilities": [
+          {
+            "symbol": "HelpFormatter",
+            "methods": [
+              "write",
+              "getvalue",
+              "indentation"
+            ]
+          },
+          {
+            "symbol": "wrap_text",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 46,
+      "modules": [
+        "src/click/formatting.py"
+      ],
+      "category": "help-layout",
+      "complexity": 2,
+      "status": "draft-unvalidated",
+      "path": "worktrees/factory/phase3-draft-42-d/05-list-formatter",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "ListFormatter"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      }
+    }
+  ],
+  "complete": false,
+  "draft_complete": true
+}

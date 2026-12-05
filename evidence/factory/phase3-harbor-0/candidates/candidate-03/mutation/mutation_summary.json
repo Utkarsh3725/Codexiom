@@ -1,0 +1,20 @@
+{
+  "attempted": 2,
+  "killed": 2,
+  "survived": 0,
+  "invalid": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "negate-if-PrefixGroup-L3849",
+      "status": "killed",
+      "feature_failed": 5
+    },
+    {
+      "name": "negate-if-PrefixGroup-L3847",
+      "status": "killed",
+      "feature_failed": 8
+    }
+  ],
+  "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+}

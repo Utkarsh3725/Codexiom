@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]": "pass",
+    "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]": "pass",
+    "test_feature.py::test_records[values2-True-False-> -3: alpha\\n> -2: \\n> -1: \\u03b2\\n> 0: two\\nlines\\n> 1:  \\n-5]": "pass",
+    "test_feature.py::test_records[values3-True-True-> -3: alpha\\n> -2: \\u03b2\\n> -1: two\\nlines\\n> 0:  \\n-4]": "pass",
+    "test_feature.py::test_defaults_and_empty": "pass",
+    "test_feature.py::test_cli_routing_and_color[False-False]": "pass",
+    "test_feature.py::test_cli_routing_and_color[True-False]": "pass",
+    "test_feature.py::test_cli_routing_and_color[False-True]": "pass",
+    "test_feature.py::test_cli_routing_and_color[True-True]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]": "pass",
+    "test_feature.py::test_invalid_record_retains_prior_output": "pass"
+  }
+}

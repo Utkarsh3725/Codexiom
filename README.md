@@ -10,12 +10,12 @@ Keep Docker Desktop running. From the project root:
 source .venv/bin/activate
 bash scripts/run_factory.sh doctor
 bash scripts/run_factory.sh analyze
-PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_factory.py
+PYTHONPATH=src .venv/bin/python -m pytest -q tests
 bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --mutants 2
 bash scripts/run_factory.sh report
 ```
 
-The default `rules` provider runs without external model access. It uses an AST inventory to discover Click's conversion contracts, selects different reusable grammar operators, composes them where compatible, and synthesizes the feature specifications, source patches and independently computed black-box test cases. No five final task packages are stored in the generator or copied from the integration fixture. The grammar is intentionally limited to parameter type features; it is not a claim of general-purpose AI generation.
+The default `rules` provider runs without external model access. It uses an AST inventory to discover Click's conversion contracts, selects different reusable grammar operators, composes them where compatible, and synthesizes the feature specifications, source patches and independently computed black-box test cases. No five final task packages are stored in the generator or copied from the integration fixture. The default `--grammar types` preserves Phase 2 behavior. Phase 3 adds `--grammar multi-module` for five other modules. Both are finite rule grammars, not general-purpose AI generation or live model calls.
 
 For a quick non-Docker package check only:
 
@@ -69,16 +69,35 @@ Revalidate a calibrated package using:
 bash scripts/run_factory.sh validate generated_tasks/<run-id>/<task>
 ```
 
-Use the actual folder names shown in the generation output. The validator requires an actual feature result, the calibrated regression manifest, exactly zero unexpected regression failures, and the official rewards (NOP 0.0, Oracle 1.0). A null reward or crash is a rejection, never a pass. New generated verifiers check that only the loopback interface exists, in addition to the Compose `network_mode: none` workaround for Docker Desktop. Direct calibration uses Docker `--network none`.
+Use the actual folder names shown in the generation output. The validator requires an actual feature result, the calibrated regression manifest, exactly zero unexpected regression failures, and the official rewards (NOP 0.0, Oracle 1.0). A null reward or crash is a rejection, never a pass. Generated verifiers check that no non-loopback interface is active and no non-loopback route exists, in addition to the Compose `network_mode: none` workaround for Docker Desktop. Direct calibration uses Docker `--network none`.
 
-## Existing evidence vs. new work
+## Phase 3 multi-module generation
 
-The integration fixture has genuine participant-side Harbor results: NOP 0.0, Oracle 1.0, 14/14 feature tests passing on Oracle, 2,434 upstream Linux tests passing in each trial, 24 skipped, one expected failure, no exceptions. Click's default configuration deselects 31,000 stress cases. These are not claimed as five-task dataset results.
+```bash
+bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutants 2
+```
 
-In the update authoring sandbox, the rule generator created 11 draft packages (seed 42). All 11 patches applied and their 254 individual feature tests failed on the clean source and passed on their respective patched source (local Python/pytest, not Harbor). A targeted upstream subset of 970 tests passed on the baseline and on each of the first five patched sources. The first five draft features accounted for 100 feature tests. See `docs/LOCAL_QA.md` for precise scope. Docker was not available to the authoring sandbox; the new five-task Harbor run must execute on the participant's machine before submission.
+The new registry uses discovered AST capabilities, public behavioral contracts and policy domains. It generates instructions, independent black-box tests and reference implementations separately. Seeded selection favors distinct target modules, behavioral categories and complexity levels. The existing types generator and its default CLI invocation are unchanged.
+
+| Module | New opt-in API | Behavior |
+|---|---|---|
+| `utils.py` | `echo_records` | Stream records with filtering, prefixes, numbering and an emitted count |
+| `formatting.py` | `ListFormatter` | Marked or numbered lists with wrapping and hanging indentation |
+| `core.py` | `PrefixGroup` | Unique visible command prefixes, exact-match priority and ambiguity handling |
+| `termui.py` | `confirm_token` | Typed-token confirmation with bounded attempts and normalization policies |
+| `testing.py` | `assert_output_lines` | Exact or ordered-subsequence assertions over captured streams |
+| `types.py` | Existing Phase 2 grammar | Conversion, normalization, numeric constraints and collections |
+
+Each Phase 3 family has two generated default-policy variants; options expose the full contract at runtime. Variants of one family do **not** count as distinct accepted tasks. Multi-module mode currently supports at most five independent accepted families per run. See [Phase 3 engineering report](docs/PHASE3_RESULTS.md) for actual results, preserved failures, file inventory and reproduction commands.
+
+## Preserved evidence
+
+The original integration fixture and three Phase 2 datasets are preserved. Their manifests and raw reports confirm 15 accepted packages, 30 successful Harbor trials, 302 Oracle feature passes and 36,510 Oracle regression passes. Each accepted package has NOP 0.0 and Oracle 1.0. Each original five-task run detected 9/9 bounded mutations. These counts exclude the fixture and Phase 3 runs.
+
+The historical authoring-sandbox results in `docs/LOCAL_QA.md` remain distinct from actual Harbor results. Current status and Phase 3 evidence are in `docs/HANDOVER.md` and `docs/PHASE3_RESULTS.md`.
 
 ## Limitations and attribution
 
-See `docs/HANDOVER.md`, `docs/FACTORY_ARCHITECTURE.md`, and `docs/BASELINE.md`. The current rule mode uses a finite grammar, with diverse rules and some compatible compositions. Exact-symbol searches of the baseline and locally available `origin/main` are evidence of API-name novelty, not proof of semantic novelty or an exhaustive review of current upstream changes. The Docker base image tag and a build-tool version range are inherited from the validated fixture, not fully digest-pinned. Mutation testing is optional and bounded. Failed candidates are rejected and subsequent candidates tried; automatic per-candidate LLM repair is not implemented. The official requirement is five accepted tasks; the final dataset is not complete until measured locally.
+See `docs/HANDOVER.md`, `docs/FACTORY_ARCHITECTURE.md`, and `docs/BASELINE.md`. Rule mode uses finite grammars, with composable type operators and capability-checked multi-module families. Exact-symbol searches of the baseline and locally available `origin/main` are evidence of API-name novelty, not proof of semantic novelty or an exhaustive review of current upstream changes. The Docker base image tag and a build-tool version range are inherited from the validated fixture, not fully digest-pinned. Mutation testing is optional and bounded. Failed candidates are rejected and subsequent candidates tried; automatic per-candidate LLM repair is not implemented. Only complete manifests supported by actual Harbor evidence count as completed datasets. Phase 3 includes baseline semantic-overlap reviews, not claims of globally novel functionality.
 
-Development assistance: Claude Code (Haiku) created the initial fixture; ChatGPT completed the fixture and Phase 2 implementation. The participant executed setup and real Harbor validation. Disclose Codex or any live generation model if actually used later. Upstream Click is BSD-3-Clause; retain the upstream license included in each source archive. Do not commit API keys, virtual environments, or unrelated repositories.
+Development assistance: Claude Code (Haiku) created the initial fixture; ChatGPT completed the fixture and Phase 2 implementation. The participant executed setup and real Harbor validation. Phase 3 development assistance: Codex (GPT-6); runtime provider: deterministic rules, with no live model generation. See the Phase 3 report for measured Docker/Harbor runs. Upstream Click is BSD-3-Clause; retain the upstream license included in each source archive. Do not commit API keys, virtual environments, or unrelated repositories.

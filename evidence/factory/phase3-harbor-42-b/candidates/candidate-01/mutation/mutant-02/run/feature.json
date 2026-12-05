@@ -1,0 +1,28 @@
+{
+  "exit_code": 1,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]": "fail",
+    "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]": "fail",
+    "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]": "pass",
+    "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]": "fail",
+    "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]": "pass",
+    "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]": "pass",
+    "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]": "fail",
+    "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]": "fail",
+    "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]": "pass",
+    "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]": "pass",
+    "test_feature.py::test_stop_consuming_after_success_and_stderr": "fail",
+    "test_feature.py::test_eof_aborts": "pass",
+    "test_feature.py::test_invalid_before_prompt[-kwargs0]": "pass",
+    "test_feature.py::test_invalid_before_prompt[None-kwargs1]": "pass",
+    "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]": "pass",
+    "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]": "pass",
+    "test_feature.py::test_invalid_before_prompt[ -kwargs4]": "pass",
+    "test_feature.py::test_invalid_before_prompt[x-kwargs5]": "pass",
+    "test_feature.py::test_invalid_before_prompt[x-kwargs6]": "pass",
+    "test_feature.py::test_invalid_before_prompt[x-kwargs7]": "pass",
+    "test_feature.py::test_invalid_before_prompt[x-kwargs8]": "pass"
+  }
+}

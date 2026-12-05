@@ -1,0 +1,46 @@
+{
+  "symbol": "PrefixGroup",
+  "symbols": [
+    "PrefixGroup"
+  ],
+  "title": "Add PrefixGroup",
+  "families": [
+    "prefix-command"
+  ],
+  "specification": {
+    "family": "prefix-command",
+    "policy": {
+      "min_prefix": 1
+    },
+    "interface": "PrefixGroup(*args, min_prefix=1, **kwargs), a Group subclass",
+    "requirements": [
+      "Exact command names always win, including hidden commands. Otherwise resolve a unique visible command whose registered name starts with the requested token, case sensitively.",
+      "Prefix tokens shorter than min_prefix and unknown tokens return None from get_command. Exclude hidden commands from abbreviation matching. Resolve against current registered commands on every call.",
+      "Ambiguous prefixes raise UsageError mentioning all matches in sorted order; return None instead during resilient parsing. CLI invocations must retain ordinary Click usage-error exit behavior.",
+      "Require min_prefix to be a positive integer excluding bool (ValueError). Existing Group decorators, command options, help and completion must continue working; list_commands lists canonical names only.",
+      "Export PrefixGroup from click and click.core. Regular Group behavior must remain unchanged."
+    ],
+    "overlap_review": "Group.get_command uses exact lookup; resolve_command supports token normalization and NoSuchCommand suggestions. Custom Group subclasses can implement abbreviation. This promotes a bounded opt-in policy to a built-in API; it does not claim a new command-resolution concept.",
+    "capabilities": [
+      {
+        "symbol": "Group",
+        "methods": [
+          "get_command",
+          "list_commands"
+        ]
+      },
+      {
+        "symbol": "Context",
+        "methods": []
+      }
+    ]
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 2,
+  "modules": [
+    "src/click/core.py"
+  ],
+  "category": "command-resolution",
+  "complexity": 3
+}

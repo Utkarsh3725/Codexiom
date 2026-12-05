@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="14" time="0.095" timestamp="2026-12-05T21:30:53.370260+00:00" hostname="31708449d5d4"><testcase classname="test_feature" name="test_public_export" time="0.000"><failure message="AttributeError: echo_records">def test_public_export():
+&gt;       assert api() is getattr(click, 'echo_records')
+               ^^^^^
+
+/tests/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_records[values0-False-False-&gt; alpha\n&gt; \n&gt; \u03b2\n&gt; two\nlines\n&gt;  \n-5]" time="0.000"><failure message="AttributeError: echo_records">values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = False
+expected = '&gt; alpha\n&gt; \n&gt; β\n&gt; two\nlines\n&gt;  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '&gt; alpha\n&gt; \n&gt; β\n&gt; two\nlines\n&gt;  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '&gt; alpha\n&gt; β\n&gt; two\nlines\n&gt;  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '&gt; -3: alpha\n&gt; -2: \n&gt; -1: β\n&gt; 0: two\nlines\n&gt; 1:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '&gt; -3: alpha\n&gt; -2: β\n&gt; -1: two\nlines\n&gt; 0:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_records[values1-False-True-&gt; alpha\n&gt; \u03b2\n&gt; two\nlines\n&gt;  \n-4]" time="0.000"><failure message="AttributeError: echo_records">values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = True
+expected = '&gt; alpha\n&gt; β\n&gt; two\nlines\n&gt;  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '&gt; alpha\n&gt; \n&gt; β\n&gt; two\nlines\n&gt;  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '&gt; alpha\n&gt; β\n&gt; two\nlines\n&gt;  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '&gt; -3: alpha\n&gt; -2: \n&gt; -1: β\n&gt; 0: two\nlines\n&gt; 1:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '&gt; -3: alpha\n&gt; -2: β\n&gt; -1: two\nlines\n&gt; 0:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_records[values2-True-False-&gt; -3: alpha\n&gt; -2: \n&gt; -1: \u03b2\n&gt; 0: two\nlines\n&gt; 1:  \n-5]" time="0.000"><failure message="AttributeError: echo_records">values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = False
+expected = '&gt; -3: alpha\n&gt; -2: \n&gt; -1: β\n&gt; 0: two\nlines\n&gt; 1:  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '&gt; alpha\n&gt; \n&gt; β\n&gt; two\nlines\n&gt;  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '&gt; alpha\n&gt; β\n&gt; two\nlines\n&gt;  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '&gt; -3: alpha\n&gt; -2: \n&gt; -1: β\n&gt; 0: two\nlines\n&gt; 1:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '&gt; -3: alpha\n&gt; -2: β\n&gt; -1: two\nlines\n&gt; 0:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_records[values3-True-True-&gt; -3: alpha\n&gt; -2: \u03b2\n&gt; -1: two\nlines\n&gt; 0:  \n-4]" time="0.000"><failure message="AttributeError: echo_records">values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = True
+expected = '&gt; -3: alpha\n&gt; -2: β\n&gt; -1: two\nlines\n&gt; 0:  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '&gt; alpha\n&gt; \n&gt; β\n&gt; two\nlines\n&gt;  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '&gt; alpha\n&gt; β\n&gt; two\nlines\n&gt;  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '&gt; -3: alpha\n&gt; -2: \n&gt; -1: β\n&gt; 0: two\nlines\n&gt; 1:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '&gt; -3: alpha\n&gt; -2: β\n&gt; -1: two\nlines\n&gt; 0:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_defaults_and_empty" time="0.000"><failure message="AttributeError: echo_records">def test_defaults_and_empty():
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[False-False]" time="0.000"><failure message="AttributeError: echo_records">err = False, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[True-False]" time="0.000"><failure message="AttributeError: echo_records">err = True, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[False-True]" time="0.000"><failure message="AttributeError: echo_records">err = False, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[True-True]" time="0.000"><failure message="AttributeError: echo_records">err = True, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs0-TypeError]" time="0.000"><failure message="AttributeError: echo_records">kwargs = {'prefix': 1}, error = &lt;class 'TypeError'&gt;
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs1-ValueError]" time="0.000"><failure message="AttributeError: echo_records">kwargs = {'start': True}, error = &lt;class 'ValueError'&gt;
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs2-ValueError]" time="0.000"><failure message="AttributeError: echo_records">kwargs = {'start': 1.5}, error = &lt;class 'ValueError'&gt;
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_record_retains_prior_output" time="0.000"><failure message="AttributeError: echo_records">def test_invalid_record_retains_prior_output():
+&gt;       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:13: in api
+    return getattr(click.utils, 'echo_records')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_records'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_records
+
+src/click/utils.py:676: AttributeError</failure></testcase></testsuite></testsuites>

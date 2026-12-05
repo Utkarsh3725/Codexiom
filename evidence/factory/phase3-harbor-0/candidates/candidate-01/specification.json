@@ -1,0 +1,45 @@
+{
+  "symbol": "assert_output_lines",
+  "symbols": [
+    "assert_output_lines"
+  ],
+  "title": "Add assert_output_lines",
+  "families": [
+    "output-assertion"
+  ],
+  "specification": {
+    "family": "output-assertion",
+    "policy": {
+      "mode": "subsequence"
+    },
+    "interface": "assert_output_lines(result, expected, *, stream=\"output\", mode='subsequence', strip_ansi=True, skip_empty=False) -> None",
+    "requirements": [
+      "Select result.output, result.stdout or result.stderr. Require stream in those three names and mode in exact/subsequence (ValueError). Consume expected string lines once; a bare string or any non-string entry raises TypeError.",
+      "Split the selected captured text with str.splitlines. Optionally remove ANSI styling from both actual and expected lines; optionally discard only empty lines from both sides. Preserve whitespace otherwise.",
+      "In exact mode require equal ordered line sequences. In subsequence mode every expected line must match a distinct actual line in order, allowing extra actual lines between matches. Duplicate expected lines require distinct occurrences.",
+      "Return None on success; otherwise raise AssertionError with a message identifying the stream and containing reprs of normalized expected and actual line lists. Do not mutate the Result or input expected collection.",
+      "Expose the helper in click.testing only. Support actual CliRunner results, including separate stdout/stderr and mixed output."
+    ],
+    "overlap_review": "Result exposes decoded streams and normalizes CRLF. It has no line-assertion API. This adds explicit ordered-subsequence and normalization policies over captured output; plain equality remains sufficient for simple snapshots.",
+    "capabilities": [
+      {
+        "symbol": "Result",
+        "methods": []
+      },
+      {
+        "symbol": "CliRunner",
+        "methods": [
+          "invoke"
+        ]
+      }
+    ]
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 0,
+  "modules": [
+    "src/click/testing.py"
+  ],
+  "category": "test-observation",
+  "complexity": 1
+}

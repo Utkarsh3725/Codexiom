@@ -1,0 +1,15 @@
+Feature exit=1; regression exit=0
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_custom_context_integration - AssertionE...
+1 failed, 13 passed in 0.04s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.10s
+{
+  "reward": 0.9285714285714286,
+  "feature_passed": 13,
+  "feature_total": 14,
+  "feature_failed": 1,
+  "regression_required": 2434,
+  "regression_failed": []
+}

@@ -1,0 +1,16 @@
+[
+  "test_feature.py::test_cli_routing_and_color[False-False]",
+  "test_feature.py::test_cli_routing_and_color[False-True]",
+  "test_feature.py::test_cli_routing_and_color[True-False]",
+  "test_feature.py::test_cli_routing_and_color[True-True]",
+  "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]",
+  "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+  "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]",
+  "test_feature.py::test_defaults_and_empty",
+  "test_feature.py::test_invalid_record_retains_prior_output",
+  "test_feature.py::test_public_export",
+  "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+  "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+  "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+  "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+]

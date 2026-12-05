@@ -1,0 +1,47 @@
+{
+  "symbol": "ListFormatter",
+  "symbols": [
+    "ListFormatter"
+  ],
+  "title": "Add ListFormatter",
+  "families": [
+    "list-format"
+  ],
+  "specification": {
+    "family": "list-format",
+    "policy": {
+      "numbered": true
+    },
+    "interface": "ListFormatter(HelpFormatter); write_items(items, *, marker=\"*\", numbered=True, start=1) -> None",
+    "requirements": [
+      "Add an opt-in HelpFormatter subclass with write_items. Consume string items once; preserve order and the current formatter indentation.",
+      "Use marker plus one space, or decimal index plus \". \" when numbered. Numbering starts at start and advances for every item. Continuation lines align after the visible prefix.",
+      "Wrap each item with existing Click wrap_text semantics and the formatter width. Preserve ANSI sequences and measure prefix width without ANSI codes. Empty items emit only the indented marker with a newline (no trailing separator space).",
+      "Before consuming items, require a nonempty string marker without CR or LF (ValueError), an integer start excluding bool (ValueError), and space for at least one content character after the first prefix (ValueError). Recheck width for subsequent numbered prefixes. Non-string items raise TypeError.",
+      "Append to the existing buffer and leave current_indent unchanged. Inherited HelpFormatter behavior remains available."
+    ],
+    "overlap_review": "HelpFormatter.write_dl formats two-column definitions; write_text wraps prose. wrap_text already supplies ANSI-aware wrapping. The new API adds list enumeration and hanging indentation, delegating wrapping rather than reimplementing it.",
+    "capabilities": [
+      {
+        "symbol": "HelpFormatter",
+        "methods": [
+          "write",
+          "getvalue",
+          "indentation"
+        ]
+      },
+      {
+        "symbol": "wrap_text",
+        "methods": []
+      }
+    ]
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 51,
+  "modules": [
+    "src/click/formatting.py"
+  ],
+  "category": "help-layout",
+  "complexity": 2
+}

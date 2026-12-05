@@ -1,0 +1,575 @@
+FFFFFFFFFFFFFFFFFFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+______________________________ test_public_export ______________________________
+
+    def test_public_export():
+>       assert api() is getattr(click, 'confirm_token')
+               ^^^^^
+
+/tests/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+__________________ test_confirmation[GO-GO\n-kwargs0-True-1] ___________________
+
+token = 'GO', input = 'GO\n', kwargs = {}, want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+________________ test_confirmation[GO-no\nGO\n-kwargs1-True-2] _________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+________________ test_confirmation[GO-no\nGO\n-kwargs2-False-1] ________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_confirmation[GO-\nGO\n-kwargs3-True-2] __________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_confirmation[GO-\nGO\n-kwargs4-False-1] _________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_confirmation[GO- GO \n-kwargs5-False-1] _________________
+
+token = 'GO', input = ' GO \n', kwargs = {'strip': False}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_confirmation[ GO -GO\n-kwargs6-True-1] __________________
+
+token = ' GO ', input = 'GO\n', kwargs = {'strip': True}, want = True
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1] _____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': False}
+want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1] ____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': True}
+want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+__________________ test_confirmation[GO-go\n-kwargs9-False-1] __________________
+
+token = 'GO', input = 'go\n', kwargs = {}, want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+>       result, received = run(token, input, **kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_stop_consuming_after_success_and_stderr _________________
+
+    def test_stop_consuming_after_success_and_stderr():
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_______________________________ test_eof_aborts ________________________________
+
+    def test_eof_aborts():
+>       result, received = run("GO", "", attempts=2)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:19: in run
+    fn = api()
+         ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+_____________________ test_invalid_before_prompt[-kwargs0] _____________________
+
+token = '', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+___________________ test_invalid_before_prompt[None-kwargs1] ___________________
+
+token = None, kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+___________________ test_invalid_before_prompt[a\nb-kwargs2] ___________________
+
+token = 'a\nb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+___________________ test_invalid_before_prompt[a\rb-kwargs3] ___________________
+
+token = 'a\rb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________________ test_invalid_before_prompt[ -kwargs4] _____________________
+
+token = ' ', kwargs = {'strip': True}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________________ test_invalid_before_prompt[x-kwargs5] _____________________
+
+token = 'x', kwargs = {'attempts': 0}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________________ test_invalid_before_prompt[x-kwargs6] _____________________
+
+token = 'x', kwargs = {'attempts': -1}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________________ test_invalid_before_prompt[x-kwargs7] _____________________
+
+token = 'x', kwargs = {'attempts': True}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+____________________ test_invalid_before_prompt[x-kwargs8] _____________________
+
+token = 'x', kwargs = {'attempts': 1.5}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.termui, 'confirm_token')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.termui' has no attribute 'confirm_token'
+
+/tests/test_feature.py:13: AttributeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_public_export - AttributeError: module ...
+FAILED ../tests/test_feature.py::test_confirmation[GO-GO\n-kwargs0-True-1] - ...
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs1-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs2-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs3-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs4-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO- GO \n-kwargs5-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[ GO -GO\n-kwargs6-True-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-go\n-kwargs9-False-1]
+FAILED ../tests/test_feature.py::test_stop_consuming_after_success_and_stderr
+FAILED ../tests/test_feature.py::test_eof_aborts - AttributeError: module 'cl...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[-kwargs0] - Attri...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[None-kwargs1] - A...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\nb-kwargs2] - A...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\rb-kwargs3] - A...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[ -kwargs4] - Attr...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs5] - Attr...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs6] - Attr...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs7] - Attr...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs8] - Attr...
+22 failed in 0.10s

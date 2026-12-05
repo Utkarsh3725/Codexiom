@@ -1,0 +1,22 @@
+{
+  "exit_code": 1,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_lookup[star-start]": "pass",
+    "test_feature.py::test_lookup[stop-stop]": "pass",
+    "test_feature.py::test_lookup[secret-secret]": "pass",
+    "test_feature.py::test_lookup[se-None]": "fail",
+    "test_feature.py::test_lookup[missing-None]": "fail",
+    "test_feature.py::test_lookup[STAR-None]": "fail",
+    "test_feature.py::test_default_minimum": "pass",
+    "test_feature.py::test_ambiguity_and_resilient_parsing": "fail",
+    "test_feature.py::test_exact_wins_and_dynamic_registry": "fail",
+    "test_feature.py::test_decorator_options_help_and_completion": "pass",
+    "test_feature.py::test_invalid_minimum[0]": "pass",
+    "test_feature.py::test_invalid_minimum[-1]": "pass",
+    "test_feature.py::test_invalid_minimum[True]": "pass",
+    "test_feature.py::test_invalid_minimum[1.5]": "pass",
+    "test_feature.py::test_invalid_minimum[2]": "pass"
+  }
+}

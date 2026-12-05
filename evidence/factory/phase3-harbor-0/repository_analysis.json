@@ -1,0 +1,1601 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "release": "8.5.1",
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "symbols": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "symbols": [
+        {
+          "name": "is_ascii_encoding",
+          "kind": "FunctionDef",
+          "line": 43,
+          "doc": "Checks if a given encoding is ascii.",
+          "signature": "encoding: str"
+        },
+        {
+          "name": "get_best_encoding",
+          "kind": "FunctionDef",
+          "line": 51,
+          "doc": "Returns the default stream encoding if not found.",
+          "signature": "stream: t.IO[t.Any]"
+        },
+        {
+          "name": "get_binary_stdin",
+          "kind": "FunctionDef",
+          "line": 319,
+          "doc": "",
+          "signature": ""
+        },
+        {
+          "name": "get_binary_stdout",
+          "kind": "FunctionDef",
+          "line": 326,
+          "doc": "",
+          "signature": ""
+        },
+        {
+          "name": "get_binary_stderr",
+          "kind": "FunctionDef",
+          "line": 333,
+          "doc": "",
+          "signature": ""
+        },
+        {
+          "name": "get_text_stdin",
+          "kind": "FunctionDef",
+          "line": 340,
+          "doc": "",
+          "signature": "encoding: str | None=None, errors: str | None=None"
+        },
+        {
+          "name": "get_text_stdout",
+          "kind": "FunctionDef",
+          "line": 347,
+          "doc": "",
+          "signature": "encoding: str | None=None, errors: str | None=None"
+        },
+        {
+          "name": "get_text_stderr",
+          "kind": "FunctionDef",
+          "line": 354,
+          "doc": "",
+          "signature": "encoding: str | None=None, errors: str | None=None"
+        },
+        {
+          "name": "open_stream",
+          "kind": "FunctionDef",
+          "line": 374,
+          "doc": "",
+          "signature": "filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', atomic: bool=False"
+        },
+        {
+          "name": "strip_ansi",
+          "kind": "FunctionDef",
+          "line": 491,
+          "doc": "",
+          "signature": "value: str"
+        },
+        {
+          "name": "should_strip_ansi",
+          "kind": "FunctionDef",
+          "line": 502,
+          "doc": "",
+          "signature": "stream: t.IO[t.Any] | None=None, color: bool | None=None"
+        },
+        {
+          "name": "term_len",
+          "kind": "FunctionDef",
+          "line": 536,
+          "doc": "",
+          "signature": "x: str"
+        },
+        {
+          "name": "isatty",
+          "kind": "FunctionDef",
+          "line": 540,
+          "doc": "",
+          "signature": "stream: t.IO[t.Any]"
+        }
+      ]
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "symbols": [
+        {
+          "name": "ProgressBar",
+          "kind": "ClassDef",
+          "line": 43,
+          "doc": "",
+          "bases": [
+            "t.Generic[V]"
+          ],
+          "methods": [
+            "render_finish(self)",
+            "pct(self)",
+            "time_per_iteration(self)",
+            "eta(self)",
+            "format_eta(self)",
+            "format_pos(self)",
+            "format_pct(self)",
+            "format_bar(self)",
+            "format_progress_line(self)",
+            "render_progress(self)",
+            "make_step(self, n_steps: int)",
+            "update(self, n_steps: int, current_item: V | None=None)",
+            "finish(self)",
+            "generator(self)"
+          ]
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "FunctionDef",
+          "line": 495,
+          "doc": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection.",
+          "signature": "color: bool | None=None"
+        },
+        {
+          "name": "Editor",
+          "kind": "ClassDef",
+          "line": 681,
+          "doc": "",
+          "bases": [],
+          "methods": [
+            "get_editor(self)",
+            "edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]])",
+            "edit(self, text: bytes | bytearray)",
+            "edit(self, text: str | None)",
+            "edit(self, text: str | bytes | bytearray | None)"
+          ]
+        },
+        {
+          "name": "open_url",
+          "kind": "FunctionDef",
+          "line": 797,
+          "doc": "",
+          "signature": "url: str, wait: bool=False, locate: bool=False"
+        }
+      ]
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "symbols": [
+        {
+          "name": "TextWrapper",
+          "kind": "ClassDef",
+          "line": 38,
+          "doc": "``textwrap.TextWrapper`` variant that measures widths by visible\ncharacter count.\n\nANSI escape sequences embedded in chunks, indents, or the placeholder are\nexcluded from the width budget. Without this, styled help text (a styled\n``Usage:`` prefix, a colorized option name, ...) would be wrapped earlier\nthan its visible length warrants and tokens wo",
+          "bases": [
+            "textwrap.TextWrapper"
+          ],
+          "methods": [
+            "extra_indent(self, indent: str)",
+            "indent_only(self, text: str)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/_utils.py",
+      "symbols": [
+        {
+          "name": "Sentinel",
+          "kind": "ClassDef",
+          "line": 7,
+          "doc": "Enum used to define sentinel values.\n\n.. seealso::\n\n    `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.",
+          "bases": [
+            "enum.Enum"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "symbols": [
+        {
+          "name": "ConsoleStream",
+          "kind": "ClassDef",
+          "line": 190,
+          "doc": "",
+          "bases": [],
+          "methods": [
+            "name(self)",
+            "write(self, x: t.AnyStr)",
+            "writelines(self, lines: cabc.Iterable[t.AnyStr])",
+            "isatty(self)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/core.py",
+      "symbols": [
+        {
+          "name": "batch",
+          "kind": "FunctionDef",
+          "line": 124,
+          "doc": "",
+          "signature": "iterable: cabc.Iterable[V], batch_size: int"
+        },
+        {
+          "name": "augment_usage_errors",
+          "kind": "FunctionDef",
+          "line": 129,
+          "doc": "Context manager that attaches extra information to exceptions.",
+          "signature": "ctx: Context, param: Parameter | None=None"
+        },
+        {
+          "name": "iter_params_for_processing",
+          "kind": "FunctionDef",
+          "line": 147,
+          "doc": "Returns all declared parameters in the order they should be processed.\n\nThe declared parameters are re-shuffled depending on the order in which\nthey were invoked, as well as the eagerness of each parameters.\n\nThe invocation order takes precedence over the declaration order. I.e. the\norder in which the user provided them to the CLI is respected.\n\nTh",
+          "signature": "invocation_order: cabc.Sequence[Parameter], declaration_order: cabc.Sequence[Parameter]"
+        },
+        {
+          "name": "ParameterSource",
+          "kind": "ClassDef",
+          "line": 174,
+          "doc": "This is an :class:`~enum.IntEnum` that indicates the source of a\nparameter's value.\n\nUse :meth:`click.Context.get_parameter_source` to get the\nsource for a parameter by name.\n\nMembers are ordered from most explicit to least explicit source.\nThis allows comparison to check if a value was explicitly provided:\n\n.. code-block:: python\n\n    source = ctx",
+          "bases": [
+            "enum.IntEnum"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Context",
+          "kind": "ClassDef",
+          "line": 213,
+          "doc": "The context is a special internal object that holds state relevant\nfor the script execution at every single level.  It's normally invisible\nto commands unless they opt-in to getting access to it.\n\nThe context is useful as it can pass internal objects around and can\ncontrol special execution features such as reading data from\nenvironment variables.\n",
+          "bases": [],
+          "methods": [
+            "protected_args(self)",
+            "to_info_dict(self)",
+            "scope(self, cleanup: bool=True)",
+            "meta(self)",
+            "make_formatter(self)",
+            "with_resource(self, context_manager: AbstractContextManager[V])",
+            "call_on_close(self, f: t.Callable[..., t.Any])",
+            "close(self)",
+            "command_path(self)",
+            "find_root(self)",
+            "find_object(self, object_type: type[V])",
+            "ensure_object(self, object_type: type[V])",
+            "lookup_default(self, name: str, call: t.Literal[True]=True)",
+            "lookup_default(self, name: str, call: t.Literal[False]=...)",
+            "lookup_default(self, name: str, call: bool=True)",
+            "fail(self, message: str)",
+            "abort(self)",
+            "exit(self, code: int=0)",
+            "get_usage(self)",
+            "get_help(self)",
+            "invoke(self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+            "invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any)",
+            "invoke(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+            "forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any)",
+            "set_parameter_source(self, name: str, source: ParameterSource)",
+            "get_parameter_source(self, name: str)"
+          ]
+        },
+        {
+          "name": "Command",
+          "kind": "ClassDef",
+          "line": 960,
+          "doc": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                       ",
+          "bases": [],
+          "methods": [
+            "to_info_dict(self, ctx: Context)",
+            "get_usage(self, ctx: Context)",
+            "get_params(self, ctx: Context)",
+            "format_usage(self, ctx: Context, formatter: HelpFormatter)",
+            "collect_usage_pieces(self, ctx: Context)",
+            "get_help_option_names(self, ctx: Context)",
+            "get_help_option(self, ctx: Context)",
+            "make_parser(self, ctx: Context)",
+            "get_help(self, ctx: Context)",
+            "get_short_help_str(self, limit: int=45)",
+            "format_help(self, ctx: Context, formatter: HelpFormatter)",
+            "format_help_text(self, ctx: Context, formatter: HelpFormatter)",
+            "format_options(self, ctx: Context, formatter: HelpFormatter)",
+            "format_arguments(self, ctx: Context, formatter: HelpFormatter)",
+            "format_epilog(self, ctx: Context, formatter: HelpFormatter)",
+            "make_context(self, info_name: str | None, args: list[str], parent: Context | None=None, **extra: t.Any)",
+            "parse_args(self, ctx: Context, args: list[str])",
+            "invoke(self, ctx: Context)",
+            "shell_complete(self, ctx: Context, incomplete: str)",
+            "main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: t.Literal[True]=True, **extra: t.Any)",
+            "main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=..., **extra: t.Any)",
+            "main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=True, windows_expand_args: bool=True, **extra: t.Any)"
+          ]
+        },
+        {
+          "name": "Group",
+          "kind": "ClassDef",
+          "line": 1671,
+          "doc": "A group is a command that nests other commands (or more groups).\n\n:param name: The name of the group command.\n:param commands: Map names to :class:`Command` objects. Can be a list, which\n    will use :attr:`Command.name` as the keys.\n:param invoke_without_command: Invoke the group's callback even if a\n    subcommand is not given.\n:param no_args_is_",
+          "bases": [
+            "Command"
+          ],
+          "methods": [
+            "to_info_dict(self, ctx: Context)",
+            "add_command(self, cmd: Command, name: str | None=None)",
+            "command(self, __func: t.Callable[..., t.Any])",
+            "command(self, *args: t.Any, **kwargs: t.Any)",
+            "command(self, *args: t.Any, **kwargs: t.Any)",
+            "group(self, __func: t.Callable[..., t.Any])",
+            "group(self, *args: t.Any, **kwargs: t.Any)",
+            "group(self, *args: t.Any, **kwargs: t.Any)",
+            "result_callback(self, replace: bool=False)",
+            "get_command(self, ctx: Context, cmd_name: str)",
+            "list_commands(self, ctx: Context)",
+            "collect_usage_pieces(self, ctx: Context)",
+            "format_options(self, ctx: Context, formatter: HelpFormatter)",
+            "format_commands(self, ctx: Context, formatter: HelpFormatter)",
+            "parse_args(self, ctx: Context, args: list[str])",
+            "invoke(self, ctx: Context)",
+            "resolve_command(self, ctx: Context, args: list[str])",
+            "shell_complete(self, ctx: Context, incomplete: str)"
+          ]
+        },
+        {
+          "name": "CommandCollection",
+          "kind": "ClassDef",
+          "line": 2141,
+          "doc": "A :class:`Group` that looks up subcommands on other groups. If a command\nis not found on this group, each registered source is checked in order.\nParameters on a source are not added to this group, and a source's callback\nis not invoked when invoking its commands. In other words, this \"flattens\"\ncommands in many groups into this one group.\n\n:param n",
+          "bases": [
+            "Group"
+          ],
+          "methods": [
+            "add_source(self, group: Group)",
+            "get_command(self, ctx: Context, cmd_name: str)",
+            "list_commands(self, ctx: Context)"
+          ]
+        },
+        {
+          "name": "Parameter",
+          "kind": "ClassDef",
+          "line": 2209,
+          "doc": "A parameter to a command comes in two versions: they are either\n:class:`Option`\\s or :class:`Argument`\\s.  Other subclasses are currently\nnot supported by design as some of the internals for parsing are\nintentionally not finalized.\n\nSome settings are supported by both options and arguments.\n\n:param param_decls: the parameter declarations for this o",
+          "bases": [
+            "ABC"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "human_readable_name(self)",
+            "make_metavar(self, ctx: Context)",
+            "get_default(self, ctx: Context, call: t.Literal[True]=True)",
+            "get_default(self, ctx: Context, call: bool=...)",
+            "get_default(self, ctx: Context, call: bool=True)",
+            "add_to_parser(self, parser: _OptionParser, ctx: Context)",
+            "consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any])",
+            "type_cast_value(self, ctx: Context, value: t.Any)",
+            "value_is_missing(self, value: t.Any)",
+            "process_value(self, ctx: Context, value: t.Any)",
+            "resolve_envvar_value(self, ctx: Context)",
+            "value_from_envvar(self, ctx: Context)",
+            "handle_parse_result(self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str])",
+            "get_help_record(self, ctx: Context)",
+            "get_usage_pieces(self, ctx: Context)",
+            "get_error_hint(self, ctx: Context | None)",
+            "shell_complete(self, ctx: Context, incomplete: str)"
+          ]
+        },
+        {
+          "name": "Option",
+          "kind": "ClassDef",
+          "line": 2891,
+          "doc": "Options are usually optional values on the command line and\nhave some extra features that arguments don't have.\n\nAll other parameters are passed onwards to the parameter constructor.\n\n:param show_default: Show the default value for this option in its\n    help text. Values are not shown by default, unless\n    :attr:`Context.show_default` is ``True``",
+          "bases": [
+            "Parameter"
+          ],
+          "methods": [
+            "is_bool_flag(self)",
+            "flag_activation_value(self)",
+            "to_info_dict(self)",
+            "get_default(self, ctx: Context, call: bool=True)",
+            "get_error_hint(self, ctx: Context | None)",
+            "add_to_parser(self, parser: _OptionParser, ctx: Context)",
+            "get_help_spec(self, ctx: Context)",
+            "get_help_record(self, ctx: Context)",
+            "get_help_extra(self, ctx: Context)",
+            "prompt_for_value(self, ctx: Context)",
+            "resolve_envvar_value(self, ctx: Context)",
+            "value_from_envvar(self, ctx: Context)",
+            "consume_value(self, ctx: Context, opts: cabc.Mapping[str, Parameter])",
+            "process_value(self, ctx: Context, value: t.Any)"
+          ]
+        },
+        {
+          "name": "Argument",
+          "kind": "ClassDef",
+          "line": 3698,
+          "doc": "Arguments are positional parameters to a command.  They generally\nprovide fewer features than options but can have infinite ``nargs``\nand are required by default.\n\nAll parameters are passed onwards to the constructor of :class:`Parameter`.\n\n:param help: the help string.\n\n.. versionchanged:: 8.5.0\n    Added the ``help`` parameter.",
+          "bases": [
+            "Parameter"
+          ],
+          "methods": [
+            "human_readable_name(self)",
+            "make_metavar(self, ctx: Context)",
+            "get_usage_pieces(self, ctx: Context)",
+            "get_help_record(self, ctx: Context)",
+            "get_error_hint(self, ctx: Context | None)",
+            "add_to_parser(self, parser: _OptionParser, ctx: Context)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "symbols": [
+        {
+          "name": "pass_context",
+          "kind": "FunctionDef",
+          "line": 28,
+          "doc": "Marks a callback as wanting to receive the current context\nobject as first argument.",
+          "signature": "f: t.Callable[te.Concatenate[Context, P], R]"
+        },
+        {
+          "name": "pass_obj",
+          "kind": "FunctionDef",
+          "line": 39,
+          "doc": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system.",
+          "signature": "f: t.Callable[te.Concatenate[T, P], R]"
+        },
+        {
+          "name": "make_pass_decorator",
+          "kind": "FunctionDef",
+          "line": 51,
+          "doc": "Given an object type this creates a decorator that will work\nsimilar to :func:`pass_obj` but instead of passing the object of the\ncurrent context, it will find the innermost context of type\n:func:`object_type`.\n\nThis generates a decorator that works roughly like this::\n\n    from functools import update_wrapper\n\n    def decorator(f):\n        @pass_c",
+          "signature": "object_type: type[T], ensure: bool=False"
+        },
+        {
+          "name": "pass_meta_key",
+          "kind": "FunctionDef",
+          "line": 100,
+          "doc": "Create a decorator that passes a key from\n:attr:`click.Context.meta` as the first argument to the decorated\nfunction.\n\n:param key: Key in ``Context.meta`` to pass.\n:param doc_description: Description of the object being passed,\n    inserted into the decorator's docstring. Defaults to \"the 'key'\n    key from Context.meta\".\n\n.. versionadded:: 8.0",
+          "signature": "key: str, *, doc_description: str | None=None"
+        },
+        {
+          "name": "command",
+          "kind": "FunctionDef",
+          "line": 138,
+          "doc": "",
+          "signature": "name: _AnyCallable"
+        },
+        {
+          "name": "command",
+          "kind": "FunctionDef",
+          "line": 144,
+          "doc": "",
+          "signature": "name: str | None, cls: type[CmdType], **attrs: t.Any"
+        },
+        {
+          "name": "command",
+          "kind": "FunctionDef",
+          "line": 153,
+          "doc": "",
+          "signature": "name: None=None, *, cls: type[CmdType], **attrs: t.Any"
+        },
+        {
+          "name": "command",
+          "kind": "FunctionDef",
+          "line": 163,
+          "doc": "",
+          "signature": "name: str | None=..., cls: None=None, **attrs: t.Any"
+        },
+        {
+          "name": "command",
+          "kind": "FunctionDef",
+          "line": 168,
+          "doc": "Creates a new :class:`Command` and uses the decorated function as\ncallback.  This will also automatically attach all decorated\n:func:`option`\\s and :func:`argument`\\s as parameters to the command.\n\nThe name of the command defaults to the name of the function, converted to\nlowercase, with underscores ``_`` replaced by dashes ``-``, and the suffixes\n",
+          "signature": "name: str | _AnyCallable | None=None, cls: type[CmdType] | None=None, **attrs: t.Any"
+        },
+        {
+          "name": "group",
+          "kind": "FunctionDef",
+          "line": 263,
+          "doc": "",
+          "signature": "name: _AnyCallable"
+        },
+        {
+          "name": "group",
+          "kind": "FunctionDef",
+          "line": 269,
+          "doc": "",
+          "signature": "name: str | None, cls: type[GrpType], **attrs: t.Any"
+        },
+        {
+          "name": "group",
+          "kind": "FunctionDef",
+          "line": 278,
+          "doc": "",
+          "signature": "name: None=None, *, cls: type[GrpType], **attrs: t.Any"
+        },
+        {
+          "name": "group",
+          "kind": "FunctionDef",
+          "line": 288,
+          "doc": "",
+          "signature": "name: str | None=..., cls: None=None, **attrs: t.Any"
+        },
+        {
+          "name": "group",
+          "kind": "FunctionDef",
+          "line": 293,
+          "doc": "Creates a new :class:`Group` with a function as callback.  This\nworks otherwise the same as :func:`command` just that the `cls`\nparameter is set to :class:`Group`.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.",
+          "signature": "name: str | _AnyCallable | None=None, cls: type[GrpType] | None=None, **attrs: t.Any"
+        },
+        {
+          "name": "argument",
+          "kind": "FunctionDef",
+          "line": 324,
+          "doc": "Attaches an argument to the command.  All positional arguments are\npassed as parameter declarations to :class:`Argument`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Argument` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default argument class, refer to",
+          "signature": "*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any"
+        },
+        {
+          "name": "option",
+          "kind": "FunctionDef",
+          "line": 352,
+          "doc": "Attaches an option to the command.  All positional arguments are\npassed as parameter declarations to :class:`Option`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Option` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default option class, refer to :class:",
+          "signature": "*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any"
+        },
+        {
+          "name": "confirmation_option",
+          "kind": "FunctionDef",
+          "line": 380,
+          "doc": "Add a ``--yes`` option which shows a prompt before continuing if\nnot passed. If the prompt is declined, the program will exit.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--yes\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+          "signature": "*param_decls: str, **kwargs: t.Any"
+        },
+        {
+          "name": "password_option",
+          "kind": "FunctionDef",
+          "line": 404,
+          "doc": "Add a ``--password`` option which prompts for a password, hiding\ninput and asking to enter the value again for confirmation.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--password\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+          "signature": "*param_decls: str, **kwargs: t.Any"
+        },
+        {
+          "name": "version_option",
+          "kind": "FunctionDef",
+          "line": 421,
+          "doc": "Add a ``--version`` option which immediately prints the version\nnumber and exits the program.\n\nIf ``version`` is not provided, Click will try to detect it using\n:func:`importlib.metadata.version` to get the version for the\n``package_name``.\n\nIf ``package_name`` is not provided, Click will try to detect it by\ninspecting the stack frames. If the dete",
+          "signature": "version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any"
+        },
+        {
+          "name": "custom_version_option",
+          "kind": "FunctionDef",
+          "line": 559,
+          "doc": "Add a ``--version`` option whose output is produced by ``callback``.\n\nThis is the customizable companion to :func:`version_option`. Where\n:func:`version_option` is intentionally limited to a fixed message and\na small set of values, this option calls ``callback`` to build the\nwhole string to print. Use it when you need values that\n:func:`version_opt",
+          "signature": "callback: t.Callable[[Context], str], *param_decls: str, **kwargs: t.Any"
+        },
+        {
+          "name": "help_option",
+          "kind": "FunctionDef",
+          "line": 601,
+          "doc": "Pre-configured ``--help`` option which immediately prints the help page\nand exits the program.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--help\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+          "signature": "*param_decls: str, **kwargs: t.Any"
+        }
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "symbols": [
+        {
+          "name": "ClickException",
+          "kind": "ClassDef",
+          "line": 35,
+          "doc": "An exception that Click can handle and show to the user.",
+          "bases": [
+            "Exception"
+          ],
+          "methods": [
+            "format_message(self)",
+            "show(self, file: t.IO[t.Any] | None=None)"
+          ]
+        },
+        {
+          "name": "UsageError",
+          "kind": "ClassDef",
+          "line": 68,
+          "doc": "An internal exception that signals a usage error.  This typically\naborts any further handling.\n\n:param message: the error message to display.\n:param ctx: optionally the context that caused this error.  Click will\n            fill in the context automatically in some situations.",
+          "bases": [
+            "ClickException"
+          ],
+          "methods": [
+            "show(self, file: t.IO[t.Any] | None=None)"
+          ]
+        },
+        {
+          "name": "BadParameter",
+          "kind": "ClassDef",
+          "line": 114,
+          "doc": "An exception that formats out a standardized error message for a\nbad parameter.  This is useful when thrown from a callback or type as\nClick will attach contextual information to it (for instance, which\nparameter it is).\n\n.. versionadded:: 2.0\n\n:param param: the parameter object that caused this error.  This can\n              be left out, and Click",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "format_message(self)"
+          ]
+        },
+        {
+          "name": "MissingParameter",
+          "kind": "ClassDef",
+          "line": 159,
+          "doc": "Raised if click required an option or argument but it was not\nprovided when invoking the script.\n\n.. versionadded:: 4.0\n\n:param param_type: a string that indicates the type of the parameter.\n                   The default is to inherit the parameter type from\n                   the given `param`.  Valid values are ``'parameter'``,\n                 ",
+          "bases": [
+            "BadParameter"
+          ],
+          "methods": [
+            "format_message(self)"
+          ]
+        },
+        {
+          "name": "NoSuchOption",
+          "kind": "ClassDef",
+          "line": 232,
+          "doc": "Raised if Click attempted to handle an option that does not exist.\n\n.. versionadded:: 4.0",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "format_message(self)"
+          ]
+        },
+        {
+          "name": "NoSuchCommand",
+          "kind": "ClassDef",
+          "line": 268,
+          "doc": "Raised if Click attempted to handle a command that does not exist.\n\n.. versionadded:: 8.4.0",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "format_message(self)"
+          ]
+        },
+        {
+          "name": "BadOptionUsage",
+          "kind": "ClassDef",
+          "line": 304,
+          "doc": "Raised if an option is generally supplied but the use of the option\nwas incorrect.  This is for instance raised if the number of arguments\nfor an option is not correct.\n\n.. versionadded:: 4.0\n\n:param option_name: the name of the option being used incorrectly.",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "BadArgumentUsage",
+          "kind": "ClassDef",
+          "line": 323,
+          "doc": "Raised if an argument is generally supplied but the use of the argument\nwas incorrect.  This is for instance raised if the number of values\nfor an argument is not correct.\n\n.. versionadded:: 6.0",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "kind": "ClassDef",
+          "line": 332,
+          "doc": "",
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "show(self, file: t.IO[t.Any] | None=None)"
+          ]
+        },
+        {
+          "name": "FileError",
+          "kind": "ClassDef",
+          "line": 342,
+          "doc": "Raised if a file cannot be opened.",
+          "bases": [
+            "ClickException"
+          ],
+          "methods": [
+            "format_message(self)"
+          ]
+        },
+        {
+          "name": "Abort",
+          "kind": "ClassDef",
+          "line": 362,
+          "doc": "An internal signalling exception that signals Click to abort.",
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Exit",
+          "kind": "ClassDef",
+          "line": 366,
+          "doc": "An exception that indicates that the application should exit with some\nstatus code.\n\n:param code: the status code to exit with.",
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/formatting.py",
+      "symbols": [
+        {
+          "name": "measure_table",
+          "kind": "FunctionDef",
+          "line": 14,
+          "doc": "",
+          "signature": "rows: cabc.Iterable[tuple[str, str]]"
+        },
+        {
+          "name": "iter_rows",
+          "kind": "FunctionDef",
+          "line": 24,
+          "doc": "",
+          "signature": "rows: cabc.Iterable[tuple[str, str]], col_count: int"
+        },
+        {
+          "name": "wrap_text",
+          "kind": "FunctionDef",
+          "line": 31,
+          "doc": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` characte",
+          "signature": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False"
+        },
+        {
+          "name": "HelpFormatter",
+          "kind": "ClassDef",
+          "line": 110,
+          "doc": "This class helps with formatting text-based help pages.  It's\nusually just needed for very special internal cases, but it's also\nexposed so that developers can write their own fancy outputs.\n\nAt present, it always writes into memory.\n\n:param indent_increment: the additional increment for each level.\n:param width: the width for the text.  This defau",
+          "bases": [],
+          "methods": [
+            "write(self, string: str)",
+            "indent(self)",
+            "dedent(self)",
+            "write_usage(self, prog: str, args: str='', prefix: str | None=None)",
+            "write_heading(self, heading: str)",
+            "write_paragraph(self)",
+            "write_text(self, text: str)",
+            "write_dl(self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2)",
+            "section(self, name: str)",
+            "indentation(self)",
+            "getvalue(self)"
+          ]
+        },
+        {
+          "name": "join_options",
+          "kind": "FunctionDef",
+          "line": 302,
+          "doc": "Given a list of option strings this joins them in the most appropriate\nway and returns them in the form ``(formatted_string,\nany_prefix_is_slash)`` where the second item in the tuple is a flag that\nindicates if any of the option prefixes was a slash.",
+          "signature": "options: cabc.Iterable[str]"
+        }
+      ]
+    },
+    {
+      "path": "src/click/globals.py",
+      "symbols": [
+        {
+          "name": "get_current_context",
+          "kind": "FunctionDef",
+          "line": 13,
+          "doc": "",
+          "signature": "silent: t.Literal[False]=False"
+        },
+        {
+          "name": "get_current_context",
+          "kind": "FunctionDef",
+          "line": 17,
+          "doc": "",
+          "signature": "silent: bool=..."
+        },
+        {
+          "name": "get_current_context",
+          "kind": "FunctionDef",
+          "line": 20,
+          "doc": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push th",
+          "signature": "silent: bool=False"
+        },
+        {
+          "name": "push_context",
+          "kind": "FunctionDef",
+          "line": 44,
+          "doc": "Pushes a new context to the current stack.",
+          "signature": "ctx: Context"
+        },
+        {
+          "name": "pop_context",
+          "kind": "FunctionDef",
+          "line": 49,
+          "doc": "Removes the top level from the stack.",
+          "signature": ""
+        },
+        {
+          "name": "resolve_color_default",
+          "kind": "FunctionDef",
+          "line": 54,
+          "doc": "Internal helper to get the default value of the color flag.  If a\nvalue is passed it's returned unchanged, otherwise it's looked up from\nthe current context.",
+          "signature": "color: bool | None=None"
+        }
+      ]
+    },
+    {
+      "path": "src/click/parser.py",
+      "symbols": []
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "symbols": [
+        {
+          "name": "shell_complete",
+          "kind": "FunctionDef",
+          "line": 19,
+          "doc": "Perform shell completion for the given CLI program.\n\n:param cli: Command being called.\n:param ctx_args: Extra arguments to pass to\n    ``cli.make_context``.\n:param prog_name: Name of the executable in the shell.\n:param complete_var: Name of the environment variable that holds\n    the completion instruction.\n:param instruction: Value of ``complete_v",
+          "signature": "cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str, instruction: str"
+        },
+        {
+          "name": "CompletionItem",
+          "kind": "ClassDef",
+          "line": 67,
+          "doc": "Represents a completion value and metadata about the value. The\ndefault metadata is ``type`` to indicate special shell handling,\nand ``help`` if a shell supports showing a help string next to the\nvalue.\n\nArbitrary parameters can be passed when creating the object, and\naccessed using ``item.attr``. If an attribute wasn't passed,\naccessing it returns",
+          "bases": [
+            "t.Generic[_ValueT_co]"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ShellComplete",
+          "kind": "ClassDef",
+          "line": 277,
+          "doc": "Base class for providing shell completion support. A subclass for\na given shell will override attributes and methods to implement the\ncompletion instructions (``source`` and ``complete``).\n\n:param cli: Command being called.\n:param prog_name: Name of the executable in the shell.\n:param complete_var: Name of the environment variable that holds\n    th",
+          "bases": [],
+          "methods": [
+            "func_name(self)",
+            "source_vars(self)",
+            "source(self)",
+            "get_completion_args(self)",
+            "get_completions(self, args: list[str], incomplete: str)",
+            "format_completion(self, item: CompletionItem[str])",
+            "complete(self)"
+          ]
+        },
+        {
+          "name": "BashComplete",
+          "kind": "ClassDef",
+          "line": 388,
+          "doc": "Shell completion for Bash.",
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "source(self)",
+            "get_completion_args(self)",
+            "format_completion(self, item: CompletionItem[t.Any])"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "kind": "ClassDef",
+          "line": 447,
+          "doc": "Shell completion for Zsh.",
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item: CompletionItem[str])"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "kind": "ClassDef",
+          "line": 479,
+          "doc": "Shell completion for Fish.",
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item: CompletionItem[str])"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "kind": "ClassDef",
+          "line": 516,
+          "doc": "Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).\n\n.. versionadded:: 8.5.0",
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args(self)",
+            "format_completion(self, item: CompletionItem[str])"
+          ]
+        },
+        {
+          "name": "add_completion_class",
+          "kind": "FunctionDef",
+          "line": 560,
+          "doc": "Register a :class:`ShellComplete` subclass under the given name.\nThe name will be provided by the completion instruction environment\nvariable during completion.\n\n:param cls: The completion class that will handle completion for the\n    shell.\n:param name: Name to register the class under. Defaults to the\n    class's ``name`` attribute.",
+          "signature": "cls: type[_ShellCompleteT], name: str | None=None"
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "FunctionDef",
+          "line": 581,
+          "doc": "",
+          "signature": "shell: t.Literal['bash']"
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "FunctionDef",
+          "line": 583,
+          "doc": "",
+          "signature": "shell: t.Literal['fish']"
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "FunctionDef",
+          "line": 585,
+          "doc": "",
+          "signature": "shell: t.Literal['zsh']"
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "FunctionDef",
+          "line": 587,
+          "doc": "",
+          "signature": "shell: str"
+        },
+        {
+          "name": "get_completion_class",
+          "kind": "FunctionDef",
+          "line": 588,
+          "doc": "Look up a registered :class:`ShellComplete` subclass by the name\nprovided by the completion instruction environment variable. If the\nname isn't registered, returns ``None``.\n\n:param shell: Name the class is registered under.",
+          "signature": "shell: str"
+        },
+        {
+          "name": "split_arg_string",
+          "kind": "FunctionDef",
+          "line": 598,
+          "doc": "Split an argument string as with :func:`shlex.split`, but don't\nfail if the string is incomplete. Ignores a missing closing quote or\nincomplete escape sequence and uses the partial token as-is.\n\n.. code-block:: python\n\n    split_arg_string(\"example 'my file\")\n    [\"example\", \"my file\"]\n\n    split_arg_string(\"example my\\\")\n    [\"example\", \"my\"]\n\n:pa",
+          "signature": "string: str"
+        }
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "symbols": [
+        {
+          "name": "hidden_prompt_func",
+          "kind": "FunctionDef",
+          "line": 79,
+          "doc": "",
+          "signature": "prompt: str"
+        },
+        {
+          "name": "prompt",
+          "kind": "FunctionDef",
+          "line": 139,
+          "doc": "",
+          "signature": "text: str, default: str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: None=None, value_proc: None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True"
+        },
+        {
+          "name": "prompt",
+          "kind": "FunctionDef",
+          "line": 154,
+          "doc": "",
+          "signature": "text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True"
+        },
+        {
+          "name": "prompt",
+          "kind": "FunctionDef",
+          "line": 168,
+          "doc": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the text to show for the prompt.\n:param default: the default value to use if no input happens.  If th",
+          "signature": "text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True"
+        },
+        {
+          "name": "confirm",
+          "kind": "FunctionDef",
+          "line": 289,
+          "doc": "Prompts for confirmation (yes/no question).\n\nIf the user aborts the input by sending a interrupt signal this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the question to ask.\n:param default: The default value to use when no input is given. If\n    ``None``, repeat until input is given.\n:param abort: if this is set to `Tru",
+          "signature": "text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False"
+        },
+        {
+          "name": "get_pager_file",
+          "kind": "FunctionDef",
+          "line": 348,
+          "doc": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection.",
+          "signature": "color: bool | None=None"
+        },
+        {
+          "name": "echo_via_pager",
+          "kind": "FunctionDef",
+          "line": 367,
+          "doc": "This function takes a text and shows it via an environment specific\npager on stdout.\n\n.. versionchanged:: 3.0\n   Added the `color` flag.\n\n:param text_or_generator: the text to page, or alternatively, a\n                          generator emitting the text to page.\n:param color: controls if the pager supports ANSI colors or not.  The\n              d",
+          "signature": "text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None"
+        },
+        {
+          "name": "progressbar",
+          "kind": "FunctionDef",
+          "line": 403,
+          "doc": "",
+          "signature": "*, length: int, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1"
+        },
+        {
+          "name": "progressbar",
+          "kind": "FunctionDef",
+          "line": 423,
+          "doc": "",
+          "signature": "iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1"
+        },
+        {
+          "name": "progressbar",
+          "kind": "FunctionDef",
+          "line": 443,
+          "doc": "This function creates an iterable context manager that can be used\nto iterate over something while showing a progress bar.  It will\neither iterate over the `iterable` or `length` items (that are counted\nup).  While iteration happens, this function will print a rendered\nprogress bar to the given `file` (defaults to stdout) and will attempt\nto calcul",
+          "signature": "iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1"
+        },
+        {
+          "name": "clear",
+          "kind": "FunctionDef",
+          "line": 602,
+          "doc": "Clears the terminal screen.  This will have the effect of clearing\nthe whole visible space of the terminal and moving the cursor to the\ntop left.  This does not do anything if not connected to a terminal.\n\n.. versionadded:: 2.0",
+          "signature": ""
+        },
+        {
+          "name": "style",
+          "kind": "FunctionDef",
+          "line": 641,
+          "doc": "Styles a text with ANSI styles and returns the new string.  By\ndefault the styling is self contained which means that at the end\nof the string a reset code is issued.  This can be prevented by\npassing ``reset=False``.\n\nExamples::\n\n    click.echo(click.style('Hello World!', fg='green'))\n    click.echo(click.style('ATTENTION!', blink=True))\n    click",
+          "signature": "text: t.Any, fg: int | tuple[int, int, int] | str | None=None, bg: int | tuple[int, int, int] | str | None=None, bold: bool | None=None, dim: bool | None=None, underline: bool | None=None, overline: bool | None=None, italic: bool | None=None, blink: bool | None=None, reverse: bool | None=None, strikethrough: bool | None=None, reset: bool=True"
+        },
+        {
+          "name": "unstyle",
+          "kind": "FunctionDef",
+          "line": 768,
+          "doc": "Removes ANSI styling information from a string.  Usually it's not\nnecessary to use this function as Click's echo function will\nautomatically remove styling if necessary.\n\n.. versionadded:: 2.0\n\n:param text: the text to remove style information from.",
+          "signature": "text: str"
+        },
+        {
+          "name": "secho",
+          "kind": "FunctionDef",
+          "line": 780,
+          "doc": "This function combines :func:`echo` and :func:`style` into one\ncall.  As such the following two calls are the same::\n\n    click.secho('Hello World!', fg='green')\n    click.echo(click.style('Hello World!', fg='green'))\n\nAll keyword arguments are forwarded to the underlying functions\ndepending on which one they go with.\n\nNon-string types will be conv",
+          "signature": "message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any"
+        },
+        {
+          "name": "edit",
+          "kind": "FunctionDef",
+          "line": 815,
+          "doc": "",
+          "signature": "text: bytes | bytearray, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=False, extension: str='.txt'"
+        },
+        {
+          "name": "edit",
+          "kind": "FunctionDef",
+          "line": 825,
+          "doc": "",
+          "signature": "text: str, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt'"
+        },
+        {
+          "name": "edit",
+          "kind": "FunctionDef",
+          "line": 835,
+          "doc": "",
+          "signature": "text: None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None"
+        },
+        {
+          "name": "edit",
+          "kind": "FunctionDef",
+          "line": 848,
+          "doc": "Edits the given text in the defined editor.  If an editor is given\n(should be the full path to the executable but the regular operating\nsystem search path is used for finding the executable) it overrides\nthe detected editor.  Optionally, some environment variables can be\nused.  If the editor is closed without changes, `None` is returned.  In\ncase a",
+          "signature": "text: str | bytes | bytearray | None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None"
+        },
+        {
+          "name": "launch",
+          "kind": "FunctionDef",
+          "line": 923,
+          "doc": "This function launches the given URL (or filename) in the default\nviewer application for this file type.  If this is an executable, it\nmight launch the executable in a new session.  The return value is\nthe exit code of the launched application.  Usually, ``0`` indicates\nsuccess.\n\nExamples::\n\n    click.launch('https://click.palletsprojects.com/')\n  ",
+          "signature": "url: str, wait: bool=False, locate: bool=False"
+        },
+        {
+          "name": "getchar",
+          "kind": "FunctionDef",
+          "line": 957,
+          "doc": "Fetches a single character from the terminal and returns it.  This\nwill always return a unicode character and under certain rare\ncircumstances this might return more than one character.  The\nsituations which more than one character is returned is when for\nwhatever reason multiple characters end up in the terminal buffer or\nstandard input was not ac",
+          "signature": "echo: bool=False"
+        },
+        {
+          "name": "raw_terminal",
+          "kind": "FunctionDef",
+          "line": 987,
+          "doc": "",
+          "signature": ""
+        },
+        {
+          "name": "pause",
+          "kind": "FunctionDef",
+          "line": 993,
+          "doc": "This command stops execution and waits for the user to press any\nkey to continue.  This is similar to the Windows batch \"pause\"\ncommand.  If the program is not run through a terminal, this command\nwill instead do nothing.\n\n.. versionadded:: 2.0\n\n.. versionadded:: 4.0\n   Added the `err` parameter.\n\n:param info: The message to print before pausing. D",
+          "signature": "info: str | None=None, err: bool=False"
+        }
+      ]
+    },
+    {
+      "path": "src/click/testing.py",
+      "symbols": [
+        {
+          "name": "EchoingStdin",
+          "kind": "ClassDef",
+          "line": 32,
+          "doc": "",
+          "bases": [],
+          "methods": [
+            "read(self, n: int=-1)",
+            "read1(self, n: int=-1)",
+            "readline(self, n: int=-1)",
+            "readlines(self)"
+          ]
+        },
+        {
+          "name": "BytesIOCopy",
+          "kind": "ClassDef",
+          "line": 117,
+          "doc": "Patch ``io.BytesIO`` to let the written stream be copied to another.\n\n.. versionadded:: 8.2",
+          "bases": [
+            "io.BytesIO"
+          ],
+          "methods": [
+            "flush(self)",
+            "write(self, b: ReadableBuffer)"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "kind": "ClassDef",
+          "line": 138,
+          "doc": "Mixes `<stdout>` and `<stderr>` streams.\n\nThe result is available in the ``output`` attribute.\n\n.. versionadded:: 8.2",
+          "bases": [],
+          "methods": []
+        },
+        {
+          "name": "make_input_stream",
+          "kind": "FunctionDef",
+          "line": 211,
+          "doc": "",
+          "signature": "input: str | bytes | t.IO[t.Any] | None, charset: str"
+        },
+        {
+          "name": "Result",
+          "kind": "ClassDef",
+          "line": 231,
+          "doc": "Holds the captured result of an invoked CLI script.\n\n:param runner: The runner that created the result\n:param stdout_bytes: The standard output as bytes.\n:param stderr_bytes: The standard error as bytes.\n:param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the\n    user would see  it in its terminal.\n:param return_value: The value",
+          "bases": [],
+          "methods": [
+            "output(self)",
+            "stdout(self)",
+            "stderr(self)"
+          ]
+        },
+        {
+          "name": "CliRunner",
+          "kind": "ClassDef",
+          "line": 317,
+          "doc": "The CLI runner provides functionality to invoke a Click command line\nscript for unittesting purposes in a isolated environment.  This only\nworks in single-threaded systems without any concurrency as it changes the\nglobal interpreter state.\n\n:param charset: the character set for the input and output data.\n:param env: a dictionary with environment va",
+          "bases": [],
+          "methods": [
+            "get_default_prog_name(self, cli: Command)",
+            "make_env(self, overrides: cabc.Mapping[str, str | None] | None=None)",
+            "isolation(self, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, color: bool=False)",
+            "invoke(self, cli: Command, args: str | cabc.Sequence[str] | None=None, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, catch_exceptions: bool | None=None, color: bool=False, **extra: t.Any)",
+            "isolated_filesystem(self, temp_dir: str | os.PathLike[str] | None=None)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/click/types.py",
+      "symbols": [
+        {
+          "name": "ParamTypeInfoDict",
+          "kind": "ClassDef",
+          "line": 60,
+          "doc": "",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "methods": []
+        },
+        {
+          "name": "ParamType",
+          "kind": "ClassDef",
+          "line": 65,
+          "doc": "Represents the type of a parameter. Validates and converts values\nfrom the command line or Python into the correct type.\n\nTo implement a custom type, subclass and implement at least the\nfollowing:\n\n-   The :attr:`name` class attribute must be set.\n-   Calling an instance of the type with ``None`` must return\n    ``None``. This is already implemente",
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "get_metavar(self, param: Parameter, ctx: Context)",
+            "get_missing_message(self, param: Parameter, ctx: Context | None)",
+            "convert(self, value: _InputT_contra, param: Parameter | None, ctx: Context | None)",
+            "split_envvar_value(self, rv: str)",
+            "fail(self, message: str, param: Parameter | None=None, ctx: Context | None=None)",
+            "shell_complete(self, ctx: Context, param: Parameter, incomplete: str)"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "kind": "ClassDef",
+          "line": 242,
+          "doc": "",
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ],
+          "methods": [
+            "arity(self)"
+          ]
+        },
+        {
+          "name": "FuncParamType",
+          "kind": "ClassDef",
+          "line": 264,
+          "doc": "",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "convert(self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "kind": "ClassDef",
+          "line": 292,
+          "doc": "",
+          "bases": [
+            "ParamType[t.Any]"
+          ],
+          "methods": [
+            "convert(self, value: _ValueT, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "StringParamType",
+          "kind": "ClassDef",
+          "line": 304,
+          "doc": "",
+          "bases": [
+            "ParamType[str]"
+          ],
+          "methods": [
+            "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "Choice",
+          "kind": "ClassDef",
+          "line": 342,
+          "doc": "The choice type allows a value to be checked against a fixed set\nof supported values.\n\nYou may pass any iterable value which will be converted to a tuple\nand thus will only be iterated once.\n\nThe resulting value will always be one of the originally passed choices.\nSee :meth:`normalize_choice` for more info on the mapping of strings\nto choices. See ",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "normalize_choice(self, choice: object, ctx: Context | None)",
+            "get_metavar(self, param: Parameter, ctx: Context)",
+            "get_missing_message(self, param: Parameter, ctx: Context | None)",
+            "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+            "get_invalid_choice_message(self, value: t.Any, ctx: Context | None)",
+            "shell_complete(self, ctx: Context, param: Parameter, incomplete: str)"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "kind": "ClassDef",
+          "line": 518,
+          "doc": "",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": []
+        },
+        {
+          "name": "DateTime",
+          "kind": "ClassDef",
+          "line": 522,
+          "doc": "The DateTime type converts date strings into `datetime` objects.\n\nThe format strings which are checked are configurable, but default to some\ncommon (non-timezone aware) ISO 8601 formats.\n\nWhen specifying *DateTime* formats, you should only pass a list or a tuple.\nOther iterables, like generators, may lead to surprising results.\n\nThe format strings ",
+          "bases": [
+            "ParamType[datetime]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "get_metavar(self, param: Parameter, ctx: Context)",
+            "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "IntParamType",
+          "kind": "ClassDef",
+          "line": 736,
+          "doc": "",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ],
+          "methods": []
+        },
+        {
+          "name": "IntRange",
+          "kind": "ClassDef",
+          "line": 744,
+          "doc": "Restrict an :data:`click.INT` value to a range of accepted\nvalues. See :ref:`ranges`.\n\nIf ``min`` or ``max`` are not passed, any value is accepted in that\ndirection. If ``min_open`` or ``max_open`` are enabled, the\ncorresponding boundary is not included in the range.\n\nIf ``clamp`` is enabled, a value outside the range is clamped to the\nboundary ins",
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ],
+          "methods": []
+        },
+        {
+          "name": "FloatParamType",
+          "kind": "ClassDef",
+          "line": 768,
+          "doc": "",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ],
+          "methods": []
+        },
+        {
+          "name": "FloatRange",
+          "kind": "ClassDef",
+          "line": 776,
+          "doc": "Restrict a :data:`click.FLOAT` value to a range of accepted\nvalues. See :ref:`ranges`.\n\nIf ``min`` or ``max`` are not passed, any value is accepted in that\ndirection. If ``min_open`` or ``max_open`` are enabled, the\ncorresponding boundary is not included in the range.\n\nIf ``clamp`` is enabled, a value outside the range is clamped to the\nboundary in",
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ],
+          "methods": []
+        },
+        {
+          "name": "BoolParamType",
+          "kind": "ClassDef",
+          "line": 819,
+          "doc": "",
+          "bases": [
+            "ParamType[bool]"
+          ],
+          "methods": [
+            "str_to_bool(value: str | bool)",
+            "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "UUIDParameterType",
+          "kind": "ClassDef",
+          "line": 888,
+          "doc": "",
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ],
+          "methods": [
+            "convert(self, value: uuid.UUID | str, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "FileInfoDict",
+          "kind": "ClassDef",
+          "line": 910,
+          "doc": "",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": []
+        },
+        {
+          "name": "File",
+          "kind": "ClassDef",
+          "line": 915,
+          "doc": "Declares a parameter to be a file for reading or writing.  The file\nis automatically closed once the context tears down (after the command\nfinished working).\n\nFiles can be opened for reading or writing.  The special value ``-``\nindicates stdin or stdout depending on the mode.\n\nBy default, the file is opened for reading text data, but it can also be",
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "resolve_lazy_flag(self, value: str | os.PathLike[str])",
+            "convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None)",
+            "shell_complete(self, ctx: Context, param: Parameter, incomplete: str)"
+          ]
+        },
+        {
+          "name": "PathInfoDict",
+          "kind": "ClassDef",
+          "line": 1050,
+          "doc": "",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Path",
+          "kind": "ClassDef",
+          "line": 1059,
+          "doc": "The ``Path`` type is similar to the :class:`File` type, but\nreturns the filename instead of an open file. Various checks can be\nenabled to validate the type of file and permissions.\n\n:param exists: The file or directory needs to exist for the value to\n    be valid. If this is not set to ``True``, and the file does not\n    exist, then all further ch",
+          "bases": [
+            "ParamType[_PathT_co, str | os.PathLike[str]]",
+            "t.Generic[_PathT_co]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "coerce_path_result(self, value: str | os.PathLike[str])",
+            "convert(self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None)",
+            "shell_complete(self, ctx: Context, param: Parameter, incomplete: str)"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "kind": "ClassDef",
+          "line": 1254,
+          "doc": "",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Tuple",
+          "kind": "ClassDef",
+          "line": 1258,
+          "doc": "The default behavior of Click is to apply a type on a value directly.\nThis works well in most cases, except for when `nargs` is set to a fixed\ncount and different types should be used for different items.  In this\ncase the :class:`Tuple` type can be used.  This type can only be used\nif `nargs` is set to a fixed number.\n\nFor more information see :re",
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ],
+          "methods": [
+            "to_info_dict(self)",
+            "name(self)",
+            "arity(self)",
+            "convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+          ]
+        },
+        {
+          "name": "convert_type",
+          "kind": "FunctionDef",
+          "line": 1347,
+          "doc": "",
+          "signature": "ty: None, default: None=None"
+        },
+        {
+          "name": "convert_type",
+          "kind": "FunctionDef",
+          "line": 1349,
+          "doc": "",
+          "signature": "ty: type | ParamType[t.Any], default: t.Any | None=None"
+        },
+        {
+          "name": "convert_type",
+          "kind": "FunctionDef",
+          "line": 1353,
+          "doc": "",
+          "signature": "ty: t.Any | None, default: t.Any | None=None"
+        },
+        {
+          "name": "convert_type",
+          "kind": "FunctionDef",
+          "line": 1356,
+          "doc": "Find the most appropriate :class:`ParamType` for the given Python\ntype. If the type isn't provided, it can be inferred from a default\nvalue.",
+          "signature": "ty: t.Any | None=None, default: t.Any | None=None"
+        },
+        {
+          "name": "OptionHelpExtra",
+          "kind": "ClassDef",
+          "line": 1433,
+          "doc": "",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "symbols": [
+        {
+          "name": "make_str",
+          "kind": "FunctionDef",
+          "line": 52,
+          "doc": "Converts a value into a valid string.",
+          "signature": "value: t.Any"
+        },
+        {
+          "name": "echo",
+          "kind": "FunctionDef",
+          "line": 240,
+          "doc": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Suppo",
+          "signature": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None"
+        },
+        {
+          "name": "open_file",
+          "kind": "FunctionDef",
+          "line": 381,
+          "doc": "Open a file, with extra behavior to handle ``'-'`` to indicate\na standard stream, lazy open on write, and atomic write. Similar to\nthe behavior of the :class:`~click.File` param type.\n\nIf ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is\nwrapped so that using it in a context manager will not close it.\nThis makes it possible to use the",
+          "signature": "filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False"
+        },
+        {
+          "name": "format_filename",
+          "kind": "FunctionDef",
+          "line": 430,
+          "doc": "Format a filename as a string for display. Ensures the filename can be\ndisplayed by replacing any invalid bytes or surrogate escapes in the name\nwith the replacement character ``�``.\n\nInvalid bytes or surrogate escapes will raise an error when written to a\nstream with ``errors=\"strict\"``. This will typically happen with ``stdout``\nwhen the locale i",
+          "signature": "filename: str | bytes | os.PathLike[str] | os.PathLike[bytes], shorten: bool=False"
+        },
+        {
+          "name": "get_app_dir",
+          "kind": "FunctionDef",
+          "line": 472,
+          "doc": "Returns the config folder for the application.  The default behavior\nis to return whatever is most appropriate for the operating system.\n\nTo give you an idea, for an app called ``\"Foo Bar\"``, something like\nthe following folders could be returned:\n\nMac OS X:\n  ``~/Library/Application Support/Foo Bar``\nMac OS X (POSIX):\n  ``~/.foo-bar``\nUnix:\n  ``~/",
+          "signature": "app_name: str, roaming: bool=True, force_posix: bool=False"
+        }
+      ]
+    }
+  ],
+  "type_converters": [
+    "STRING",
+    "INT",
+    "FLOAT",
+    "BOOL",
+    "UUID"
+  ],
+  "test_files": [
+    "tests/test_abort_interrupt.py",
+    "tests/test_arguments.py",
+    "tests/test_basic.py",
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_compat.py",
+    "tests/test_context.py",
+    "tests/test_custom_classes.py",
+    "tests/test_defaults.py",
+    "tests/test_deprecations.py",
+    "tests/test_exceptions/test_FileError.py",
+    "tests/test_formatting.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_options.py",
+    "tests/test_parser.py",
+    "tests/test_shell_completion.py",
+    "tests/test_stream_lifecycle.py",
+    "tests/test_termui.py",
+    "tests/test_testing.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py",
+    "tests/test_utils/test_KeepOpenFile.py",
+    "tests/test_utils/test_LazyFile.py",
+    "tests/test_utils/test__detect_program_name.py",
+    "tests/test_utils/test__expand_args.py",
+    "tests/test_utils/test_confirm.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_utils/test_echo_via_pager.py",
+    "tests/test_utils/test_format_filename.py",
+    "tests/test_utils/test_make_default_short_help.py",
+    "tests/test_utils/test_open_file.py",
+    "tests/test_utils/test_prompt.py",
+    "tests/test_utils/test_sentinel.py",
+    "tests/test_utils/test_style.py"
+  ]
+}

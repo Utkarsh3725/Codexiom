@@ -1,0 +1,179 @@
+.F..FFFFFFF.....                                                         [100%]
+=================================== FAILURES ===================================
+___________________________ test_lookup[star-start] ____________________________
+
+token = 'star', want = 'start'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+        found = root.get_command(click.Context(root), token)
+>       assert (found.name if found else None) == want
+E       AssertionError: assert None == 'start'
+
+/tests/test_feature.py:30: AssertionError
+_____________________________ test_lookup[se-None] _____________________________
+
+token = 'se', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffb1b7e4e0>
+cmd_name = 'se'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if not len(matches) == 1:
+>           return matches[0][1]
+                   ^^^^^^^^^^
+E           IndexError: list index out of range
+
+src/click/core.py:3848: IndexError
+__________________________ test_lookup[missing-None] ___________________________
+
+token = 'missing', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffb1b8b1a0>
+cmd_name = 'missing'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if not len(matches) == 1:
+>           return matches[0][1]
+                   ^^^^^^^^^^
+E           IndexError: list index out of range
+
+src/click/core.py:3848: IndexError
+____________________________ test_lookup[STAR-None] ____________________________
+
+token = 'STAR', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffb1b89940>
+cmd_name = 'STAR'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if not len(matches) == 1:
+>           return matches[0][1]
+                   ^^^^^^^^^^
+E           IndexError: list index out of range
+
+src/click/core.py:3848: IndexError
+_____________________________ test_default_minimum _____________________________
+
+    def test_default_minimum():
+        root = api()("tool")
+        command = click.Command("launch")
+        root.add_command(command)
+>       assert root.get_command(click.Context(root), "l") is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffb1b8bce0>, 'l')
+E        +    where get_command = <PrefixGroup tool>.get_command
+E        +    and   <click.core.Context object at 0xffffb1b8bce0> = <class 'click.core.Context'>(<PrefixGroup tool>)
+E        +      where <class 'click.core.Context'> = click.Context
+
+/tests/test_feature.py:37: AssertionError
+_____________________ test_ambiguity_and_resilient_parsing _____________________
+
+    def test_ambiguity_and_resilient_parsing():
+        root = group()
+>       with pytest.raises(click.UsageError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UsageError
+
+/tests/test_feature.py:42: Failed
+_____________________ test_exact_wins_and_dynamic_registry _____________________
+
+    def test_exact_wins_and_dynamic_registry():
+        root = group(min_prefix=10)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "start").name == "start"
+        assert root.get_command(ctx, "star") is None
+        root = group(min_prefix=1)
+        ctx = click.Context(root)
+        root.add_command(click.Command("sta", hidden=True))
+        assert root.get_command(ctx, "sta").name == "sta"
+        root.add_command(click.Command("launch"))
+>       assert root.get_command(ctx, "la").name == "launch"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'name'
+
+/tests/test_feature.py:63: AttributeError
+__________________ test_decorator_options_help_and_completion __________________
+
+    def test_decorator_options_help_and_completion():
+        @click.group(cls=api())
+        def cli():
+            pass
+        @cli.command()
+        @click.option("--value", default="ok")
+        def launch(value):
+            click.echo(value)
+        result = CliRunner().invoke(cli, ["lau", "--value", "payload"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_lookup[star-start] - AssertionError: as...
+FAILED ../tests/test_feature.py::test_lookup[se-None] - IndexError: list inde...
+FAILED ../tests/test_feature.py::test_lookup[missing-None] - IndexError: list...
+FAILED ../tests/test_feature.py::test_lookup[STAR-None] - IndexError: list in...
+FAILED ../tests/test_feature.py::test_default_minimum - AssertionError: asser...
+FAILED ../tests/test_feature.py::test_ambiguity_and_resilient_parsing - Faile...
+FAILED ../tests/test_feature.py::test_exact_wins_and_dynamic_registry - Attri...
+FAILED ../tests/test_feature.py::test_decorator_options_help_and_completion
+8 failed, 8 passed in 0.10s

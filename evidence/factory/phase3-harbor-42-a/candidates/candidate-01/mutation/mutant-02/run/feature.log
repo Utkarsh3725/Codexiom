@@ -1,0 +1,159 @@
+.FF.F..FF..F..........                                                   [100%]
+=================================== FAILURES ===================================
+__________________ test_confirmation[GO-GO\n-kwargs0-True-1] ___________________
+
+token = 'GO', input = 'GO\n', kwargs = {}, want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+________________ test_confirmation[GO-no\nGO\n-kwargs1-True-2] _________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+_________________ test_confirmation[GO-\nGO\n-kwargs3-True-2] __________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+_________________ test_confirmation[ GO -GO\n-kwargs6-True-1] __________________
+
+token = ' GO ', input = 'GO\n', kwargs = {'strip': True}, want = True
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1] _____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': False}
+want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [False] == [True]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+_________________ test_stop_consuming_after_success_and_stderr _________________
+
+    def test_stop_consuming_after_success_and_stderr():
+        fn = api()
+        @click.command()
+        def cmd():
+            assert fn("Confirm", "GO", attempts=3, err=True) is True
+            click.echo(click.prompt("Next"))
+        result = CliRunner().invoke(cmd, input="GO\nremaining\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: SystemExit(1)
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/tests/test_feature.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_confirmation[GO-GO\n-kwargs0-True-1] - ...
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs1-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs3-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[ GO -GO\n-kwargs6-True-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]
+FAILED ../tests/test_feature.py::test_stop_consuming_after_success_and_stderr
+6 failed, 16 passed in 0.05s

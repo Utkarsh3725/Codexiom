@@ -1,0 +1,945 @@
+{
+  "run_id": "phase3-harbor-0",
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_archive_sha256": "5759183edc76aef412ff0ac6c71c7ae5491df523d96fff7e190d1c8c0dceb34e",
+  "provider": "rules",
+  "model": null,
+  "seed": 0,
+  "grammar": "multi-module",
+  "requested": 5,
+  "accepted": [
+    {
+      "symbol": "assert_output_lines",
+      "symbols": [
+        "assert_output_lines"
+      ],
+      "title": "Add assert_output_lines",
+      "families": [
+        "output-assertion"
+      ],
+      "specification": {
+        "family": "output-assertion",
+        "policy": {
+          "mode": "subsequence"
+        },
+        "interface": "assert_output_lines(result, expected, *, stream=\"output\", mode='subsequence', strip_ansi=True, skip_empty=False) -> None",
+        "requirements": [
+          "Select result.output, result.stdout or result.stderr. Require stream in those three names and mode in exact/subsequence (ValueError). Consume expected string lines once; a bare string or any non-string entry raises TypeError.",
+          "Split the selected captured text with str.splitlines. Optionally remove ANSI styling from both actual and expected lines; optionally discard only empty lines from both sides. Preserve whitespace otherwise.",
+          "In exact mode require equal ordered line sequences. In subsequence mode every expected line must match a distinct actual line in order, allowing extra actual lines between matches. Duplicate expected lines require distinct occurrences.",
+          "Return None on success; otherwise raise AssertionError with a message identifying the stream and containing reprs of normalized expected and actual line lists. Do not mutate the Result or input expected collection.",
+          "Expose the helper in click.testing only. Support actual CliRunner results, including separate stdout/stderr and mixed output."
+        ],
+        "overlap_review": "Result exposes decoded streams and normalizes CRLF. It has no line-assertion API. This adds explicit ordered-subsequence and normalization policies over captured output; plain equality remains sufficient for simple snapshots.",
+        "capabilities": [
+          {
+            "symbol": "Result",
+            "methods": []
+          },
+          {
+            "symbol": "CliRunner",
+            "methods": [
+              "invoke"
+            ]
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 0,
+      "modules": [
+        "src/click/testing.py"
+      ],
+      "category": "test-observation",
+      "complexity": 1,
+      "status": "accepted",
+      "path": "generated_tasks/phase3-harbor-0/assert-output-lines",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "assert_output_lines"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "a05441090b52802e1390e44cba24a332d4455e5b64110af9e59da61d72384af7",
+        "duration_sec": 24.59,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 20,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-01/harbor/nop/2026-12-06__03-00-15/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-01/harbor/nop/2026-12-06__03-00-15/assert-output-lines__Bdox2RK/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 20,
+          "feature_passed": 20,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-01/harbor/oracle/2026-12-06__03-00-27/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-01/harbor/oracle/2026-12-06__03-00-27/assert-output-lines__aoBHQBL/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 20,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "a05441090b52802e1390e44cba24a332d4455e5b64110af9e59da61d72384af7",
+      "mutation": {
+        "attempted": 2,
+        "killed": 2,
+        "survived": 0,
+        "invalid": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "negate-if-assert_output_lines-L824",
+            "status": "killed",
+            "feature_failed": 15
+          },
+          {
+            "name": "negate-if-assert_output_lines-L821",
+            "status": "killed",
+            "feature_failed": 5
+          }
+        ],
+        "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+      }
+    },
+    {
+      "symbol": "echo_records",
+      "symbols": [
+        "echo_records"
+      ],
+      "title": "Add echo_records",
+      "families": [
+        "records"
+      ],
+      "specification": {
+        "family": "records",
+        "policy": {
+          "numbered": false
+        },
+        "interface": "echo_records(records, *, prefix=\"\", numbered=False, start=1, skip_empty=False, file=None, err=False, color=None) -> int",
+        "requirements": [
+          "Consume an iterable of string records once, in order. Each record is one output unit, even if it contains embedded newlines. Non-string records raise TypeError when encountered.",
+          "Prefix each emitted record with prefix, then (when numbered) its decimal index followed by \": \". Append one newline using echo and preserve its file, err and color behavior.",
+          "With skip_empty=True, skip only the empty string; skipped records do not advance numbering. Return the number of emitted records, including when numbering is disabled.",
+          "Validate prefix as str (TypeError) and start as an integer excluding bool (ValueError) before consuming records. Negative and zero starts are valid. Partial output before an invalid record is retained."
+        ],
+        "overlap_review": "echo emits one object; echo_via_pager streams through a pager. Neither provides record numbering, filtering and an emitted-record count. This is a convenience composition, not a replacement for echo.",
+        "capabilities": [
+          {
+            "symbol": "echo",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 1,
+      "modules": [
+        "src/click/utils.py"
+      ],
+      "category": "stream-output",
+      "complexity": 2,
+      "status": "accepted",
+      "path": "generated_tasks/phase3-harbor-0/echo-records",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "echo_records"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "a69787c8c64c41f05ae57c18351969a12403a01cdd3be5a914519477314ef7df",
+        "duration_sec": 24.74,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 14,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-02/harbor/nop/2026-12-06__03-00-49/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-02/harbor/nop/2026-12-06__03-00-49/echo-records__Jgfw6Ti/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 14,
+          "feature_passed": 14,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-02/harbor/oracle/2026-12-06__03-01-01/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-02/harbor/oracle/2026-12-06__03-01-01/echo-records__JL4cTYZ/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 14,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "a69787c8c64c41f05ae57c18351969a12403a01cdd3be5a914519477314ef7df",
+      "mutation": {
+        "attempted": 2,
+        "killed": 2,
+        "survived": 0,
+        "invalid": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "negate-if-echo_records-L692",
+            "status": "killed",
+            "feature_failed": 10
+          },
+          {
+            "name": "negate-if-echo_records-L689",
+            "status": "killed",
+            "feature_failed": 10
+          }
+        ],
+        "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+      }
+    },
+    {
+      "symbol": "PrefixGroup",
+      "symbols": [
+        "PrefixGroup"
+      ],
+      "title": "Add PrefixGroup",
+      "families": [
+        "prefix-command"
+      ],
+      "specification": {
+        "family": "prefix-command",
+        "policy": {
+          "min_prefix": 1
+        },
+        "interface": "PrefixGroup(*args, min_prefix=1, **kwargs), a Group subclass",
+        "requirements": [
+          "Exact command names always win, including hidden commands. Otherwise resolve a unique visible command whose registered name starts with the requested token, case sensitively.",
+          "Prefix tokens shorter than min_prefix and unknown tokens return None from get_command. Exclude hidden commands from abbreviation matching. Resolve against current registered commands on every call.",
+          "Ambiguous prefixes raise UsageError mentioning all matches in sorted order; return None instead during resilient parsing. CLI invocations must retain ordinary Click usage-error exit behavior.",
+          "Require min_prefix to be a positive integer excluding bool (ValueError). Existing Group decorators, command options, help and completion must continue working; list_commands lists canonical names only.",
+          "Export PrefixGroup from click and click.core. Regular Group behavior must remain unchanged."
+        ],
+        "overlap_review": "Group.get_command uses exact lookup; resolve_command supports token normalization and NoSuchCommand suggestions. Custom Group subclasses can implement abbreviation. This promotes a bounded opt-in policy to a built-in API; it does not claim a new command-resolution concept.",
+        "capabilities": [
+          {
+            "symbol": "Group",
+            "methods": [
+              "get_command",
+              "list_commands"
+            ]
+          },
+          {
+            "symbol": "Context",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 2,
+      "modules": [
+        "src/click/core.py"
+      ],
+      "category": "command-resolution",
+      "complexity": 3,
+      "status": "accepted",
+      "path": "generated_tasks/phase3-harbor-0/prefix-group",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "PrefixGroup"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "a2d3148ac355f50a85aefba179b72baf082b5172a3494acc2cc8ed93cfd2ae7b",
+        "duration_sec": 25.25,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 16,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-03/harbor/nop/2026-12-06__03-01-23/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-03/harbor/nop/2026-12-06__03-01-23/prefix-group__z2NSE88/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 16,
+          "feature_passed": 16,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-03/harbor/oracle/2026-12-06__03-01-36/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-03/harbor/oracle/2026-12-06__03-01-36/prefix-group__8rgwRYD/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 16,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "a2d3148ac355f50a85aefba179b72baf082b5172a3494acc2cc8ed93cfd2ae7b",
+      "mutation": {
+        "attempted": 2,
+        "killed": 2,
+        "survived": 0,
+        "invalid": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "negate-if-PrefixGroup-L3849",
+            "status": "killed",
+            "feature_failed": 5
+          },
+          {
+            "name": "negate-if-PrefixGroup-L3847",
+            "status": "killed",
+            "feature_failed": 8
+          }
+        ],
+        "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+      }
+    },
+    {
+      "symbol": "ListFormatter",
+      "symbols": [
+        "ListFormatter"
+      ],
+      "title": "Add ListFormatter",
+      "families": [
+        "list-format"
+      ],
+      "specification": {
+        "family": "list-format",
+        "policy": {
+          "numbered": true
+        },
+        "interface": "ListFormatter(HelpFormatter); write_items(items, *, marker=\"*\", numbered=True, start=1) -> None",
+        "requirements": [
+          "Add an opt-in HelpFormatter subclass with write_items. Consume string items once; preserve order and the current formatter indentation.",
+          "Use marker plus one space, or decimal index plus \". \" when numbered. Numbering starts at start and advances for every item. Continuation lines align after the visible prefix.",
+          "Wrap each item with existing Click wrap_text semantics and the formatter width. Preserve ANSI sequences and measure prefix width without ANSI codes. Empty items emit only the indented marker with a newline (no trailing separator space).",
+          "Before consuming items, require a nonempty string marker without CR or LF (ValueError), an integer start excluding bool (ValueError), and space for at least one content character after the first prefix (ValueError). Recheck width for subsequent numbered prefixes. Non-string items raise TypeError.",
+          "Append to the existing buffer and leave current_indent unchanged. Inherited HelpFormatter behavior remains available."
+        ],
+        "overlap_review": "HelpFormatter.write_dl formats two-column definitions; write_text wraps prose. wrap_text already supplies ANSI-aware wrapping. The new API adds list enumeration and hanging indentation, delegating wrapping rather than reimplementing it.",
+        "capabilities": [
+          {
+            "symbol": "HelpFormatter",
+            "methods": [
+              "write",
+              "getvalue",
+              "indentation"
+            ]
+          },
+          {
+            "symbol": "wrap_text",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 3,
+      "modules": [
+        "src/click/formatting.py"
+      ],
+      "category": "help-layout",
+      "complexity": 2,
+      "status": "accepted",
+      "path": "generated_tasks/phase3-harbor-0/list-formatter",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "ListFormatter"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "cd49e15c40dca2b02e0ed4b459069ed470015c90b21a156e15e2d23b70138f52",
+        "duration_sec": 25.73,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 14,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-04/harbor/nop/2026-12-06__03-01-58/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-04/harbor/nop/2026-12-06__03-01-58/list-formatter__cHByoLj/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 14,
+          "feature_passed": 14,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-04/harbor/oracle/2026-12-06__03-02-10/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-04/harbor/oracle/2026-12-06__03-02-10/list-formatter__PvmLtwt/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 14,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "cd49e15c40dca2b02e0ed4b459069ed470015c90b21a156e15e2d23b70138f52",
+      "mutation": {
+        "attempted": 2,
+        "killed": 2,
+        "survived": 0,
+        "invalid": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "negate-if-ListFormatter-L341",
+            "status": "killed",
+            "feature_failed": 7
+          },
+          {
+            "name": "negate-if-ListFormatter-L339",
+            "status": "killed",
+            "feature_failed": 7
+          }
+        ],
+        "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+      }
+    },
+    {
+      "symbol": "confirm_token",
+      "symbols": [
+        "confirm_token"
+      ],
+      "title": "Add confirm_token",
+      "families": [
+        "token-confirm"
+      ],
+      "specification": {
+        "family": "token-confirm",
+        "policy": {
+          "case_sensitive": false
+        },
+        "interface": "confirm_token(text, token, *, attempts=1, case_sensitive=False, strip=False, err=False) -> bool",
+        "requirements": [
+          "Prompt for a specified confirmation token up to attempts times and return True on the first match, False on exhaustion. Every entered line, including empty input, consumes an attempt; do not consume input after success.",
+          "Apply optional strip to both the entered value and token, then Unicode casefold to both when case_sensitive=False. Otherwise require exact equality.",
+          "Require token to be a nonempty string without CR or LF, remaining nonempty after optional stripping (ValueError), and attempts to be a positive integer excluding bool (ValueError). Validate before prompting.",
+          "Use Click prompt behavior with text and suffix \": \", without showing a default or choices. Route prompts to stderr when err=True. EOF and keyboard interrupts retain Click Abort behavior; mismatches need no extra diagnostic."
+        ],
+        "overlap_review": "confirm accepts yes/no and prompt(confirmation_prompt=True) repeats user input. Neither verifies a predetermined token with a finite attempt budget. This is typed-phrase confirmation, not authentication.",
+        "capabilities": [
+          {
+            "symbol": "prompt",
+            "methods": []
+          },
+          {
+            "symbol": "confirm",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 4,
+      "modules": [
+        "src/click/termui.py"
+      ],
+      "category": "interactive-input",
+      "complexity": 3,
+      "status": "accepted",
+      "path": "generated_tasks/phase3-harbor-0/confirm-token",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "confirm_token"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "0aed3188a9ec8349a49f640b3532af952286bc75c91705051243fe66849915f2",
+        "duration_sec": 25.39,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 22,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-05/harbor/nop/2026-12-06__03-02-33/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-05/harbor/nop/2026-12-06__03-02-33/confirm-token__Rb78Jtz/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 22,
+          "feature_passed": 22,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-05/harbor/oracle/2026-12-06__03-02-46/result.json",
+          "verifier": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-0/candidates/candidate-05/harbor/oracle/2026-12-06__03-02-46/confirm-token__6KRGZ5A/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 22,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "0aed3188a9ec8349a49f640b3532af952286bc75c91705051243fe66849915f2",
+      "mutation": {
+        "attempted": 2,
+        "killed": 2,
+        "survived": 0,
+        "invalid": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "negate-if-confirm_token-L1044",
+            "status": "killed",
+            "feature_failed": 11
+          },
+          {
+            "name": "negate-if-confirm_token-L1042",
+            "status": "killed",
+            "feature_failed": 6
+          }
+        ],
+        "limitation": "Bounded condition-negation mutants; surviving mutants may be equivalent. No invalid mutants count as kills."
+      }
+    }
+  ],
+  "rejected": [],
+  "drafts": [],
+  "complete": true,
+  "draft_complete": false
+}

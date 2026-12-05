@@ -1,0 +1,9 @@
+{
+  "feature_total": 22,
+  "regression_required": 2434,
+  "baseline_counts": {
+    "pass": 2434,
+    "xfail": 1,
+    "skip": 24
+  }
+}

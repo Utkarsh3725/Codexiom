@@ -1,0 +1,192 @@
+{
+  "symbol": "IntExcluded",
+  "symbols": [
+    "IntExcluded"
+  ],
+  "title": "Add IntExcluded public parameter type",
+  "families": [
+    "exclusion"
+  ],
+  "specification": {
+    "symbol": "IntExcluded",
+    "keys": [
+      "exclude"
+    ],
+    "base": "INT",
+    "output": "int",
+    "requirements": [
+      "Convert using INT and reject only explicitly excluded integer values; all other valid integers are accepted.",
+      "Snapshot the excluded iterable at construction. Empty exclusions are allowed. Non-integer entries raise ValueError."
+    ],
+    "examples": [
+      [
+        {},
+        "-3",
+        -3,
+        true
+      ],
+      [
+        {},
+        "abc",
+        null,
+        false
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "4",
+        4,
+        true
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        3,
+        null,
+        false
+      ],
+      [
+        {
+          "excluded": []
+        },
+        "-3",
+        -3,
+        true
+      ],
+      [
+        {
+          "excluded": []
+        },
+        "abc",
+        null,
+        false
+      ],
+      [
+        {},
+        3,
+        3,
+        true
+      ],
+      [
+        {},
+        "01",
+        1,
+        true
+      ],
+      [
+        {
+          "excluded": []
+        },
+        "01",
+        1,
+        true
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "-1",
+        -1,
+        true
+      ],
+      [
+        {
+          "excluded": []
+        },
+        3,
+        3,
+        true
+      ],
+      [
+        {},
+        "4",
+        4,
+        true
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "01",
+        1,
+        true
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "abc",
+        null,
+        false
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "3",
+        null,
+        false
+      ],
+      [
+        {},
+        "0",
+        null,
+        false
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "0",
+        null,
+        false
+      ],
+      [
+        {
+          "excluded": [
+            0,
+            3,
+            -3
+          ]
+        },
+        "-3",
+        null,
+        false
+      ]
+    ],
+    "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 46
+}

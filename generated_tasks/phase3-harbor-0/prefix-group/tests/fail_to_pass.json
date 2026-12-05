@@ -1,0 +1,18 @@
+[
+  "test_feature.py::test_ambiguity_and_resilient_parsing",
+  "test_feature.py::test_decorator_options_help_and_completion",
+  "test_feature.py::test_default_minimum",
+  "test_feature.py::test_exact_wins_and_dynamic_registry",
+  "test_feature.py::test_invalid_minimum[-1]",
+  "test_feature.py::test_invalid_minimum[0]",
+  "test_feature.py::test_invalid_minimum[1.5]",
+  "test_feature.py::test_invalid_minimum[2]",
+  "test_feature.py::test_invalid_minimum[True]",
+  "test_feature.py::test_lookup[STAR-None]",
+  "test_feature.py::test_lookup[missing-None]",
+  "test_feature.py::test_lookup[se-None]",
+  "test_feature.py::test_lookup[secret-secret]",
+  "test_feature.py::test_lookup[star-start]",
+  "test_feature.py::test_lookup[stop-stop]",
+  "test_feature.py::test_public_export"
+]

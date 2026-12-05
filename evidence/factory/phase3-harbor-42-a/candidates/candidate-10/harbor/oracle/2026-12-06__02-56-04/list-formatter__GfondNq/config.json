@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase3-harbor-42-a/list-formatter"
+    },
+    "trial_name": "list-formatter__GfondNq",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase3-harbor-42-a/candidates/candidate-10/harbor/oracle/2026-12-06__02-56-04",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "32ce7dd7-0fd3-47c6-97ae-4bfcf3f16af6"
+}

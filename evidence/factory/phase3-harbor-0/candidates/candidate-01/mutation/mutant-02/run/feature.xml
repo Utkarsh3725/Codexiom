@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="20" time="0.069" timestamp="2026-12-05T21:30:42.956101+00:00" hostname="69db3e6d098f"><testcase classname="test_feature" name="test_matching[actual0-expected0-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual1-expected1-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual2-expected2-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual3-expected3-subsequence-True]" time="0.000"><failure message="AssertionError: output: expected ['a', 'a'], actual ['a', 'a']">actual = ['a', 'a'], expected = ['a', 'a'], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [(['x'], [], 'exact', False), ([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a', 'b'], ['a', 'b'], 'exact', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'subsequence', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['a', 'a'], stream = 'output'
+mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='subsequence', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+        actual = getattr(result, stream).splitlines()
+        if strip_ansi:
+            actual = [unstyle(line) for line in actual]
+            expected = [unstyle(line) for line in expected]
+        if skip_empty:
+            actual = [line for line in actual if line != '']
+            expected = [line for line in expected if line != '']
+        if mode == 'exact':
+            matched = actual == expected
+        else:
+            position = 0
+            for line in actual:
+                if not (position &lt; len(expected) and line == expected[position]):
+                    position += 1
+            matched = position == len(expected)
+        if not matched:
+&gt;           raise AssertionError(f'{stream}: expected {expected!r}, actual {actual!r}')
+E           AssertionError: output: expected ['a', 'a'], actual ['a', 'a']
+
+src/click/testing.py:824: AssertionError</failure></testcase><testcase classname="test_feature" name="test_matching[actual4-expected4-subsequence-False]" time="0.000"><failure message="Failed: DID NOT RAISE AssertionError">actual = ['b', 'a'], expected = ['a', 'b'], mode = 'subsequence'
+success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [(['x'], [], 'exact', False), ([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a', 'b'], ['a', 'b'], 'exact', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'subsequence', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+&gt;           with pytest.raises(AssertionError) as exc:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE AssertionError
+
+/tests/test_feature.py:33: Failed</failure></testcase><testcase classname="test_feature" name="test_matching[actual5-expected5-subsequence-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual6-expected6-subsequence-True]" time="0.000"><failure message="AssertionError: output: expected ['a', 'b'], actual ['a', 'x', 'b']">actual = ['a', 'x', 'b'], expected = ['a', 'b'], mode = 'subsequence'
+success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [(['x'], [], 'exact', False), ([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a', 'b'], ['a', 'b'], 'exact', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'subsequence', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['a', 'b'], stream = 'output'
+mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='subsequence', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+        actual = getattr(result, stream).splitlines()
+        if strip_ansi:
+            actual = [unstyle(line) for line in actual]
+            expected = [unstyle(line) for line in expected]
+        if skip_empty:
+            actual = [line for line in actual if line != '']
+            expected = [line for line in expected if line != '']
+        if mode == 'exact':
+            matched = actual == expected
+        else:
+            position = 0
+            for line in actual:
+                if not (position &lt; len(expected) and line == expected[position]):
+                    position += 1
+            matched = position == len(expected)
+        if not matched:
+&gt;           raise AssertionError(f'{stream}: expected {expected!r}, actual {actual!r}')
+E           AssertionError: output: expected ['a', 'b'], actual ['a', 'x', 'b']
+
+src/click/testing.py:824: AssertionError</failure></testcase><testcase classname="test_feature" name="test_matching[actual7-expected7-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual8-expected8-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual9-expected9-subsequence-True]" time="0.000"><failure message="AssertionError: output: expected [], actual ['x']">actual = ['x'], expected = [], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [(['x'], [], 'exact', False), ([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a', 'b'], ['a', 'b'], 'exact', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'subsequence', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [], stream = 'output', mode = 'subsequence'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='subsequence', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+        actual = getattr(result, stream).splitlines()
+        if strip_ansi:
+            actual = [unstyle(line) for line in actual]
+            expected = [unstyle(line) for line in expected]
+        if skip_empty:
+            actual = [line for line in actual if line != '']
+            expected = [line for line in expected if line != '']
+        if mode == 'exact':
+            matched = actual == expected
+        else:
+            position = 0
+            for line in actual:
+                if not (position &lt; len(expected) and line == expected[position]):
+                    position += 1
+            matched = position == len(expected)
+        if not matched:
+&gt;           raise AssertionError(f'{stream}: expected {expected!r}, actual {actual!r}')
+E           AssertionError: output: expected [], actual ['x']
+
+src/click/testing.py:824: AssertionError</failure></testcase><testcase classname="test_feature" name="test_default_policy" time="0.000"><failure message="AssertionError: output: expected ['a', 'b'], actual ['a', 'extra', 'b']">def test_default_policy():
+        fn = api()
+        result = result_for(["a", "extra", "b"])
+&gt;       assert fn(result, ["a", "b"]) is None
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['a', 'b'], stream = 'output'
+mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='subsequence', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+        actual = getattr(result, stream).splitlines()
+        if strip_ansi:
+            actual = [unstyle(line) for line in actual]
+            expected = [unstyle(line) for line in expected]
+        if skip_empty:
+            actual = [line for line in actual if line != '']
+            expected = [line for line in expected if line != '']
+        if mode == 'exact':
+            matched = actual == expected
+        else:
+            position = 0
+            for line in actual:
+                if not (position &lt; len(expected) and line == expected[position]):
+                    position += 1
+            matched = position == len(expected)
+        if not matched:
+&gt;           raise AssertionError(f'{stream}: expected {expected!r}, actual {actual!r}')
+E           AssertionError: output: expected ['a', 'b'], actual ['a', 'extra', 'b']
+
+src/click/testing.py:824: AssertionError</failure></testcase><testcase classname="test_feature" name="test_stream_selection[output]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stdout]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stderr]" time="0.000" /><testcase classname="test_feature" name="test_normalization" time="0.000" /><testcase classname="test_feature" name="test_invalid_configuration[kwargs0]" time="0.000" /><testcase classname="test_feature" name="test_invalid_configuration[kwargs1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[line]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected2]" time="0.000" /></testsuite></testsuites>

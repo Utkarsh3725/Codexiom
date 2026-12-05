@@ -1,0 +1,15 @@
+Feature exit=1; regression exit=0
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs7] - Attr...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[x-kwargs8] - Attr...
+22 failed in 0.08s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.12s
+{
+  "reward": 0.0,
+  "feature_passed": 0,
+  "feature_total": 22,
+  "feature_failed": 22,
+  "regression_required": 2434,
+  "regression_failed": []
+}

@@ -1,0 +1,41 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,4 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++from .formatting import ListFormatter as ListFormatter
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -318,3 +318,29 @@
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++class ListFormatter(HelpFormatter):
++    """Format ordered or marked lists using hanging indentation."""
++
++    def write_items(self, items, *, marker='*', numbered=True, start=1):
++        if not isinstance(marker, str) or not marker or '\r' in marker or ('\n' in marker):
++            raise ValueError('marker must be nonempty single-line text')
++        if not isinstance(start, int) or isinstance(start, bool):
++            raise ValueError('start must be an integer')
++
++        def prefix_at(index):
++            label = str(index) + '.' if numbered else marker
++            return ' ' * self.current_indent + label + ' '
++        if term_len(prefix_at(start)) >= self.width:
++            raise ValueError('width leaves no room for list content')
++        for index, item in enumerate(items, start):
++            if not isinstance(item, str):
++                raise TypeError('items must contain strings')
++            prefix = prefix_at(index)
++            if not term_len(prefix) >= self.width:
++                raise ValueError('width leaves no room for list content')
++            if item == '':
++                self.write(prefix[:-1] + '\n')
++            else:
++                self.write(wrap_text(item, self.width, initial_indent=prefix, subsequent_indent=' ' * term_len(prefix)) + '\n')
++

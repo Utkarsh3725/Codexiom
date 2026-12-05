@@ -1,0 +1,5 @@
+{
+  "candidate": "ListFormatter",
+  "reason": "oracle: expected every feature test to pass; got {'pass': 13, 'fail': 1}",
+  "evidence": "evidence/factory/phase3-harbor-42-a/candidates/candidate-10"
+}

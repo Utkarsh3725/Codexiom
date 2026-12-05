@@ -1,0 +1,28 @@
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+_______________________ test_custom_context_integration ________________________
+
+    def test_custom_context_integration():
+        cls = api()
+        class Context(click.Context):
+            formatter_class = cls
+        class Command(click.Command):
+            context_class = Context
+            def format_help(self, ctx, formatter):
+                formatter.write_heading("Steps")
+                with formatter.indentation():
+                    formatter.write_items(["build", "run"], numbered=False)
+        result = CliRunner().invoke(Command("workflow"), ["--help"])
+        assert result.exit_code == 0, result.exception
+>       assert result.output == "Steps:\n  * build\n  * run\n\n"
+E       AssertionError: assert 'Steps:\n  * build\n  * run\n' == 'Steps:\n  * ...\n  * run\n\n'
+E         
+E           Steps:
+E             * build
+E             * run
+E         -
+
+/tests/test_feature.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_custom_context_integration - AssertionE...
+1 failed, 13 passed in 0.04s

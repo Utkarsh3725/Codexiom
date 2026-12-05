@@ -1,0 +1,64 @@
+{
+  "run_id": "phase3-harbor-42-b",
+  "accepted": 5,
+  "rejected": 0,
+  "harbor_trials": 10,
+  "oracle_feature_passes": 86,
+  "oracle_regression_passes": 12170,
+  "mutations": {
+    "killed": 10,
+    "survived": 0,
+    "invalid": 0
+  },
+  "tasks": [
+    {
+      "symbol": "confirm_token",
+      "modules": [
+        "src/click/termui.py"
+      ],
+      "features": 22,
+      "regressions": 2434
+    },
+    {
+      "symbol": "assert_output_lines",
+      "modules": [
+        "src/click/testing.py"
+      ],
+      "features": 20,
+      "regressions": 2434
+    },
+    {
+      "symbol": "echo_records",
+      "modules": [
+        "src/click/utils.py"
+      ],
+      "features": 14,
+      "regressions": 2434
+    },
+    {
+      "symbol": "PrefixGroup",
+      "modules": [
+        "src/click/core.py"
+      ],
+      "features": 16,
+      "regressions": 2434
+    },
+    {
+      "symbol": "ListFormatter",
+      "modules": [
+        "src/click/formatting.py"
+      ],
+      "features": 14,
+      "regressions": 2434
+    }
+  ],
+  "package_hashes_and_raw_harbor_reports_verified": true,
+  "determinism": {
+    "runs": [
+      "phase3-draft-42-c",
+      "phase3-draft-42-d"
+    ],
+    "identical_package_files": 75,
+    "total_package_files": 75
+  }
+}

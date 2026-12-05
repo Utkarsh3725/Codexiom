@@ -1,0 +1,139 @@
+....FFF.FF......                                                         [100%]
+=================================== FAILURES ===================================
+_____________________________ test_lookup[se-None] _____________________________
+
+token = 'se', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffbbe7ea20>
+cmd_name = 'se'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if len(matches) == 1:
+            return matches[0][1]
+        if not (len(matches) > 1 and (not ctx.resilient_parsing)):
+>           raise UsageError('Ambiguous command: ' + ', '.join(sorted((name for name, _ in matches))), ctx)
+E           click.exceptions.UsageError: Ambiguous command:
+
+src/click/core.py:3850: UsageError
+__________________________ test_lookup[missing-None] ___________________________
+
+token = 'missing', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffbbe7fb30>
+cmd_name = 'missing'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if len(matches) == 1:
+            return matches[0][1]
+        if not (len(matches) > 1 and (not ctx.resilient_parsing)):
+>           raise UsageError('Ambiguous command: ' + ', '.join(sorted((name for name, _ in matches))), ctx)
+E           click.exceptions.UsageError: Ambiguous command:
+
+src/click/core.py:3850: UsageError
+____________________________ test_lookup[STAR-None] ____________________________
+
+token = 'STAR', want = None
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+>       found = root.get_command(click.Context(root), token)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PrefixGroup tool>, ctx = <click.core.Context object at 0xffffbbe8baa0>
+cmd_name = 'STAR'
+
+    def get_command(self, ctx, cmd_name):
+        exact = super().get_command(ctx, cmd_name)
+        if exact is not None:
+            return exact
+        if len(cmd_name) < self.min_prefix:
+            return None
+        matches = []
+        for name in self.list_commands(ctx):
+            command = super().get_command(ctx, name)
+            if command is not None and (not command.hidden) and name.startswith(cmd_name):
+                matches.append((name, command))
+        if len(matches) == 1:
+            return matches[0][1]
+        if not (len(matches) > 1 and (not ctx.resilient_parsing)):
+>           raise UsageError('Ambiguous command: ' + ', '.join(sorted((name for name, _ in matches))), ctx)
+E           click.exceptions.UsageError: Ambiguous command:
+
+src/click/core.py:3850: UsageError
+_____________________ test_ambiguity_and_resilient_parsing _____________________
+
+    def test_ambiguity_and_resilient_parsing():
+        root = group()
+>       with pytest.raises(click.UsageError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UsageError
+
+/tests/test_feature.py:42: Failed
+_____________________ test_exact_wins_and_dynamic_registry _____________________
+
+    def test_exact_wins_and_dynamic_registry():
+        root = group(min_prefix=10)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "start").name == "start"
+        assert root.get_command(ctx, "star") is None
+        root = group(min_prefix=1)
+        ctx = click.Context(root)
+        root.add_command(click.Command("sta", hidden=True))
+        assert root.get_command(ctx, "sta").name == "sta"
+        root.add_command(click.Command("launch"))
+        assert root.get_command(ctx, "la").name == "launch"
+        root.add_command(click.Command("land"))
+>       with pytest.raises(click.UsageError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UsageError
+
+/tests/test_feature.py:65: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_lookup[se-None] - click.exceptions.Usag...
+FAILED ../tests/test_feature.py::test_lookup[missing-None] - click.exceptions...
+FAILED ../tests/test_feature.py::test_lookup[STAR-None] - click.exceptions.Us...
+FAILED ../tests/test_feature.py::test_ambiguity_and_resilient_parsing - Faile...
+FAILED ../tests/test_feature.py::test_exact_wins_and_dynamic_registry - Faile...
+5 failed, 11 passed in 0.10s
