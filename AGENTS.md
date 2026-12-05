@@ -1,0 +1,7 @@
+# Shared coding-agent instructions
+
+Codexiom is a Track 1 Innodata AI Hackathon automated Coding Task Factory. Use only pallets/click at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. Preserve the clean starter clone and the participant's actual Harbor fixture evidence. Read README and `docs/HANDOVER.md` before changing code.
+
+Mandatory: five meaningfully different automatically generated new-feature/behavior-change tasks; no bug fixes or hand-assembled final task packages; exact baseline metadata, code patch, clear instruction, actual pytest node-ID manifests, Harbor 0.25.x Docker environment; all accepted tasks require actual NOP 0.0 (missing-feature tests fail, regression tests pass) and Oracle 1.0 (all tests pass). Preserve evidence and disclose tools/models. Never fabricate results, edit existing tests to make patches pass, or weaken guards to conceal failures. Tests must not require network or credentials. Do not expose secrets or mount Docker socket. No frontend before mandatory goals are achieved.
+
+Use the existing `.venv` and `scripts/run_factory.sh`; do not modify Anaconda base. Keep local Git milestones, review staged files, and never commit credentials. Development assistant and runtime provider are separate. Rule mode is a disclosed finite compositional grammar, not live model generation. Optional live provider is unverified; only claim live results after real runs. Keep handover/status docs current. Prioritize actual five-task validation, then mutation quality, semantic novelty and submission. Do not restart from scratch.

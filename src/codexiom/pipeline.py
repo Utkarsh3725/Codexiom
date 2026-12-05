@@ -1,0 +1,166 @@
+"""End-to-end automated task generation, validation and reporting."""
+from __future__ import annotations
+import dataclasses
+from datetime import datetime, timezone
+import json
+import random
+import re
+import shutil
+from pathlib import Path
+from . import repository, rules, cases
+from .builder import package, slug, write_json, checksum
+from .providers import ModelProvider, ProviderError, live_candidate
+from . import validator
+
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+
+
+def offline_candidate(spec: rules.Spec, repo: Path, seed: int) -> dict:
+    examples = cases.sample(spec, seed)
+    return {"symbol": spec.symbol, "symbols": [spec.symbol], "title": f"Add {spec.symbol} public parameter type",
+            "families": list(spec.families), "specification": {**dataclasses.asdict(spec), "requirements": spec.requirements,
+                "examples": examples, "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."},
+            "instruction": rules.instruction(spec, examples), "tests": cases.render_tests(spec, examples),
+            "changes": rules.reference(spec, repo), "provider": "rules", "model": None, "seed": seed}
+
+
+def spec_record(candidate: dict) -> dict:
+    return {k: candidate[k] for k in ("symbol", "symbols", "title", "families", "specification", "provider", "model", "seed")}
+
+
+def check_diversity(candidate: dict, accepted: list[dict], count: int) -> None:
+    symbols = set(candidate["symbols"])
+    for prior in accepted:
+        if symbols & set(prior["symbols"]):
+            raise ValueError("Duplicate public API")
+        if count <= 5 and candidate["provider"] == "rules" and set(candidate["families"]) & set(prior["families"]):
+            raise ValueError("Duplicate rule family in the five-task dataset")
+        if candidate["provider"] != "rules":
+            a = set(re.findall(r"\w+", json.dumps(candidate["specification"].get("requirements", [])).lower()))
+            b = set(re.findall(r"\w+", json.dumps(prior["specification"].get("requirements", [])).lower()))
+            if a and b and len(a & b) / len(a | b) >= 0.75:
+                raise ValueError("Feature requirements too similar to an accepted task")
+
+
+def report_markdown(manifest: dict) -> str:
+    text = ["# Codexiom factory run", "", f"- Run: `{manifest['run_id']}`", f"- Repository: `{repository.REPOSITORY}`",
+            f"- Baseline: `{repository.BASE}`", f"- Strategy: `{manifest['provider']}`", f"- Seed: {manifest['seed']}",
+            f"- Requested: {manifest['requested']}", f"- Validated and accepted: **{len(manifest['accepted'])}**", f"- Rejected: {len(manifest['rejected'])}", f"- Unvalidated drafts: {len(manifest['drafts'])}", "",
+            "| Task | Rule / category | NOP | Oracle | Feature tests | Passing regressions |", "|---|---|---:|---:|---:|---:|"]
+    for row in manifest["accepted"]:
+        v = row["validation"]
+        text.append(f"| {row['symbol']} | {', '.join(row['families'])} | {v['nop']['reward']} | {v['oracle']['reward']} | {v['oracle']['feature_passed']}/{v['oracle']['feature_total']} | {v['oracle']['regression_required']} |")
+    if manifest["rejected"]:
+        text += ["", "## Rejected candidates", ""] + [f"- {row['candidate']}: {row['reason']}" for row in manifest["rejected"]]
+    text += ["", "## Limitations", "", "The upstream default suite excludes stress tests. Exact-symbol novelty checks do not prove semantic novelty; review the generated features against current upstream documentation. Rule mode synthesizes Click parameter types from a finite composable grammar; it is not a live LLM. Live mode requires authorized model access. Each accepted row must have genuine Harbor and verifier evidence. Drafts are not accepted tasks.", ""]
+    return "\n".join(text)
+
+
+def generate(root: Path, *, count: int, seed: int, provider: str, model: str | None, max_candidates: int, draft_only: bool, run_id: str | None, mutants: int = 0) -> tuple[dict, Path]:
+    root = root.resolve()
+    repo = root / "repositories/click"
+    repository.verify(repo)
+    context = repository.analyze(repo)
+    run_id = run_id or timestamp()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", run_id):
+        raise ValueError("Invalid run ID")
+    evidence = root / "evidence/factory" / run_id
+    staging = root / "worktrees/factory" / run_id
+    output = root / "generated_tasks" / run_id
+    for path in (evidence, staging, output):
+        if path.exists():
+            raise ValueError(f"Run path already exists: {path}; choose a new run ID")
+    engine = None if provider == "rules" else ModelProvider(provider, model)
+    evidence.mkdir(parents=True)
+    staging.mkdir(parents=True)
+    if not draft_only:
+        output.mkdir(parents=True)
+    archive = staging / "click-baseline.tar"
+    archive_hash = repository.archive(repo, archive)
+    write_json(evidence / "repository_analysis.json", context)
+    manifest = {"run_id": run_id, "repository": repository.REPOSITORY, "base_commit": repository.BASE,
+                "baseline_archive_sha256": archive_hash, "provider": provider, "model": engine.model if engine else None,
+                "seed": seed, "requested": count, "accepted": [], "rejected": [], "drafts": [], "complete": False}
+    def save():
+        write_json(evidence / "dataset_manifest.json", manifest)
+        (evidence / "validation_summary.md").write_text(report_markdown(manifest))
+    save()
+    rule_specs = rules.discover(context, seed) if engine is None else []
+    limit = min(max_candidates, len(rule_specs)) if engine is None else max_candidates
+    image = "codexiom-factory:" + archive_hash[:16]
+    built = False
+    prior_specs = []
+    for index in range(limit):
+        if len(manifest["accepted"] if not draft_only else manifest["drafts"]) >= count:
+            break
+        label = f"candidate-{index+1:02d}"
+        candidate_dir = evidence / "candidates" / label
+        candidate_dir.mkdir(parents=True)
+        try:
+            if engine:
+                candidate = live_candidate(engine, repo, context, seed, index, prior_specs)
+            else:
+                candidate = offline_candidate(rule_specs[index], repo, seed + index)
+            record = spec_record(candidate)
+            prior_specs.append({"title": record["title"], "families": record["families"], "symbols": record["symbols"]})
+            write_json(candidate_dir / "specification.json", record)
+            label = candidate["symbol"]
+            check_diversity(candidate, manifest["accepted"] if not draft_only else manifest["drafts"], count)
+            novel = repository.novelty(repo, candidate["symbols"])
+            write_json(candidate_dir / "novelty.json", novel)
+            if novel["matches"]:
+                raise ValueError("Public symbol already present in baseline or local upstream main")
+            task = staging / f"{index+1:02d}-{slug(label)}"
+            package(root, repo, candidate, task, archive)
+            print(f"[{index+1}/{limit}] {label}: {', '.join(candidate['families'])}", flush=True)
+            if draft_only:
+                record.update({"status": "draft-unvalidated", "path": str(task.relative_to(root)), "novelty": novel})
+                manifest["drafts"].append(record)
+                save()
+                continue
+            if not built:
+                print("  Building reusable baseline Docker image ...", flush=True)
+                validator.build_image(task, image, evidence / "docker_build.log")
+                built = True
+            calibration = validator.calibrate(task, image, candidate_dir / "calibration")
+            write_json(candidate_dir / "calibration_summary.json", calibration)
+            # Validate at the final package path, so Harbor evidence references
+            # the same public location the judges can reproduce.
+            final_path = output / slug(label)
+            if final_path.exists():
+                raise ValueError("Task folder name collision")
+            shutil.move(str(task), str(final_path))
+            try:
+                validation = validator.validate(root, final_path, candidate_dir / "harbor")
+            except Exception:
+                shutil.move(str(final_path), str(task))
+                raise
+            # Optional mutation checks are separate from acceptance.
+            record.update({"status": "accepted", "path": str(final_path.relative_to(root)), "novelty": novel,
+                           "validation": validation, "calibration": calibration, "sha256": checksum(final_path)})
+            manifest["accepted"].append(record)
+            if mutants:
+                try:
+                    from .mutation import evaluate
+                    record["mutation"] = evaluate(repo, final_path, image, candidate["changes"], candidate["symbols"], candidate_dir / "mutation", mutants)
+                except Exception as exc:
+                    record["mutation"] = {"status": "not-completed", "reason": str(exc)}
+            print(f"  ACCEPTED: {len(manifest['accepted'])}/{count}", flush=True)
+        except (ValueError, RuntimeError, OSError, SyntaxError, KeyError, TypeError) as exc:
+            reason = str(exc)
+            manifest["rejected"].append({"candidate": label, "reason": reason, "evidence": str(candidate_dir.relative_to(root))})
+            write_json(candidate_dir / "rejection.json", manifest["rejected"][-1])
+            print(f"  REJECTED: {reason}", flush=True)
+            # Access and infrastructure failures are not resolved by proposing
+            # another feature. Preserve evidence rather than exhausting quota.
+            if isinstance(exc, ProviderError) or (isinstance(exc, validator.ValidationError) and not built):
+                save()
+                break
+        save()
+    manifest["complete"] = not draft_only and len(manifest["accepted"]) == count
+    manifest["draft_complete"] = draft_only and len(manifest["drafts"]) == count
+    save()
+    repository.verify(repo)
+    return manifest, evidence
