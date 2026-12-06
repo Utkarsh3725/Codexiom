@@ -1,0 +1,80 @@
+...............FF......                                                  [100%]
+=================================== FAILURES ===================================
+___________________ test_invalid_before_prompt[a\nb-kwargs2] ___________________
+
+token = 'a\nb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+>       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed
+___________________ test_invalid_before_prompt[a\rb-kwargs3] ___________________
+
+token = 'a\rb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+>       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\nb-kwargs2] - F...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\rb-kwargs3] - F...
+2 failed, 21 passed in 0.09s

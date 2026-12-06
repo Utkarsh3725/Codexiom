@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="21" time="0.060" timestamp="2026-12-06T08:39:46.104276+00:00" hostname="54c6d9c89521"><testcase classname="test_feature" name="test_matching[actual0-expected0-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual1-expected1-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual2-expected2-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual3-expected3-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual4-expected4-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual5-expected5-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual6-expected6-subsequence-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual7-expected7-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual8-expected8-subsequence-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual9-expected9-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_default_policy" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[output]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stdout]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stderr]" time="0.000" /><testcase classname="test_feature" name="test_normalization" time="0.000" /><testcase classname="test_feature" name="test_invalid_configuration[kwargs0]" time="0.000"><failure message="AttributeError: 'Result' object has no attribute 'invalid'">kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+&gt;           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [], stream = 'invalid', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if False:
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+&gt;       actual = getattr(result, stream).splitlines()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'invalid'
+
+src/click/testing.py:808: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_configuration[kwargs1]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">kwargs = {'mode': 'unordered'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:74: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_expected[line]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected2]" time="0.000" /><testcase classname="test_feature" name="test_normalize_expected_empty_lines" time="0.000" /></testsuite></testsuites>

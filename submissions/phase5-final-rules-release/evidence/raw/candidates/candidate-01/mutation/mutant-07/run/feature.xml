@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="23" time="0.055" timestamp="2026-12-06T08:38:57.856323+00:00" hostname="2e4c80206eb1"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-GO\n-kwargs0-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs1-True-2]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs2-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs3-True-2]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs4-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO- GO \n-kwargs5-False-1]" time="0.000"><failure message="AssertionError: SystemExit(1)&#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">token = 'GO', input = ' GO \n', kwargs = {'strip': False}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+&gt;       assert result.exit_code == 0, result.exception
+E       AssertionError: SystemExit(1)
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/tests/test_feature.py:41: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[ GO -GO\n-kwargs6-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]" time="0.000"><failure message="AssertionError: SystemExit(1)&#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': True}
+want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+&gt;       assert result.exit_code == 0, result.exception
+E       AssertionError: SystemExit(1)
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/tests/test_feature.py:41: AssertionError</failure></testcase><testcase classname="test_feature" name="test_confirmation[GO-go\n-kwargs9-False-1]" time="0.000"><failure message="AssertionError: SystemExit(1)&#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">token = 'GO', input = 'go\n', kwargs = {}, want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+&gt;       assert result.exit_code == 0, result.exception
+E       AssertionError: SystemExit(1)
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/tests/test_feature.py:41: AssertionError</failure></testcase><testcase classname="test_feature" name="test_stop_consuming_after_success_and_stderr" time="0.000" /><testcase classname="test_feature" name="test_eof_aborts" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[-kwargs0]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[None-kwargs1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[a\nb-kwargs2]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[a\rb-kwargs3]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[ -kwargs4]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs5]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs6]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs7]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs8]" time="0.000" /><testcase classname="test_feature" name="test_exhaustion_and_combined_normalization" time="0.000" /></testsuite></testsuites>

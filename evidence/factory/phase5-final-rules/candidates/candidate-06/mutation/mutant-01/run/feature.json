@@ -1,0 +1,30 @@
+{
+  "exit_code": 1,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]": "pass",
+    "test_feature.py::test_conversion[kwargs1--None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]": "fail",
+    "test_feature.py::test_conversion[kwargs3--None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]": "pass",
+    "test_feature.py::test_conversion[kwargs5--None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]": "pass",
+    "test_feature.py::test_conversion[kwargs7-a, a-expected7-True]": "pass",
+    "test_feature.py::test_conversion[kwargs8-a,b-expected8-True]": "pass",
+    "test_feature.py::test_conversion[kwargs9-solo-expected9-True]": "pass",
+    "test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]": "pass",
+    "test_feature.py::test_conversion[kwargs11-a,b-expected11-True]": "pass",
+    "test_feature.py::test_conversion[kwargs12-solo-expected12-True]": "fail",
+    "test_feature.py::test_conversion[kwargs13-a, a-None-False]": "fail",
+    "test_feature.py::test_conversion[kwargs14-a,-None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs15-a, ,b-None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs16-a, ,b-None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs17-a,-None-False]": "pass",
+    "test_feature.py::test_conversion[kwargs18-x::-None-False]": "pass",
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_missing_value": "pass",
+    "test_feature.py::test_cli_success": "pass",
+    "test_feature.py::test_cli_rejection": "pass",
+    "test_feature.py::test_invalid_configuration[kwargs0]": "pass"
+  }
+}

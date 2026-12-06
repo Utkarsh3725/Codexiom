@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "symbol": "DelimitedText",
+  "test_source_sha256": "590167677632022130e46108424dd2e44921f547dcdc4a08b3bff4b4b2799319",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": null,
+      "status": "executed-regression-manifest",
+      "actual_feature_nodeids": [],
+      "required_regression_count": 2434
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": null,
+      "status": "review-gap",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_cli_rejection",
+    "test_cli_success",
+    "test_conversion",
+    "test_invalid_configuration",
+    "test_missing_value",
+    "test_public_export"
+  ],
+  "assertions": 10,
+  "private_attribute_accesses": [],
+  "review": "Open-ended family: no curated coverage mapping exists. Inspect the frozen contract and independent tests; static counts and successful execution do not establish exhaustive behavioral coverage.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

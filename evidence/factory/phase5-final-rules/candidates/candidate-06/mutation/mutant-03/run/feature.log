@@ -1,0 +1,164 @@
+F.F.F.FFFFFFF........F..                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_conversion[kwargs0-x::y::x-expected0-True] ________________
+
+kwargs = {}, raw = 'x::y::x', expected = ('x::y::x',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('x::y::x',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba5f050>('x::y::x')
+
+/tests/test_feature.py:19: AssertionError
+____________ test_conversion[kwargs2-  a , \u03b2 -expected2-True] _____________
+
+kwargs = {'separator': ',', 'unique': True}, raw = '  a , β '
+expected = ('a', 'β'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a', 'β')
+E            +  where None = <click.types.DelimitedText object at 0xffffaba5e4e0>('  a , β ')
+
+/tests/test_feature.py:19: AssertionError
+________________ test_conversion[kwargs4-a, ,b-expected4-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a, ,b'
+expected = ('a, ,b',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a, ,b',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba6b590>('a, ,b')
+
+/tests/test_feature.py:19: AssertionError
+_________________ test_conversion[kwargs6-a, a-expected6-True] _________________
+
+kwargs = {}, raw = 'a, a', expected = ('a', 'a'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a', 'a')
+E            +  where None = <click.types.DelimitedText object at 0xffffaba6b110>('a, a')
+
+/tests/test_feature.py:19: AssertionError
+_________________ test_conversion[kwargs7-a, a-expected7-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a, a'
+expected = ('a, a',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a, a',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba6b350>('a, a')
+
+/tests/test_feature.py:19: AssertionError
+_________________ test_conversion[kwargs8-a,b-expected8-True] __________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a,b', expected = ('a,b',)
+valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a,b',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba47d40>('a,b')
+
+/tests/test_feature.py:19: AssertionError
+_________________ test_conversion[kwargs9-solo-expected9-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'solo'
+expected = ('solo',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('solo',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba6a5d0>('solo')
+
+/tests/test_feature.py:19: AssertionError
+______________ test_conversion[kwargs10-x::y::x-expected10-True] _______________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'x::y::x'
+expected = ('x', 'y', 'x'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('x', 'y', 'x')
+E            +  where None = <click.types.DelimitedText object at 0xffffaba5f1a0>('x::y::x')
+
+/tests/test_feature.py:19: AssertionError
+________________ test_conversion[kwargs11-a,b-expected11-True] _________________
+
+kwargs = {}, raw = 'a,b', expected = ('a', 'b'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('a', 'b')
+E            +  where None = <click.types.DelimitedText object at 0xffffaba5c5f0>('a,b')
+
+/tests/test_feature.py:19: AssertionError
+________________ test_conversion[kwargs12-solo-expected12-True] ________________
+
+kwargs = {'separator': ',', 'unique': True}, raw = 'solo', expected = ('solo',)
+valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert None == ('solo',)
+E            +  where None = <click.types.DelimitedText object at 0xffffaba479b0>('solo')
+
+/tests/test_feature.py:19: AssertionError
+_______________________________ test_cli_success _______________________________
+
+    def test_cli_success():
+        result, received = invoke({}, 'x::y::x')
+        assert result.exit_code == 0, result.output
+>       assert received == [('x::y::x',)]
+E       AssertionError: assert [None] == [('x::y::x',)]
+E         
+E         At index 0 diff: None != ('x::y::x',)
+E         Use -v to get more diff
+
+/tests/test_feature.py:48: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs2-  a , \u03b2 -expected2-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs6-a, a-expected6-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs7-a, a-expected7-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs8-a,b-expected8-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs9-solo-expected9-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs11-a,b-expected11-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs12-solo-expected12-True]
+FAILED ../tests/test_feature.py::test_cli_success - AssertionError: assert [N...
+11 failed, 13 passed in 0.06s

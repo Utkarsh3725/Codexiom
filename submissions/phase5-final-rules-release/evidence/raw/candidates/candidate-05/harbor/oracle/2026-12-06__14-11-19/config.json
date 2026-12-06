@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-05/harbor/oracle",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase5-final-rules/list-formatter"
+        }
+    ]
+}

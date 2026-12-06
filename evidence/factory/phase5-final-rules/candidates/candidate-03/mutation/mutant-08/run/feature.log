@@ -1,0 +1,199 @@
+.FFFFFFFFF....FFF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = False
+expected = '> alpha\n> \n> β\n> two\nlines\n>  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+E       AssertionError: assert 0 == 5
+E        +  where 0 = <function echo_records at 0xffff9c822660>(<list_iterator object at 0xffff9cc0ea40>, prefix='> ', numbered=False, start=1, skip_empty=False, file=<_io.StringIO object at 0xffff9cb1bd00>)
+E        +    where <list_iterator object at 0xffff9cc0ea40> = iter(['alpha', '', 'β', 'two\nlines', ' '])
+
+/tests/test_feature.py:22: AssertionError
+__ test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4] ___
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = True
+expected = '> alpha\n> β\n> two\nlines\n>  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+E       AssertionError: assert 0 == 4
+E        +  where 0 = <function echo_records at 0xffff9c822660>(<list_iterator object at 0xffff9cc0e320>, prefix='> ', numbered=False, start=1, skip_empty=True, file=<_io.StringIO object at 0xffff9cb19180>)
+E        +    where <list_iterator object at 0xffff9cc0e320> = iter(['alpha', '', 'β', 'two\nlines', ' '])
+
+/tests/test_feature.py:22: AssertionError
+_ test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = False
+expected = '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+E       AssertionError: assert 0 == 5
+E        +  where 0 = <function echo_records at 0xffff9c822660>(<list_iterator object at 0xffff9cc0f7f0>, prefix='> ', numbered=True, start=1, skip_empty=False, file=<_io.StringIO object at 0xffff9c7cc4c0>)
+E        +    where <list_iterator object at 0xffff9cc0f7f0> = iter(['alpha', '', 'β', 'two\nlines', ' '])
+
+/tests/test_feature.py:22: AssertionError
+_ test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = True
+expected = '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+E       AssertionError: assert 0 == 4
+E        +  where 0 = <function echo_records at 0xffff9c822660>(<list_iterator object at 0xffff9cc0ef80>, prefix='> ', numbered=True, start=1, skip_empty=True, file=<_io.StringIO object at 0xffff9cb19180>)
+E        +    where <list_iterator object at 0xffff9cc0ef80> = iter(['alpha', '', 'β', 'two\nlines', ' '])
+
+/tests/test_feature.py:22: AssertionError
+___________________________ test_defaults_and_empty ____________________________
+
+    def test_defaults_and_empty():
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(()), file=output) == 0
+        assert output.getvalue() == ""
+>       assert fn(["x", "y"], file=output) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <function echo_records at 0xffff9c822660>(['x', 'y'], file=<_io.StringIO object at 0xffff9c7cc400>)
+
+/tests/test_feature.py:31: AssertionError
+___________________ test_cli_routing_and_color[False-False] ____________________
+
+err = False, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: AssertionError('assert 0 == 1')
+E       assert 1 == 0
+E        +  where 1 = <Result AssertionError('assert 0 == 1')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[True-False] ____________________
+
+err = True, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: AssertionError('assert 0 == 1')
+E       assert 1 == 0
+E        +  where 1 = <Result AssertionError('assert 0 == 1')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[False-True] ____________________
+
+err = False, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: AssertionError('assert 0 == 1')
+E       assert 1 == 0
+E        +  where 1 = <Result AssertionError('assert 0 == 1')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[True-True] _____________________
+
+err = True, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: AssertionError('assert 0 == 1')
+E       assert 1 == 0
+E        +  where 1 = <Result AssertionError('assert 0 == 1')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+_________________ test_numbering_boundaries[-1--1: a\n0: b\n] __________________
+
+start = -1, expected = '-1: a\n0: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <function echo_records at 0xffff9c822660>(['a', '', 'b'], numbered=True, skip_empty=True, start=-1, file=<_io.StringIO object at 0xffff9c7cd780>)
+
+/tests/test_feature.py:72: AssertionError
+__________________ test_numbering_boundaries[0-0: a\n1: b\n] ___________________
+
+start = 0, expected = '0: a\n1: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <function echo_records at 0xffff9c822660>(['a', '', 'b'], numbered=True, skip_empty=True, start=0, file=<_io.StringIO object at 0xffff9c7cd000>)
+
+/tests/test_feature.py:72: AssertionError
+__________________ test_numbering_boundaries[1-1: a\n2: b\n] ___________________
+
+start = 1, expected = '1: a\n2: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+E       AssertionError: assert 0 == 2
+E        +  where 0 = <function echo_records at 0xffff9c822660>(['a', '', 'b'], numbered=True, skip_empty=True, start=1, file=<_io.StringIO object at 0xffff9c7ce140>)
+
+/tests/test_feature.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5]
+FAILED ../tests/test_feature.py::test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4]
+FAILED ../tests/test_feature.py::test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5]
+FAILED ../tests/test_feature.py::test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4]
+FAILED ../tests/test_feature.py::test_defaults_and_empty - AssertionError: as...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[False-False] - As...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[True-False] - Ass...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[False-True] - Ass...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[True-True] - Asse...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[-1--1: a\n0: b\n]
+FAILED ../tests/test_feature.py::test_numbering_boundaries[0-0: a\n1: b\n] - ...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[1-1: a\n2: b\n] - ...
+12 failed, 5 passed in 0.06s

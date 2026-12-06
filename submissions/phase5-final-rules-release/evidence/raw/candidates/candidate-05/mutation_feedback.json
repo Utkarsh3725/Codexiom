@@ -1,0 +1,6 @@
+{
+  "category": "tested-mutants-killed",
+  "survivors": [],
+  "invalid": 0,
+  "disposition": "Preserve every result. Surviving mutants require contract-based review; no automatic test weakening or equivalence claim."
+}

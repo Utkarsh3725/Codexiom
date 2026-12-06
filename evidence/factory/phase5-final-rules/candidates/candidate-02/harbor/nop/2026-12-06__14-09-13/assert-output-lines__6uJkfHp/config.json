@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase5-final-rules/assert-output-lines"
+    },
+    "trial_name": "assert-output-lines__6uJkfHp",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-02/harbor/nop/2026-12-06__14-09-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "526f48a1-fa22-48ca-bf9a-846a3d98aca1"
+}

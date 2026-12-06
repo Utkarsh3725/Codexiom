@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "symbol": "PrefixGroup",
+  "family": "prefix-command",
+  "review": {
+    "overlap_level": "high",
+    "finding": "The AliasedGroup recipe already implements unique-prefix resolution and ambiguity errors. Added policies are minimum prefix length, hidden-command exclusion and resilient parsing. Do not market the central behavior as novel.",
+    "related_api_evidence": [
+      {
+        "id": "core.Group.get_command",
+        "path": "src/click/core.py",
+        "line": 1959,
+        "signature": "self, ctx: Context, cmd_name: str",
+        "docstring": "Given a context and a command name, this returns a :class:`Command`\nobject if it exists or returns ``None``.",
+        "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8"
+      },
+      {
+        "id": "core.Group.resolve_command",
+        "path": "src/click/core.py",
+        "line": 2088,
+        "signature": "self, ctx: Context, args: list[str]",
+        "docstring": "",
+        "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8"
+      },
+      {
+        "id": "recipe:extending-click.md:AliasedGroup",
+        "path": "docs/extending-click.md",
+        "line": 86,
+        "signature": "",
+        "docstring": "",
+        "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f"
+      },
+      {
+        "id": "recipe:extending-click.md:AliasedGroup.get_command",
+        "path": "docs/extending-click.md",
+        "line": 86,
+        "signature": "self, ctx, cmd_name",
+        "docstring": "",
+        "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f"
+      },
+      {
+        "id": "recipe:extending-click.md:AliasedGroup.resolve_command",
+        "path": "docs/extending-click.md",
+        "line": 86,
+        "signature": "self, ctx, args",
+        "docstring": "",
+        "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f"
+      }
+    ],
+    "documentation_paths": [
+      "docs/extending-click.md"
+    ],
+    "contract": [
+      "Exact command names always win, including hidden commands. Otherwise resolve a unique visible command whose registered name starts with the requested token, case sensitively.",
+      "Prefix tokens shorter than min_prefix and unknown tokens return None from get_command. Exclude hidden commands from abbreviation matching. Resolve against current registered commands on every call.",
+      "Ambiguous prefixes raise UsageError mentioning all matches in sorted order; return None instead during resilient parsing. CLI invocations must retain ordinary Click usage-error exit behavior.",
+      "Require min_prefix to be a positive integer excluding bool (ValueError). Existing Group decorators, command options, help and completion must continue working; list_commands lists canonical names only.",
+      "Export PrefixGroup from click and click.core. Regular Group behavior must remain unchanged."
+    ]
+  },
+  "comparisons": [
+    {
+      "symbol": "PrefixGroup",
+      "path": "src/click/core.py",
+      "signature": "self, *args, min_prefix=2, **kwargs",
+      "ast_sha256": "7ba1b7560754e5dc7a07f0633948840893ecb9346f99426acd4e5f8dcd7389cb",
+      "public_dependencies": [
+        "', '.join",
+        "UsageError",
+        "ValueError",
+        "isinstance",
+        "len",
+        "matches.append",
+        "name.startswith",
+        "self.list_commands",
+        "sorted",
+        "super",
+        "super().__init__",
+        "super().get_command"
+      ],
+      "nearest_apis": [
+        {
+          "id": "recipe:extending-click.md:AliasedGroup",
+          "path": "docs/extending-click.md",
+          "line": 86,
+          "signature": "",
+          "docstring": "",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "scores": {
+            "ast_shape": 0.5109,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0119,
+            "calls": 0.375
+          },
+          "review_rank_score": 0.2063
+        },
+        {
+          "id": "recipe:complex.md:LazyGroup",
+          "path": "docs/complex.md",
+          "line": 247,
+          "signature": "self, *args, lazy_subcommands=None, **kwargs",
+          "docstring": "",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "scores": {
+            "ast_shape": 0.5196,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0119,
+            "calls": 0.3333
+          },
+          "review_rank_score": 0.2001
+        },
+        {
+          "id": "core.CommandCollection",
+          "path": "src/click/core.py",
+          "line": 2141,
+          "signature": "self, name: str | None=None, sources: list[Group] | None=None, **kwargs: t.Any",
+          "docstring": "A :class:`Group` that looks up subcommands on other groups. If a command\nis not found on this group, each registered source is checked in order.\nParameters on a source are not added to this group, and a source's callback\nis not invoked when invoking its commands. In other words, this \"flattens\"\ncommands in many groups into this one group.\n\n:param name: The name of the group command.\n:param sources: A list of :class:`Group` objects to look up commands from.\n:param kwargs: Other arguments passed to :class:`Group`.\n\n.. versionchanged:: 8.2\n    This is a subclass of ``Group``. Commands are looked up first on this\n    group, then each of its sources.",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.5,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0804,
+            "calls": 0.2105
+          },
+          "review_rank_score": 0.1912
+        },
+        {
+          "id": "recipe:extending-click.md:AliasedGroup.get_command",
+          "path": "docs/extending-click.md",
+          "line": 86,
+          "signature": "self, ctx, cmd_name",
+          "docstring": "",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "scores": {
+            "ast_shape": 0.3804,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0357,
+            "calls": 0.4
+          },
+          "review_rank_score": 0.1858
+        },
+        {
+          "id": "core.Command.shell_complete",
+          "path": "src/click/core.py",
+          "line": 1416,
+          "signature": "self, ctx: Context, incomplete: str",
+          "docstring": "Return a list of completions for the incomplete value. Looks\nat the names of options and chained multi-commands.\n\nAny command could be part of a chained multi-command, so sibling\ncommands are valid at any point during command completion.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.5133,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0874,
+            "calls": 0.1053
+          },
+          "review_rank_score": 0.1756
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/extending-click.md",
+          "line": 73,
+          "heading": "## Command Aliases",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "lexical_contract_similarity": 0.1111,
+          "excerpt": "## Command Aliases\n\nMany tools support aliases for commands. For example, you can configure `git` to accept `git ci` as alias for\n`git commit`. Other tools also support auto-discovery for aliases by automatically shortening them.\n\nIt's possible to customize {class}`Group` to provide this functionality. As explained in {ref}`custom-groups`, a group\nprovides two methods: {meth}`~Group.list_commands` and {meth}`~Group.get_command`. In this particular case, you only\nneed to override the latter as you generally don't want to enumerate the aliases on the help page in order to avoid\nconfusion.\n\nThe following example implements a subclass of {class}`Group` that accepts a prefix for a command. If there was a\ncommand called `push`, it would accept `pus` as an alias (so long as it was unique):\n\n```{eval-rst}\n.. click:example::\n\n    class AliasedGroup(click.Group):\n        def get_command(self, ctx, cmd_name):\n            rv = super().get_command(ctx, cmd_name)\n\n            if rv is not None:\n                return rv\n\n            matches = [\n                x for x in self.list_commands(ctx)\n                if x.startswith(cmd_name)\n            ]\n\n            if not matches:\n                return None\n\n            if len(matches) == 1:\n                return click.Group.get_command(self, ctx, matches[0])\n\n            ctx.fail(f\"Too many matches: {', '.join(sorted(matches))}\")\n\n        def resolve_command(self, ctx, args):\n            # always return the full command name\n            _, cmd, args = super().resolve_command(ctx, args)\n            return cmd.name, cmd, args\n```\n\nIt can b"
+        },
+        {
+          "path": "docs/faqs.md",
+          "line": 10,
+          "heading": "### Calling a command as a regular function",
+          "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+          "lexical_contract_similarity": 0.0962,
+          "excerpt": "### Calling a command as a regular function\n\nI decorated a function with `@click.command()` to make it a CLI. When I import that name and call it from Python, it does not run my function. It parses arguments, prints a usage error and exits the process:\n\n```pytb\n>>> nasa_date_to_iso(\"2017-090\")\nUsage: cli [OPTIONS] DATESTR\nTry 'cli --help' for help.\n\nError: Got unexpected extra arguments (0 1 7 - 0 9 0)\nSystemExit: 2\n```\n\n"
+        },
+        {
+          "path": "docs/commands.md",
+          "line": 137,
+          "heading": "## Command Chaining",
+          "sha256": "63d4a95a1ca6f6f2d9976a9cf8f8a55b0697115526a2c1e98af8151cebe922e1",
+          "lexical_contract_similarity": 0.0935,
+          "excerpt": "## Command Chaining\n\nIt is useful to invoke more than one subcommand in one call. For example,\n`my-app validate build upload` would invoke `validate`, then `build`, then\n`upload`. To implement this, pass `chain=True` when creating a group.\n\n```{eval-rst}\n.. click:example::\n\n    @click.group(chain=True)\n    def cli():\n        pass\n\n    @cli.command('validate')\n    def validate():\n        click.echo('validate')\n\n    @cli.command('build')\n    def build():\n        click.echo('build')\n\nYou can invoke it like this:\n\n.. click:run::\n\n    invoke(cli, prog_name='my-app', args=['validate', 'build'])\n```\n\nWhen using chaining, there are a few restrictions:\n\n- Only the last command may use `nargs=-1` on an argument, otherwise the\n  parser will not be able to find further commands.\n- It is not possible to nest groups below a chain group.\n- On the command line, options must be specified before arguments for each\n  command in the chain.\n- The {attr}`Context.invoked_subcommand` attribute will be `'*'` because the\n  parser doesn't know the full list of commands that will run yet.\n\n(command-pipelines)=\n\n"
+        }
+      ]
+    },
+    {
+      "symbol": "PrefixGroup.__init__",
+      "path": "src/click/core.py",
+      "signature": "self, *args, min_prefix=2, **kwargs",
+      "ast_sha256": "a2abd9cd0f28fee0f034784caa7c0a5349b4ee10eeea5df884531ec850bd597e",
+      "public_dependencies": [
+        "ValueError",
+        "isinstance",
+        "super",
+        "super().__init__"
+      ],
+      "nearest_apis": [
+        {
+          "id": "recipe:complex.md:LazyGroup.__init__",
+          "path": "docs/complex.md",
+          "line": 247,
+          "signature": "self, *args, lazy_subcommands=None, **kwargs",
+          "docstring": "",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "scores": {
+            "ast_shape": 0.5455,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0122,
+            "calls": 0.5
+          },
+          "review_rank_score": 0.24
+        },
+        {
+          "id": "recipe:extending-click.md:PluginGroup.__init__",
+          "path": "docs/extending-click.md",
+          "line": 25,
+          "signature": "self, name=None, plugin_folder='commands', **kwargs",
+          "docstring": "",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "scores": {
+            "ast_shape": 0.4091,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0122,
+            "calls": 0.5
+          },
+          "review_rank_score": 0.2059
+        },
+        {
+          "id": "core.CommandCollection.__init__",
+          "path": "src/click/core.py",
+          "line": 2159,
+          "signature": "self, name: str | None=None, sources: list[Group] | None=None, **kwargs: t.Any",
+          "docstring": "",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.3929,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.025,
+            "calls": 0.5
+          },
+          "review_rank_score": 0.2057
+        },
+        {
+          "id": "exceptions.NoArgsIsHelpError.__init__",
+          "path": "src/click/exceptions.py",
+          "line": 335,
+          "signature": "self, ctx: Context",
+          "docstring": "",
+          "sha256": "1ef498df81b86ae8ff6d8451f3e4fc094f09c2aff5f8e72c454e1ecdfa337849",
+          "scores": {
+            "ast_shape": 0.4286,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0247,
+            "calls": 0.4
+          },
+          "review_rank_score": 0.1946
+        },
+        {
+          "id": "testing.BytesIOCopy.__init__",
+          "path": "src/click/testing.py",
+          "line": 125,
+          "signature": "self, copy_to: io.BytesIO",
+          "docstring": "",
+          "sha256": "2ee6face37e5b0b7356382233d630a4645b53c62e54d36b54c6d1a49e7b5b5b3",
+          "scores": {
+            "ast_shape": 0.3636,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0,
+            "calls": 0.5
+          },
+          "review_rank_score": 0.1909
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/extending-click.md",
+          "line": 73,
+          "heading": "## Command Aliases",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "lexical_contract_similarity": 0.1062,
+          "excerpt": "## Command Aliases\n\nMany tools support aliases for commands. For example, you can configure `git` to accept `git ci` as alias for\n`git commit`. Other tools also support auto-discovery for aliases by automatically shortening them.\n\nIt's possible to customize {class}`Group` to provide this functionality. As explained in {ref}`custom-groups`, a group\nprovides two methods: {meth}`~Group.list_commands` and {meth}`~Group.get_command`. In this particular case, you only\nneed to override the latter as you generally don't want to enumerate the aliases on the help page in order to avoid\nconfusion.\n\nThe following example implements a subclass of {class}`Group` that accepts a prefix for a command. If there was a\ncommand called `push`, it would accept `pus` as an alias (so long as it was unique):\n\n```{eval-rst}\n.. click:example::\n\n    class AliasedGroup(click.Group):\n        def get_command(self, ctx, cmd_name):\n            rv = super().get_command(ctx, cmd_name)\n\n            if rv is not None:\n                return rv\n\n            matches = [\n                x for x in self.list_commands(ctx)\n                if x.startswith(cmd_name)\n            ]\n\n            if not matches:\n                return None\n\n            if len(matches) == 1:\n                return click.Group.get_command(self, ctx, matches[0])\n\n            ctx.fail(f\"Too many matches: {', '.join(sorted(matches))}\")\n\n        def resolve_command(self, ctx, args):\n            # always return the full command name\n            _, cmd, args = super().resolve_command(ctx, args)\n            return cmd.name, cmd, args\n```\n\nIt can b"
+        },
+        {
+          "path": "docs/faqs.md",
+          "line": 10,
+          "heading": "### Calling a command as a regular function",
+          "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+          "lexical_contract_similarity": 0.099,
+          "excerpt": "### Calling a command as a regular function\n\nI decorated a function with `@click.command()` to make it a CLI. When I import that name and call it from Python, it does not run my function. It parses arguments, prints a usage error and exits the process:\n\n```pytb\n>>> nasa_date_to_iso(\"2017-090\")\nUsage: cli [OPTIONS] DATESTR\nTry 'cli --help' for help.\n\nError: Got unexpected extra arguments (0 1 7 - 0 9 0)\nSystemExit: 2\n```\n\n"
+        },
+        {
+          "path": "docs/complex.md",
+          "line": 248,
+          "heading": "# in lazy_group.py",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "lexical_contract_similarity": 0.0885,
+          "excerpt": "# in lazy_group.py\nimport importlib\nimport click\n\nclass LazyGroup(click.Group):\n    def __init__(self, *args, lazy_subcommands=None, **kwargs):\n        super().__init__(*args, **kwargs)\n        # lazy_subcommands is a map of the form:\n        #\n        #   {command-name} -> {module-name}.{command-object-name}\n        #\n        self.lazy_subcommands = lazy_subcommands or {}\n\n    def list_commands(self, ctx):\n        base = super().list_commands(ctx)\n        lazy = sorted(self.lazy_subcommands.keys())\n        return base + lazy\n\n    def get_command(self, ctx, cmd_name):\n        if cmd_name in self.lazy_subcommands:\n            return self._lazy_load(cmd_name)\n        return super().get_command(ctx, cmd_name)\n\n    def _lazy_load(self, cmd_name):\n        # lazily loading a command, first get the module name and attribute name\n        import_path = self.lazy_subcommands[cmd_name]\n        modname, cmd_object_name = import_path.rsplit(\".\", 1)\n        # do the import\n        mod = importlib.import_module(modname)\n        # get the Command object from that module\n        cmd_object = getattr(mod, cmd_object_name)\n        # check the result to make debugging easier\n        if not isinstance(cmd_object, click.Command):\n            raise ValueError(\n                f\"Lazy loading of {import_path} failed by returning \"\n                \"a non-command object\"\n            )\n        return cmd_object\n```\n\n"
+        }
+      ]
+    },
+    {
+      "symbol": "PrefixGroup.get_command",
+      "path": "src/click/core.py",
+      "signature": "self, ctx, cmd_name",
+      "ast_sha256": "acf22c5d1c3c4c885dbca6e6373c76baac67e694223f0e203e5dc05583b1544d",
+      "public_dependencies": [
+        "', '.join",
+        "UsageError",
+        "len",
+        "matches.append",
+        "name.startswith",
+        "self.list_commands",
+        "sorted",
+        "super",
+        "super().get_command"
+      ],
+      "nearest_apis": [
+        {
+          "id": "recipe:extending-click.md:AliasedGroup.get_command",
+          "path": "docs/extending-click.md",
+          "line": 86,
+          "signature": "self, ctx, cmd_name",
+          "docstring": "",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "scores": {
+            "ast_shape": 0.5072,
+            "parameter_names": 1.0,
+            "docstring_contract": 0.037,
+            "calls": 0.5
+          },
+          "review_rank_score": 0.4879
+        },
+        {
+          "id": "core.CommandCollection.get_command",
+          "path": "src/click/core.py",
+          "line": 2173,
+          "signature": "self, ctx: Context, cmd_name: str",
+          "docstring": "",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.3731,
+            "parameter_names": 1.0,
+            "docstring_contract": 0.038,
+            "calls": 0.1818
+          },
+          "review_rank_score": 0.391
+        },
+        {
+          "id": "recipe:complex.md:LazyGroup.get_command",
+          "path": "docs/complex.md",
+          "line": 247,
+          "signature": "self, ctx, cmd_name",
+          "docstring": "",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "scores": {
+            "ast_shape": 0.1791,
+            "parameter_names": 1.0,
+            "docstring_contract": 0.037,
+            "calls": 0.2
+          },
+          "review_rank_score": 0.3459
+        },
+        {
+          "id": "core.Group.get_command",
+          "path": "src/click/core.py",
+          "line": 1959,
+          "signature": "self, ctx: Context, cmd_name: str",
+          "docstring": "Given a context and a command name, this returns a :class:`Command`\nobject if it exists or returns ``None``.",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.1194,
+            "parameter_names": 1.0,
+            "docstring_contract": 0.0602,
+            "calls": 0.0
+          },
+          "review_rank_score": 0.2979
+        },
+        {
+          "id": "core.Option.get_help_record",
+          "path": "src/click/core.py",
+          "line": 3398,
+          "signature": "self, ctx: Context",
+          "docstring": "",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.5,
+            "parameter_names": 0.5,
+            "docstring_contract": 0.0375,
+            "calls": 0.0625
+          },
+          "review_rank_score": 0.2737
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/extending-click.md",
+          "line": 73,
+          "heading": "## Command Aliases",
+          "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+          "lexical_contract_similarity": 0.1062,
+          "excerpt": "## Command Aliases\n\nMany tools support aliases for commands. For example, you can configure `git` to accept `git ci` as alias for\n`git commit`. Other tools also support auto-discovery for aliases by automatically shortening them.\n\nIt's possible to customize {class}`Group` to provide this functionality. As explained in {ref}`custom-groups`, a group\nprovides two methods: {meth}`~Group.list_commands` and {meth}`~Group.get_command`. In this particular case, you only\nneed to override the latter as you generally don't want to enumerate the aliases on the help page in order to avoid\nconfusion.\n\nThe following example implements a subclass of {class}`Group` that accepts a prefix for a command. If there was a\ncommand called `push`, it would accept `pus` as an alias (so long as it was unique):\n\n```{eval-rst}\n.. click:example::\n\n    class AliasedGroup(click.Group):\n        def get_command(self, ctx, cmd_name):\n            rv = super().get_command(ctx, cmd_name)\n\n            if rv is not None:\n                return rv\n\n            matches = [\n                x for x in self.list_commands(ctx)\n                if x.startswith(cmd_name)\n            ]\n\n            if not matches:\n                return None\n\n            if len(matches) == 1:\n                return click.Group.get_command(self, ctx, matches[0])\n\n            ctx.fail(f\"Too many matches: {', '.join(sorted(matches))}\")\n\n        def resolve_command(self, ctx, args):\n            # always return the full command name\n            _, cmd, args = super().resolve_command(ctx, args)\n            return cmd.name, cmd, args\n```\n\nIt can b"
+        },
+        {
+          "path": "docs/faqs.md",
+          "line": 10,
+          "heading": "### Calling a command as a regular function",
+          "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+          "lexical_contract_similarity": 0.099,
+          "excerpt": "### Calling a command as a regular function\n\nI decorated a function with `@click.command()` to make it a CLI. When I import that name and call it from Python, it does not run my function. It parses arguments, prints a usage error and exits the process:\n\n```pytb\n>>> nasa_date_to_iso(\"2017-090\")\nUsage: cli [OPTIONS] DATESTR\nTry 'cli --help' for help.\n\nError: Got unexpected extra arguments (0 1 7 - 0 9 0)\nSystemExit: 2\n```\n\n"
+        },
+        {
+          "path": "docs/complex.md",
+          "line": 248,
+          "heading": "# in lazy_group.py",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "lexical_contract_similarity": 0.0885,
+          "excerpt": "# in lazy_group.py\nimport importlib\nimport click\n\nclass LazyGroup(click.Group):\n    def __init__(self, *args, lazy_subcommands=None, **kwargs):\n        super().__init__(*args, **kwargs)\n        # lazy_subcommands is a map of the form:\n        #\n        #   {command-name} -> {module-name}.{command-object-name}\n        #\n        self.lazy_subcommands = lazy_subcommands or {}\n\n    def list_commands(self, ctx):\n        base = super().list_commands(ctx)\n        lazy = sorted(self.lazy_subcommands.keys())\n        return base + lazy\n\n    def get_command(self, ctx, cmd_name):\n        if cmd_name in self.lazy_subcommands:\n            return self._lazy_load(cmd_name)\n        return super().get_command(ctx, cmd_name)\n\n    def _lazy_load(self, cmd_name):\n        # lazily loading a command, first get the module name and attribute name\n        import_path = self.lazy_subcommands[cmd_name]\n        modname, cmd_object_name = import_path.rsplit(\".\", 1)\n        # do the import\n        mod = importlib.import_module(modname)\n        # get the Command object from that module\n        cmd_object = getattr(mod, cmd_object_name)\n        # check the result to make debugging easier\n        if not isinstance(cmd_object, click.Command):\n            raise ValueError(\n                f\"Lazy loading of {import_path} failed by returning \"\n                \"a non-command object\"\n            )\n        return cmd_object\n```\n\n"
+        }
+      ]
+    }
+  ],
+  "corpus": {
+    "definitions": 495,
+    "documentation_sections": 280
+  },
+  "method": "Weighted review ranking: 25% AST node-kind multiset, 25% parameter-name Jaccard, 30% contract/docstring token Jaccard, 20% call-name Jaccard. Documentation uses token Jaccard. Curated behavioral findings are separate from numeric rankings.",
+  "limitations": [
+    "Heuristics do not prove semantic novelty or equivalence.",
+    "AST shape ignores data flow; lexical scores can miss synonyms and rank unrelated APIs.",
+    "Documentation recipes are parsed best-effort without execution.",
+    "Pinned repository only; third-party extensions and live upstream are outside this assessment."
+  ],
+  "selection": {
+    "accepted": false,
+    "novelty_rank": 0.5121,
+    "maximum_api_overlap": 0.4879,
+    "thresholds": {
+      "overlap": 0.72,
+      "duplicate": 0.72
+    },
+    "reasons": [
+      "Central behavior duplicates the AliasedGroup unique-prefix recipe in docs/extending-click.md:83-110; policy additions do not replace that overlap."
+    ],
+    "duplicate_comparisons": [
+      {
+        "symbol": "confirm_token",
+        "contract_similarity": 0.1154
+      },
+      {
+        "symbol": "assert_output_lines",
+        "contract_similarity": 0.1042
+      },
+      {
+        "symbol": "echo_records",
+        "contract_similarity": 0.0945
+      }
+    ],
+    "nearest_upstream_tests": [
+      {
+        "path": "tests/test_commands.py",
+        "line": 329,
+        "name": "test_aliased_command_canonical_name",
+        "score": 0.1064,
+        "sha256": "96e2be17eb2b8275c0feb022ab8351f6d2c80e5ac44a1e07796b3e2f086638f8"
+      },
+      {
+        "path": "tests/test_commands.py",
+        "line": 311,
+        "name": "test_subcommand_metavar_marks_optional",
+        "score": 0.0938,
+        "sha256": "96e2be17eb2b8275c0feb022ab8351f6d2c80e5ac44a1e07796b3e2f086638f8"
+      },
+      {
+        "path": "tests/test_formatting.py",
+        "line": 284,
+        "name": "test_formatting_usage_error_help_hint",
+        "score": 0.0885,
+        "sha256": "1b1acb19eefa7ca692d6af10d8f39e690d410adc633360111f37310312304012"
+      },
+      {
+        "path": "tests/test_defaults.py",
+        "line": 414,
+        "name": "test_lookup_default_override_respected",
+        "score": 0.0846,
+        "sha256": "c02b88eefe0730b57738348be673db3623158807836b9c2454a7eb79d302e9d0"
+      },
+      {
+        "path": "tests/test_options.py",
+        "line": 1934,
+        "name": "test_choice_usage_rendering",
+        "score": 0.084,
+        "sha256": "be0c610c8a6ee0fc5d1187094a0f2051b53e3f706bcda572fc684eb721efffc3"
+      }
+    ],
+    "contract_api_evidence": [
+      {
+        "id": "core.Group",
+        "path": "src/click/core.py",
+        "line": 1671,
+        "signature": "self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_args_is_help: bool | None=None, subcommand_metavar: str | None=None, chain: bool=False, result_callback: t.Callable[..., t.Any] | None=None, **kwargs: t.Any",
+        "score": 0.1145
+      },
+      {
+        "id": "core.Context",
+        "path": "src/click/core.py",
+        "line": 213,
+        "signature": "self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_map: cabc.MutableMapping[str, t.Any] | None=None, terminal_width: int | None=None, max_content_width: int | None=None, resilient_parsing: bool=False, allow_extra_args: bool | None=None, allow_interspersed_args: bool | None=None, ignore_unknown_options: bool | None=None, help_option_names: list[str] | None=None, token_normalize_func: t.Callable[[str], str] | None=None, color: bool | None=None, show_default: bool | None=None",
+        "score": 0.1066
+      },
+      {
+        "id": "core.Command.shell_complete",
+        "path": "src/click/core.py",
+        "line": 1416,
+        "signature": "self, ctx: Context, incomplete: str",
+        "score": 0.09
+      },
+      {
+        "id": "core.Parameter",
+        "path": "src/click/core.py",
+        "line": 2209,
+        "signature": "self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[[], t.Any] | None=UNSET, callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None=None, nargs: int | None=None, multiple: bool=False, metavar: str | None=None, expose_value: bool=True, is_eager: bool=False, envvar: str | cabc.Sequence[str] | None=None, shell_complete: t.Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None=None, deprecated: bool | str=False, help: str | None=None",
+        "score": 0.087
+      },
+      {
+        "id": "core.Group.shell_complete",
+        "path": "src/click/core.py",
+        "line": 2114,
+        "signature": "self, ctx: Context, incomplete: str",
+        "score": 0.0842
+      }
+    ],
+    "contract_documentation_evidence": [
+      {
+        "path": "docs/extending-click.md",
+        "line": 73,
+        "heading": "## Command Aliases",
+        "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f",
+        "score": 0.1062
+      },
+      {
+        "path": "docs/faqs.md",
+        "line": 10,
+        "heading": "### Calling a command as a regular function",
+        "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+        "score": 0.099
+      },
+      {
+        "path": "docs/complex.md",
+        "line": 248,
+        "heading": "# in lazy_group.py",
+        "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+        "score": 0.0885
+      },
+      {
+        "path": "docs/commands.md",
+        "line": 137,
+        "heading": "## Command Chaining",
+        "sha256": "63d4a95a1ca6f6f2d9976a9cf8f8a55b0697115526a2c1e98af8151cebe922e1",
+        "score": 0.0876
+      },
+      {
+        "path": "docs/complex.md",
+        "line": 339,
+        "heading": "### What triggers Lazy Loading?",
+        "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+        "score": 0.0846
+      }
+    ],
+    "scope": "Preimplementation checks use behavioral contracts; AST ranking becomes available after implementation."
+  }
+}

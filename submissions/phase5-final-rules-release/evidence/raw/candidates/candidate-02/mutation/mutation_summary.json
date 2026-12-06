@@ -1,0 +1,221 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 10,
+  "survived": 0,
+  "invalid": 0,
+  "potentially_equivalent": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "boundary-assert_output_lines-L821-7743d33124",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 821,
+      "description": "Lt -> LtE",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]"
+      ]
+    },
+    {
+      "name": "comparison-assert_output_lines-L816-5ce4b2040d",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 816,
+      "description": "Eq -> NotEq",
+      "equivalence_hint": null,
+      "feature_failed": 7,
+      "failed_nodeids": [
+        "test_feature.py::test_default_policy",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_normalization",
+        "test_feature.py::test_normalize_expected_empty_lines"
+      ]
+    },
+    {
+      "name": "boolean-assert_output_lines-L802-38c1d81c88",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 802,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_invalid_configuration[kwargs1]"
+      ]
+    },
+    {
+      "name": "validation-bypass-assert_output_lines-L802-6c4ec5c15a",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 802,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_invalid_configuration[kwargs1]"
+      ]
+    },
+    {
+      "name": "exception-assert_output_lines-L803-c2ee5ccb72",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 803,
+      "description": "ValueError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_invalid_configuration[kwargs1]"
+      ]
+    },
+    {
+      "name": "default-value-assert_output_lines-L798-fff5412f98",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 798,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 10,
+      "failed_nodeids": [
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]",
+        "test_feature.py::test_normalization",
+        "test_feature.py::test_normalize_expected_empty_lines"
+      ]
+    },
+    {
+      "name": "output-order-assert_output_lines-L820-26bf45b17e",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "output-order",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 820,
+      "description": "reverse iteration order",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]"
+      ]
+    },
+    {
+      "name": "state-omission-assert_output_lines-L822-2fbca81eef",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "state-omission",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 822,
+      "description": "omit augmented state update",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]"
+      ]
+    },
+    {
+      "name": "negate-condition-assert_output_lines-L802-9d17066799",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 802,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 21,
+      "failed_nodeids": [
+        "test_feature.py::test_default_policy",
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_invalid_configuration[kwargs1]",
+        "test_feature.py::test_invalid_expected[expected1]",
+        "test_feature.py::test_invalid_expected[expected2]",
+        "test_feature.py::test_invalid_expected[line]",
+        "test_feature.py::test_matching[actual0-expected0-exact-True]",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]",
+        "test_feature.py::test_normalization",
+        "test_feature.py::test_normalize_expected_empty_lines",
+        "test_feature.py::test_stream_selection[output]",
+        "test_feature.py::test_stream_selection[stderr]",
+        "test_feature.py::test_stream_selection[stdout]"
+      ]
+    },
+    {
+      "name": "comparison-assert_output_lines-L802-aed5e1c10f",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/testing.py",
+      "symbol": "assert_output_lines",
+      "line": 802,
+      "description": "NotIn -> In",
+      "equivalence_hint": null,
+      "feature_failed": 20,
+      "failed_nodeids": [
+        "test_feature.py::test_default_policy",
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_invalid_expected[expected1]",
+        "test_feature.py::test_invalid_expected[expected2]",
+        "test_feature.py::test_invalid_expected[line]",
+        "test_feature.py::test_matching[actual0-expected0-exact-True]",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]",
+        "test_feature.py::test_normalization",
+        "test_feature.py::test_normalize_expected_empty_lines",
+        "test_feature.py::test_stream_selection[output]",
+        "test_feature.py::test_stream_selection[stderr]",
+        "test_feature.py::test_stream_selection[stdout]"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

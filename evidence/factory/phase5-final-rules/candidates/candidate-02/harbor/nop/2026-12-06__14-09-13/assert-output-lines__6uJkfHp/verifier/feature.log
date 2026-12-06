@@ -1,0 +1,396 @@
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_matching[actual0-expected0-exact-True] __________________
+
+actual = [], expected = [], mode = 'exact', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_matching[actual1-expected1-exact-False] _________________
+
+actual = ['a', 'x', 'b'], expected = ['a', 'b'], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________ test_matching[actual2-expected2-subsequence-True] _______________
+
+actual = ['a', 'a'], expected = ['a', 'a'], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________ test_matching[actual3-expected3-subsequence-True] _______________
+
+actual = ['x'], expected = [], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_matching[actual4-expected4-exact-False] _________________
+
+actual = [' a '], expected = ['a'], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_matching[actual5-expected5-exact-False] _________________
+
+actual = ['x'], expected = [], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________ test_matching[actual6-expected6-subsequence-False] ______________
+
+actual = ['b', 'a'], expected = ['a', 'b'], mode = 'subsequence'
+success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________ test_matching[actual7-expected7-subsequence-True] _______________
+
+actual = ['a', 'x', 'b'], expected = ['a', 'b'], mode = 'subsequence'
+success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________ test_matching[actual8-expected8-subsequence-False] ______________
+
+actual = ['a'], expected = ['a', 'a'], mode = 'subsequence', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_________________ test_matching[actual9-expected9-exact-True] __________________
+
+actual = ['a', 'b'], expected = ['a', 'b'], mode = 'exact', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_____________________________ test_default_policy ______________________________
+
+    def test_default_policy():
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_stream_selection[output] _________________________
+
+stream = 'output'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_stream_selection[stdout] _________________________
+
+stream = 'stdout'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_stream_selection[stderr] _________________________
+
+stream = 'stderr'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+______________________________ test_normalization ______________________________
+
+    def test_normalization():
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_____________________ test_invalid_configuration[kwargs0] ______________________
+
+kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_____________________ test_invalid_configuration[kwargs1] ______________________
+
+kwargs = {'mode': 'unordered'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_________________________ test_invalid_expected[line] __________________________
+
+expected = 'line'
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_______________________ test_invalid_expected[expected1] _______________________
+
+expected = [1]
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_______________________ test_invalid_expected[expected2] _______________________
+
+expected = ['x', None]
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+_____________________ test_normalize_expected_empty_lines ______________________
+
+    def test_normalize_expected_empty_lines():
+>       fn = api()
+             ^^^^^
+
+/tests/test_feature.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.testing, 'assert_output_lines')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.testing' has no attribute 'assert_output_lines'
+
+/tests/test_feature.py:13: AttributeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_matching[actual0-expected0-exact-True]
+FAILED ../tests/test_feature.py::test_matching[actual1-expected1-exact-False]
+FAILED ../tests/test_feature.py::test_matching[actual2-expected2-subsequence-True]
+FAILED ../tests/test_feature.py::test_matching[actual3-expected3-subsequence-True]
+FAILED ../tests/test_feature.py::test_matching[actual4-expected4-exact-False]
+FAILED ../tests/test_feature.py::test_matching[actual5-expected5-exact-False]
+FAILED ../tests/test_feature.py::test_matching[actual6-expected6-subsequence-False]
+FAILED ../tests/test_feature.py::test_matching[actual7-expected7-subsequence-True]
+FAILED ../tests/test_feature.py::test_matching[actual8-expected8-subsequence-False]
+FAILED ../tests/test_feature.py::test_matching[actual9-expected9-exact-True]
+FAILED ../tests/test_feature.py::test_default_policy - AttributeError: module...
+FAILED ../tests/test_feature.py::test_stream_selection[output] - AttributeErr...
+FAILED ../tests/test_feature.py::test_stream_selection[stdout] - AttributeErr...
+FAILED ../tests/test_feature.py::test_stream_selection[stderr] - AttributeErr...
+FAILED ../tests/test_feature.py::test_normalization - AttributeError: module ...
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Attrib...
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs1] - Attrib...
+FAILED ../tests/test_feature.py::test_invalid_expected[line] - AttributeError...
+FAILED ../tests/test_feature.py::test_invalid_expected[expected1] - Attribute...
+FAILED ../tests/test_feature.py::test_invalid_expected[expected2] - Attribute...
+FAILED ../tests/test_feature.py::test_normalize_expected_empty_lines - Attrib...
+21 failed in 0.07s

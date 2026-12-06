@@ -1,0 +1,213 @@
+{
+  "symbol": "DelimitedText",
+  "symbols": [
+    "DelimitedText"
+  ],
+  "title": "Add DelimitedText public parameter type",
+  "families": [
+    "collection"
+  ],
+  "specification": {
+    "symbol": "DelimitedText",
+    "keys": [
+      "split_text"
+    ],
+    "base": "STRING",
+    "output": "tuple[str, ...]",
+    "requirements": [
+      "Split converted text on the exact nonempty separator; strip surrounding whitespace from each item.",
+      "Reject empty items, including empty input and leading or trailing separators.",
+      "Return a tuple of strings in input order. With unique true, reject duplicate stripped values.",
+      "Invalid separators raise ValueError at construction."
+    ],
+    "examples": [
+      [
+        {},
+        "x::y::x",
+        [
+          "x::y::x"
+        ],
+        true
+      ],
+      [
+        {},
+        "",
+        null,
+        false
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "  a , β ",
+        [
+          "a",
+          "β"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "",
+        null,
+        false
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "a, ,b",
+        [
+          "a, ,b"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "",
+        null,
+        false
+      ],
+      [
+        {},
+        "a, a",
+        [
+          "a",
+          "a"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "a, a",
+        [
+          "a, a"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "a,b",
+        [
+          "a,b"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "solo",
+        [
+          "solo"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "x::y::x",
+        [
+          "x",
+          "y",
+          "x"
+        ],
+        true
+      ],
+      [
+        {},
+        "a,b",
+        [
+          "a",
+          "b"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "solo",
+        [
+          "solo"
+        ],
+        true
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "a, a",
+        null,
+        false
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "a,",
+        null,
+        false
+      ],
+      [
+        {},
+        "a, ,b",
+        null,
+        false
+      ],
+      [
+        {
+          "separator": ",",
+          "unique": true
+        },
+        "a, ,b",
+        null,
+        false
+      ],
+      [
+        {},
+        "a,",
+        null,
+        false
+      ],
+      [
+        {
+          "separator": "::",
+          "unique": false
+        },
+        "x::",
+        null,
+        false
+      ]
+    ],
+    "novelty_reason": "New opt-in public type composed from existing Click conversion contracts."
+  },
+  "provider": "rules",
+  "model": null,
+  "seed": 47,
+  "modules": [
+    "src/click/types.py"
+  ],
+  "category": "parameter-conversion",
+  "complexity": 1
+}

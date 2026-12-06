@@ -1,0 +1,86 @@
+.....FFFF.....                                                           [100%]
+=================================== FAILURES ===================================
+________________________ test_invalid_options[kwargs0] _________________________
+
+kwargs = {'marker': ''}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed
+________________________ test_invalid_options[kwargs1] _________________________
+
+kwargs = {'marker': 'x\ny'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed
+________________________ test_invalid_options[kwargs2] _________________________
+
+kwargs = {'marker': '\r'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed
+________________________ test_invalid_options[kwargs3] _________________________
+
+kwargs = {'marker': 1}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+>           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/formatting.py:334: in write_items
+    if term_len(prefix_at(start)) >= self.width:
+                ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+index = 1
+
+    def prefix_at(index):
+        label = str(index) + '.' if numbered else marker
+>       return ' ' * self.current_indent + label + ' '
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can only concatenate str (not "int") to str
+
+src/click/formatting.py:333: TypeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs0] - Failed: DID ...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs1] - Failed: DID ...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs2] - Failed: DID ...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs3] - TypeError: c...
+4 failed, 10 passed in 0.05s

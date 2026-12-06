@@ -1,0 +1,6 @@
+{
+  "candidate": "PrefixGroup",
+  "reason": "Novelty rejection: Central behavior duplicates the AliasedGroup unique-prefix recipe in docs/extending-click.md:83-110; policy additions do not replace that overlap.",
+  "evidence": "evidence/factory/phase5-final-rules/candidates/candidate-04",
+  "failure_class": "novelty"
+}

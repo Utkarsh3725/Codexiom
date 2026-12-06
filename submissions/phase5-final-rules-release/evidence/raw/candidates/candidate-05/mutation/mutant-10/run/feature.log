@@ -1,0 +1,18 @@
+...........F..                                                           [100%]
+=================================== FAILURES ===================================
+___________________ test_width_validation_and_number_growth ____________________
+
+    def test_width_validation_and_number_growth():
+        cls = api()
+        formatter = cls(width=2)
+        with pytest.raises(ValueError):
+            formatter.write_items([], numbered=False)
+        formatter = cls(width=4)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:62: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_width_validation_and_number_growth - Fa...
+1 failed, 13 passed in 0.04s

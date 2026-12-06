@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="24" time="0.054" timestamp="2026-12-06T08:42:38.039502+00:00" hostname="4d72afc4e77a"><testcase classname="test_feature" name="test_conversion[kwargs0-x::y::x-expected0-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs1--None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs2-  a , \u03b2 -expected2-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs3--None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs4-a, ,b-expected4-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs5--None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs6-a, a-expected6-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs7-a, a-expected7-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs8-a,b-expected8-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs9-solo-expected9-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs10-x::y::x-expected10-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs11-a,b-expected11-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs12-solo-expected12-True]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs13-a, a-None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs14-a,-None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs15-a, ,b-None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs16-a, ,b-None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs17-a,-None-False]" time="0.000" /><testcase classname="test_feature" name="test_conversion[kwargs18-x::-None-False]" time="0.000" /><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_missing_value" time="0.000" /><testcase classname="test_feature" name="test_cli_success" time="0.000" /><testcase classname="test_feature" name="test_cli_rejection" time="0.001" /><testcase classname="test_feature" name="test_invalid_configuration[kwargs0]" time="0.000"><failure message="RuntimeError: Separator must be nonempty text">kwargs = {'separator': ''}
+
+    @pytest.mark.parametrize("kwargs", [{'separator': ''}])
+    def test_invalid_configuration(kwargs):
+        constructor = getattr(click, 'DelimitedText')
+        with pytest.raises(ValueError):
+&gt;           constructor(**kwargs)
+
+/tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;click.types.DelimitedText object at 0xffff9d87b0e0&gt;, separator = ''
+unique = False
+
+    def __init__(self, separator: str=',', unique: bool=False) -&gt; None:
+        if not isinstance(separator, str) or not separator:
+&gt;           raise RuntimeError('Separator must be nonempty text')
+E           RuntimeError: Separator must be nonempty text
+
+src/click/types.py:1446: RuntimeError</failure></testcase></testsuite></testsuites>

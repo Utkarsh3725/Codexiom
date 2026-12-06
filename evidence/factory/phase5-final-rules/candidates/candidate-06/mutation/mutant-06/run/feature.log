@@ -1,0 +1,72 @@
+......F....F...F.F......                                                 [100%]
+=================================== FAILURES ===================================
+_________________ test_conversion[kwargs6-a, a-expected6-True] _________________
+
+kwargs = {}, raw = 'a, a', expected = ('a', 'a'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert ('a, a',) == ('a', 'a')
+E             
+E             At index 0 diff: 'a, a' != 'a'
+E             Right contains one more item: 'a'
+E             Use -v to get more diff
+
+/tests/test_feature.py:19: AssertionError
+________________ test_conversion[kwargs11-a,b-expected11-True] _________________
+
+kwargs = {}, raw = 'a,b', expected = ('a', 'b'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+E           AssertionError: assert ('a,b',) == ('a', 'b')
+E             
+E             At index 0 diff: 'a,b' != 'a'
+E             Right contains one more item: 'b'
+E             Use -v to get more diff
+
+/tests/test_feature.py:19: AssertionError
+__________________ test_conversion[kwargs15-a, ,b-None-False] __________________
+
+kwargs = {}, raw = 'a, ,b', expected = None, valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+___________________ test_conversion[kwargs17-a,-None-False] ____________________
+
+kwargs = {}, raw = 'a,', expected = None, valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_conversion[kwargs6-a, a-expected6-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs11-a,b-expected11-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs15-a, ,b-None-False]
+FAILED ../tests/test_feature.py::test_conversion[kwargs17-a,-None-False] - Fa...
+4 failed, 20 passed in 0.05s

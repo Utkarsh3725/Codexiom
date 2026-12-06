@@ -1,0 +1,36 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -794,3 +794,32 @@
+                     shutil.rmtree(dt)
+                 except OSError:
+                     pass
++
++def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
++    """Assert exact or ordered-subsequence captured lines after optional normalization."""
++    from .termui import unstyle
++    if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
++        raise ValueError('invalid stream or mode')
++    if isinstance(expected, str):
++        raise TypeError('expected must be an iterable of lines')
++    expected = list(expected)
++    if any((not isinstance(line, str) for line in expected)):
++        raise TypeError('expected lines must be strings')
++    actual = getattr(result, stream).splitlines()
++    if strip_ansi:
++        actual = [unstyle(line) for line in actual]
++        expected = [unstyle(line) for line in expected]
++    if skip_empty:
++        actual = [line for line in actual if line != '']
++        expected = [line for line in expected if line != '']
++    if mode == 'exact':
++        matched = actual == expected
++    else:
++        position = 0
++        for line in actual:
++            if position < len(expected) and line == expected[position]:
++                pass
++        matched = position == len(expected)
++    if not matched:
++        raise AssertionError(f'{stream}: expected {expected!r}, actual {actual!r}')
++

@@ -1,0 +1,156 @@
+...F.FF..FF...........F                                                  [100%]
+=================================== FAILURES ===================================
+________________ test_confirmation[GO-no\nGO\n-kwargs2-False-1] ________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+_________________ test_confirmation[GO-\nGO\n-kwargs4-False-1] _________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+_________________ test_confirmation[GO- GO \n-kwargs5-False-1] _________________
+
+token = 'GO', input = ' GO \n', kwargs = {'strip': False}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1] ____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': True}
+want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+__________________ test_confirmation[GO-go\n-kwargs9-False-1] __________________
+
+token = 'GO', input = 'go\n', kwargs = {}, want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+        assert result.exit_code == 0, result.exception
+>       assert received == [want]
+E       assert [True] == [False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+/tests/test_feature.py:42: AssertionError
+__________________ test_exhaustion_and_combined_normalization __________________
+
+    def test_exhaustion_and_combined_normalization():
+        result, received = run(" GO ", "bad\nwrong\nGO\n", attempts=2, strip=True)
+>       assert result.exit_code == 0 and received == [False]
+E       assert (0 == 0 and [True] == [False]
+E        +  where 0 = <Result okay>.exit_code
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff)
+
+/tests/test_feature.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs2-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs4-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO- GO \n-kwargs5-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-go\n-kwargs9-False-1]
+FAILED ../tests/test_feature.py::test_exhaustion_and_combined_normalization
+6 failed, 17 passed in 0.06s

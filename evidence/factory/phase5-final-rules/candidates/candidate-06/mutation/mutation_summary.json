@@ -1,0 +1,222 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 10,
+  "survived": 0,
+  "invalid": 0,
+  "potentially_equivalent": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "comparison-DelimitedText-L1456-fbc7ee07a0",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1456,
+      "description": "NotEq -> Eq",
+      "equivalence_hint": null,
+      "feature_failed": 3,
+      "failed_nodeids": [
+        "test_feature.py::test_conversion[kwargs12-solo-expected12-True]",
+        "test_feature.py::test_conversion[kwargs13-a, a-None-False]",
+        "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]"
+      ]
+    },
+    {
+      "name": "boolean-DelimitedText-L1446-3eb28a6083",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1446,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]"
+      ]
+    },
+    {
+      "name": "return-value-DelimitedText-L1459-0beca4dfe4",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "return-value",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1459,
+      "description": "replace returned value",
+      "equivalence_hint": null,
+      "feature_failed": 11,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_success",
+        "test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]",
+        "test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]",
+        "test_feature.py::test_conversion[kwargs11-a,b-expected11-True]",
+        "test_feature.py::test_conversion[kwargs12-solo-expected12-True]",
+        "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]",
+        "test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]",
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]",
+        "test_feature.py::test_conversion[kwargs7-a, a-expected7-True]",
+        "test_feature.py::test_conversion[kwargs8-a,b-expected8-True]",
+        "test_feature.py::test_conversion[kwargs9-solo-expected9-True]"
+      ]
+    },
+    {
+      "name": "validation-bypass-DelimitedText-L1446-864629c48b",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1446,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]"
+      ]
+    },
+    {
+      "name": "exception-DelimitedText-L1447-b3c76219c8",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1447,
+      "description": "ValueError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_configuration[kwargs0]"
+      ]
+    },
+    {
+      "name": "default-value-DelimitedText-L1445-051ffc2137",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1445,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_conversion[kwargs11-a,b-expected11-True]",
+        "test_feature.py::test_conversion[kwargs15-a, ,b-None-False]",
+        "test_feature.py::test_conversion[kwargs17-a,-None-False]",
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]"
+      ]
+    },
+    {
+      "name": "negate-condition-DelimitedText-L1446-466874dc6c",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1446,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 24,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_rejection",
+        "test_feature.py::test_cli_success",
+        "test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]",
+        "test_feature.py::test_conversion[kwargs1--None-False]",
+        "test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]",
+        "test_feature.py::test_conversion[kwargs11-a,b-expected11-True]",
+        "test_feature.py::test_conversion[kwargs12-solo-expected12-True]",
+        "test_feature.py::test_conversion[kwargs13-a, a-None-False]",
+        "test_feature.py::test_conversion[kwargs14-a,-None-False]",
+        "test_feature.py::test_conversion[kwargs15-a, ,b-None-False]",
+        "test_feature.py::test_conversion[kwargs16-a, ,b-None-False]",
+        "test_feature.py::test_conversion[kwargs17-a,-None-False]",
+        "test_feature.py::test_conversion[kwargs18-x::-None-False]",
+        "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]",
+        "test_feature.py::test_conversion[kwargs3--None-False]",
+        "test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]",
+        "test_feature.py::test_conversion[kwargs5--None-False]",
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]",
+        "test_feature.py::test_conversion[kwargs7-a, a-expected7-True]",
+        "test_feature.py::test_conversion[kwargs8-a,b-expected8-True]",
+        "test_feature.py::test_conversion[kwargs9-solo-expected9-True]",
+        "test_feature.py::test_invalid_configuration[kwargs0]",
+        "test_feature.py::test_missing_value",
+        "test_feature.py::test_public_export"
+      ]
+    },
+    {
+      "name": "boolean-DelimitedText-L1456-799aa47c3d",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1456,
+      "description": "And -> Or",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]",
+        "test_feature.py::test_conversion[kwargs12-solo-expected12-True]",
+        "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]",
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]"
+      ]
+    },
+    {
+      "name": "default-value-DelimitedText-L1445-3b894850e5",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1445,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]"
+      ]
+    },
+    {
+      "name": "negate-condition-DelimitedText-L1454-5172a012ac",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/types.py",
+      "symbol": "DelimitedText",
+      "line": 1454,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 20,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_rejection",
+        "test_feature.py::test_cli_success",
+        "test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]",
+        "test_feature.py::test_conversion[kwargs1--None-False]",
+        "test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]",
+        "test_feature.py::test_conversion[kwargs11-a,b-expected11-True]",
+        "test_feature.py::test_conversion[kwargs12-solo-expected12-True]",
+        "test_feature.py::test_conversion[kwargs14-a,-None-False]",
+        "test_feature.py::test_conversion[kwargs15-a, ,b-None-False]",
+        "test_feature.py::test_conversion[kwargs16-a, ,b-None-False]",
+        "test_feature.py::test_conversion[kwargs17-a,-None-False]",
+        "test_feature.py::test_conversion[kwargs18-x::-None-False]",
+        "test_feature.py::test_conversion[kwargs2-  a , \\u03b2 -expected2-True]",
+        "test_feature.py::test_conversion[kwargs3--None-False]",
+        "test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]",
+        "test_feature.py::test_conversion[kwargs5--None-False]",
+        "test_feature.py::test_conversion[kwargs6-a, a-expected6-True]",
+        "test_feature.py::test_conversion[kwargs7-a, a-expected7-True]",
+        "test_feature.py::test_conversion[kwargs8-a,b-expected8-True]",
+        "test_feature.py::test_conversion[kwargs9-solo-expected9-True]"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

@@ -1,0 +1,27 @@
+{
+  "reward": 1.0,
+  "feature_passed": 17,
+  "feature_total": 17,
+  "feature_failed": 0,
+  "feature_outcomes": {
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]": "pass",
+    "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]": "pass",
+    "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]": "pass",
+    "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]": "pass",
+    "test_feature.py::test_defaults_and_empty": "pass",
+    "test_feature.py::test_cli_routing_and_color[False-False]": "pass",
+    "test_feature.py::test_cli_routing_and_color[True-False]": "pass",
+    "test_feature.py::test_cli_routing_and_color[False-True]": "pass",
+    "test_feature.py::test_cli_routing_and_color[True-True]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]": "pass",
+    "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]": "pass",
+    "test_feature.py::test_invalid_record_retains_prior_output": "pass",
+    "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]": "pass",
+    "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]": "pass",
+    "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]": "pass"
+  },
+  "regression_required": 2434,
+  "regression_failed": []
+}

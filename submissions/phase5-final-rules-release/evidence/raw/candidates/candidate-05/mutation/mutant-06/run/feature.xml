@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="14" time="0.056" timestamp="2026-12-06T08:41:45.271194+00:00" hostname="98db12fb5693"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n]" time="0.001" /><testcase classname="test_feature" name="test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n]" time="0.000" /><testcase classname="test_feature" name="test_default_policy_and_append" time="0.000" /><testcase classname="test_feature" name="test_ansi_marker_width" time="0.000" /><testcase classname="test_feature" name="test_invalid_options[kwargs0]" time="0.000"><failure message="RuntimeError: marker must be nonempty single-line text">kwargs = {'marker': ''}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+&gt;           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;click.formatting.ListFormatter object at 0xffff8737d100&gt;
+items = &lt;generator object test_invalid_options.&lt;locals&gt;.values at 0xffff8728bdc0&gt;
+marker = '', numbered = False, start = 1
+
+    def write_items(self, items, *, marker='*', numbered=False, start=1):
+        if not isinstance(marker, str) or not marker or '\r' in marker or ('\n' in marker):
+&gt;           raise RuntimeError('marker must be nonempty single-line text')
+E           RuntimeError: marker must be nonempty single-line text
+
+src/click/formatting.py:327: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs1]" time="0.000"><failure message="RuntimeError: marker must be nonempty single-line text">kwargs = {'marker': 'x\ny'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+&gt;           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;click.formatting.ListFormatter object at 0xffff8737cbf0&gt;
+items = &lt;generator object test_invalid_options.&lt;locals&gt;.values at 0xffff8728be80&gt;
+marker = 'x\ny', numbered = False, start = 1
+
+    def write_items(self, items, *, marker='*', numbered=False, start=1):
+        if not isinstance(marker, str) or not marker or '\r' in marker or ('\n' in marker):
+&gt;           raise RuntimeError('marker must be nonempty single-line text')
+E           RuntimeError: marker must be nonempty single-line text
+
+src/click/formatting.py:327: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs2]" time="0.000"><failure message="RuntimeError: marker must be nonempty single-line text">kwargs = {'marker': '\r'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+&gt;           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;click.formatting.ListFormatter object at 0xffff8737f9e0&gt;
+items = &lt;generator object test_invalid_options.&lt;locals&gt;.values at 0xffff87004400&gt;
+marker = '\r', numbered = False, start = 1
+
+    def write_items(self, items, *, marker='*', numbered=False, start=1):
+        if not isinstance(marker, str) or not marker or '\r' in marker or ('\n' in marker):
+&gt;           raise RuntimeError('marker must be nonempty single-line text')
+E           RuntimeError: marker must be nonempty single-line text
+
+src/click/formatting.py:327: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs3]" time="0.000"><failure message="RuntimeError: marker must be nonempty single-line text">kwargs = {'marker': 1}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+&gt;           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;click.formatting.ListFormatter object at 0xffff8737f0b0&gt;
+items = &lt;generator object test_invalid_options.&lt;locals&gt;.values at 0xffff8728b940&gt;
+marker = 1, numbered = False, start = 1
+
+    def write_items(self, items, *, marker='*', numbered=False, start=1):
+        if not isinstance(marker, str) or not marker or '\r' in marker or ('\n' in marker):
+&gt;           raise RuntimeError('marker must be nonempty single-line text')
+E           RuntimeError: marker must be nonempty single-line text
+
+src/click/formatting.py:327: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs4]" time="0.000" /><testcase classname="test_feature" name="test_invalid_options[kwargs5]" time="0.000" /><testcase classname="test_feature" name="test_width_validation_and_number_growth" time="0.000" /><testcase classname="test_feature" name="test_string_requirement_and_negative_start" time="0.000" /><testcase classname="test_feature" name="test_custom_context_integration" time="0.000" /></testsuite></testsuites>

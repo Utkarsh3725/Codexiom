@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase5-final-rules/delimited-text"
+    },
+    "trial_name": "delimited-text__W8d6GPe",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-06/harbor/oracle/2026-12-06__14-12-15",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e707a592-1e6b-4a5c-a091-7b18fb5af6b3"
+}

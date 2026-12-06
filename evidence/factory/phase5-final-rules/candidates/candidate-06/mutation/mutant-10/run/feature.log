@@ -1,0 +1,528 @@
+FFFFFFFFFFFFF.FFFFF..FF.                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_conversion[kwargs0-x::y::x-expected0-True] ________________
+
+kwargs = {}, raw = 'x::y::x', expected = ('x::y::x',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd4eff0>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_____________________ test_conversion[kwargs1--None-False] _____________________
+
+kwargs = {}, raw = '', expected = None, valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+____________ test_conversion[kwargs2-  a , \u03b2 -expected2-True] _____________
+
+kwargs = {'separator': ',', 'unique': True}, raw = '  a , β '
+expected = ('a', 'β'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd5b5c0>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_____________________ test_conversion[kwargs3--None-False] _____________________
+
+kwargs = {'separator': ',', 'unique': True}, raw = '', expected = None
+valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+________________ test_conversion[kwargs4-a, ,b-expected4-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a, ,b'
+expected = ('a, ,b',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd4f830>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_____________________ test_conversion[kwargs5--None-False] _____________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = '', expected = None
+valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+_________________ test_conversion[kwargs6-a, a-expected6-True] _________________
+
+kwargs = {}, raw = 'a, a', expected = ('a', 'a'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd373b0>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_________________ test_conversion[kwargs7-a, a-expected7-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a, a'
+expected = ('a, a',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd34b00>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_________________ test_conversion[kwargs8-a,b-expected8-True] __________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'a,b', expected = ('a,b',)
+valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bbd4110>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+_________________ test_conversion[kwargs9-solo-expected9-True] _________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'solo'
+expected = ('solo',), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bbd5520>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+______________ test_conversion[kwargs10-x::y::x-expected10-True] _______________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'x::y::x'
+expected = ('x', 'y', 'x'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bbd6e70>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+________________ test_conversion[kwargs11-a,b-expected11-True] _________________
+
+kwargs = {}, raw = 'a,b', expected = ('a', 'b'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd368a0>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+________________ test_conversion[kwargs12-solo-expected12-True] ________________
+
+kwargs = {'separator': ',', 'unique': True}, raw = 'solo', expected = ('solo',)
+valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1454: in convert
+    self.fail('Empty delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9bd4d0a0>
+message = 'Empty delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Empty delimited item
+
+src/click/types.py:222: BadParameter
+___________________ test_conversion[kwargs14-a,-None-False] ____________________
+
+kwargs = {'separator': ',', 'unique': True}, raw = 'a,', expected = None
+valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+__________________ test_conversion[kwargs15-a, ,b-None-False] __________________
+
+kwargs = {}, raw = 'a, ,b', expected = None, valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+__________________ test_conversion[kwargs16-a, ,b-None-False] __________________
+
+kwargs = {'separator': ',', 'unique': True}, raw = 'a, ,b', expected = None
+valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+___________________ test_conversion[kwargs17-a,-None-False] ____________________
+
+kwargs = {}, raw = 'a,', expected = None, valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+___________________ test_conversion[kwargs18-x::-None-False] ___________________
+
+kwargs = {'separator': '::', 'unique': False}, raw = 'x::', expected = None
+valid = False
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+            assert converter(raw) == expected
+            assert type(converter(raw)) is type(expected)
+        else:
+>           with pytest.raises(click.BadParameter):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BadParameter
+
+/tests/test_feature.py:22: Failed
+_______________________________ test_cli_success _______________________________
+
+    def test_cli_success():
+        result, received = invoke({}, 'x::y::x')
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cmd [OPTIONS]
+E         Try 'cmd --help' for help.
+E         
+E         Error: Invalid value for '--value': Empty delimited item
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:47: AssertionError
+______________________________ test_cli_rejection ______________________________
+
+    def test_cli_rejection():
+        result, received = invoke({}, '')
+>       assert result.exit_code == 2, result.output
+E       AssertionError: 
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+/tests/test_feature.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_conversion[kwargs0-x::y::x-expected0-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs1--None-False] - Faile...
+FAILED ../tests/test_feature.py::test_conversion[kwargs2-  a , \u03b2 -expected2-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs3--None-False] - Faile...
+FAILED ../tests/test_feature.py::test_conversion[kwargs4-a, ,b-expected4-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs5--None-False] - Faile...
+FAILED ../tests/test_feature.py::test_conversion[kwargs6-a, a-expected6-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs7-a, a-expected7-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs8-a,b-expected8-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs9-solo-expected9-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs10-x::y::x-expected10-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs11-a,b-expected11-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs12-solo-expected12-True]
+FAILED ../tests/test_feature.py::test_conversion[kwargs14-a,-None-False] - Fa...
+FAILED ../tests/test_feature.py::test_conversion[kwargs15-a, ,b-None-False]
+FAILED ../tests/test_feature.py::test_conversion[kwargs16-a, ,b-None-False]
+FAILED ../tests/test_feature.py::test_conversion[kwargs17-a,-None-False] - Fa...
+FAILED ../tests/test_feature.py::test_conversion[kwargs18-x::-None-False] - F...
+FAILED ../tests/test_feature.py::test_cli_success - AssertionError: Usage: cm...
+FAILED ../tests/test_feature.py::test_cli_rejection - AssertionError: 
+20 failed, 4 passed in 0.12s

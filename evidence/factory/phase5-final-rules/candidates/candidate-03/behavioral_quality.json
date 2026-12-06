@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "symbol": "echo_records",
+  "test_source_sha256": "83caa16e68a5e39a1b3efff9b41157611ea0c07103672e942aedaf9df752eeaf",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": "test_records",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": "test_invalid_record_retains_prior_output",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_record_retains_prior_output"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": "test_numbering_boundaries",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": "test_configuration_before_consumption",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]",
+        "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+        "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": "test_defaults_and_empty",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_defaults_and_empty"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": null,
+      "status": "executed-regression-manifest",
+      "actual_feature_nodeids": [],
+      "required_regression_count": 2434
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": "test_invalid_record_retains_prior_output",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_record_retains_prior_output"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": "test_cli_routing_and_color",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_cli_routing_and_color[False-False]",
+        "test_feature.py::test_cli_routing_and_color[False-True]",
+        "test_feature.py::test_cli_routing_and_color[True-False]",
+        "test_feature.py::test_cli_routing_and_color[True-True]"
+      ],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_cli_routing_and_color",
+    "test_configuration_before_consumption",
+    "test_defaults_and_empty",
+    "test_invalid_record_retains_prior_output",
+    "test_numbering_boundaries",
+    "test_public_export",
+    "test_records"
+  ],
+  "assertions": 15,
+  "private_attribute_accesses": [],
+  "review": "Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

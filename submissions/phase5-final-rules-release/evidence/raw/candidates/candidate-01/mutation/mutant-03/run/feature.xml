@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="23" time="0.097" timestamp="2026-12-06T08:38:46.090228+00:00" hostname="9d936b8935c1"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-GO\n-kwargs0-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs1-True-2]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-no\nGO\n-kwargs2-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs3-True-2]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-\nGO\n-kwargs4-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO- GO \n-kwargs5-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[ GO -GO\n-kwargs6-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]" time="0.000" /><testcase classname="test_feature" name="test_confirmation[GO-go\n-kwargs9-False-1]" time="0.000" /><testcase classname="test_feature" name="test_stop_consuming_after_success_and_stderr" time="0.000" /><testcase classname="test_feature" name="test_eof_aborts" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[-kwargs0]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[None-kwargs1]" time="0.001"><failure message="AssertionError: TypeError(&quot;argument of type 'NoneType' is not iterable&quot;)&#10;assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;argument of type 'NoneType' is not iterable&quot;)&gt;.exit_code">token = None, kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+        result = CliRunner().invoke(cmd, input="anything\n")
+&gt;       assert result.exit_code == 0, result.exception
+E       AssertionError: TypeError("argument of type 'NoneType' is not iterable")
+E       assert 1 == 0
+E        +  where 1 = &lt;Result TypeError("argument of type 'NoneType' is not iterable")&gt;.exit_code
+
+/tests/test_feature.py:74: AssertionError</failure></testcase><testcase classname="test_feature" name="test_invalid_before_prompt[a\nb-kwargs2]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">token = 'a\nb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+&gt;       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_before_prompt[a\rb-kwargs3]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">token = 'a\rb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+&gt;       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_before_prompt[ -kwargs4]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs5]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs6]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs7]" time="0.000" /><testcase classname="test_feature" name="test_invalid_before_prompt[x-kwargs8]" time="0.000" /><testcase classname="test_feature" name="test_exhaustion_and_combined_normalization" time="0.000" /></testsuite></testsuites>

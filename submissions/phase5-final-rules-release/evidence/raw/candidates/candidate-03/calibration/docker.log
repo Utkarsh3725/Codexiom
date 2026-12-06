@@ -1,0 +1,9 @@
+Command: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --memory 2g --cpus 2 --pids-limit 256 --mount type=bind,source=/Users/utkarsharya/Desktop/Codexiom/worktrees/factory/phase5-final-rules/03-echo-records/tests,target=/tests,readonly --mount type=bind,source=/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-03/calibration,target=/evidence codexiom-factory:5759183edc76aef4 bash -c python /tests/network_guard.py /evidence/network.json && bash /tests/run_suite.sh /evidence
+
+Feature exit=1; regression exit=0
+FAILED ../tests/test_feature.py::test_numbering_boundaries[0-0: a\n1: b\n] - ...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[1-1: a\n2: b\n] - ...
+17 failed in 0.11s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.17s

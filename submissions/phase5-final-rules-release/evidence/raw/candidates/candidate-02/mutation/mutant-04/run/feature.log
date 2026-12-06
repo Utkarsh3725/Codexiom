@@ -1,0 +1,49 @@
+...............FF....                                                    [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_configuration[kwargs0] ______________________
+
+kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+>           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = <Result okay>, expected = [], stream = 'invalid', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if False:
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+>       actual = getattr(result, stream).splitlines()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'invalid'
+
+src/click/testing.py:808: AttributeError
+_____________________ test_invalid_configuration[kwargs1] ______________________
+
+kwargs = {'mode': 'unordered'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:74: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Attrib...
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs1] - Failed...
+2 failed, 19 passed in 0.06s

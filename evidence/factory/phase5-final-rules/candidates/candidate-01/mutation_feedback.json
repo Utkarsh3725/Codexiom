@@ -1,0 +1,20 @@
+{
+  "category": "mutation-survivor",
+  "survivors": [
+    {
+      "name": "output-order-confirm_token-L1038-622dac912d",
+      "status": "survived",
+      "assessment": "potentially_equivalent",
+      "operator": "output-order",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1038,
+      "description": "reverse iteration order",
+      "equivalence_hint": "Reverses a range whose iteration value is unused; same body repetition count. Potential equivalence, not proved.",
+      "feature_failed": 0,
+      "failed_nodeids": []
+    }
+  ],
+  "invalid": 0,
+  "disposition": "Preserve every result. Surviving mutants require contract-based review; no automatic test weakening or equivalence claim."
+}

@@ -1,0 +1,221 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 9,
+  "survived": 1,
+  "invalid": 0,
+  "potentially_equivalent": 1,
+  "score": 0.9,
+  "records": [
+    {
+      "name": "boundary-confirm_token-L1031-4958bdc9fc",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1031,
+      "description": "Lt -> LtE",
+      "equivalence_hint": null,
+      "feature_failed": 9,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+        "test_feature.py::test_exhaustion_and_combined_normalization"
+      ]
+    },
+    {
+      "name": "comparison-confirm_token-L1029-6da3e2ff44",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1029,
+      "description": "In -> NotIn",
+      "equivalence_hint": null,
+      "feature_failed": 14,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+        "test_feature.py::test_eof_aborts",
+        "test_feature.py::test_exhaustion_and_combined_normalization",
+        "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]",
+        "test_feature.py::test_stop_consuming_after_success_and_stderr"
+      ]
+    },
+    {
+      "name": "boolean-confirm_token-L1029-65872f6a72",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1029,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 3,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_before_prompt[None-kwargs1]",
+        "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+        "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+      ]
+    },
+    {
+      "name": "return-value-confirm_token-L1046-6ef92f8a5d",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "return-value",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1046,
+      "description": "replace returned value",
+      "equivalence_hint": null,
+      "feature_failed": 6,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+        "test_feature.py::test_exhaustion_and_combined_normalization"
+      ]
+    },
+    {
+      "name": "validation-bypass-confirm_token-L1029-8e422ab85f",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1029,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+        "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+      ]
+    },
+    {
+      "name": "exception-confirm_token-L1030-f05c1f3adb",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1030,
+      "description": "ValueError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_before_prompt[-kwargs0]",
+        "test_feature.py::test_invalid_before_prompt[None-kwargs1]",
+        "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+        "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+      ]
+    },
+    {
+      "name": "default-value-confirm_token-L1026-4a1ba57baa",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1026,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 3,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]"
+      ]
+    },
+    {
+      "name": "output-order-confirm_token-L1038-622dac912d",
+      "status": "survived",
+      "assessment": "potentially_equivalent",
+      "operator": "output-order",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1038,
+      "description": "reverse iteration order",
+      "equivalence_hint": "Reverses a range whose iteration value is unused; same body repetition count. Potential equivalence, not proved.",
+      "feature_failed": 0,
+      "failed_nodeids": []
+    },
+    {
+      "name": "negate-condition-confirm_token-L1029-540bad674a",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1029,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 15,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+        "test_feature.py::test_eof_aborts",
+        "test_feature.py::test_exhaustion_and_combined_normalization",
+        "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+        "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]",
+        "test_feature.py::test_stop_consuming_after_success_and_stderr"
+      ]
+    },
+    {
+      "name": "comparison-confirm_token-L1029-a8693a4c1e",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/termui.py",
+      "symbol": "confirm_token",
+      "line": 1029,
+      "description": "In -> NotIn",
+      "equivalence_hint": null,
+      "feature_failed": 14,
+      "failed_nodeids": [
+        "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+        "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+        "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+        "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+        "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+        "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+        "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+        "test_feature.py::test_eof_aborts",
+        "test_feature.py::test_exhaustion_and_combined_normalization",
+        "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+        "test_feature.py::test_stop_consuming_after_success_and_stderr"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

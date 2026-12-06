@@ -1,0 +1,15 @@
+Feature exit=1; regression exit=0
+FAILED ../tests/test_feature.py::test_invalid_expected[expected2] - Attribute...
+FAILED ../tests/test_feature.py::test_normalize_expected_empty_lines - Attrib...
+21 failed in 0.07s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.10s
+{
+  "reward": 0.0,
+  "feature_passed": 0,
+  "feature_total": 21,
+  "feature_failed": 21,
+  "regression_required": 2434,
+  "regression_failed": []
+}

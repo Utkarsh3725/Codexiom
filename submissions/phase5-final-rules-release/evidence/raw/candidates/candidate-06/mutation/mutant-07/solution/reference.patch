@@ -1,0 +1,39 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -62,6 +62,7 @@
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
++from .types import DelimitedText as DelimitedText
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,24 @@
+     default: str
+     range: str
+     required: str
++
++
++class DelimitedText(ParamType[tuple[str, ...]]):
++    """Split converted text on the exact nonempty separator; strip surrounding whitespace from each item."""
++    name = 'delimited text'
++
++    def __init__(self, separator: str=',', unique: bool=False) -> None:
++        if not (not isinstance(separator, str) or not separator):
++            raise ValueError('Separator must be nonempty text')
++        self.separator = separator
++        self.unique = unique
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> tuple[str, ...]:
++        value = STRING.convert(value, param, ctx)
++        items = tuple((item.strip() for item in value.split(self.separator)))
++        if any((not item for item in items)):
++            self.fail('Empty delimited item', param, ctx)
++        if self.unique and len(set(items)) != len(items):
++            self.fail('Duplicate delimited item', param, ctx)
++        value = items
++        return value

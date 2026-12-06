@@ -1,0 +1,12 @@
+Command: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --memory 2g --cpus 2 --pids-limit 256 --mount type=bind,source=/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase5-final-rules/echo-records/tests,target=/tests,readonly --mount type=bind,source=/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-03/mutation/mutant-04/run,target=/evidence --mount type=bind,source=/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase5-final-rules/candidates/candidate-03/mutation/mutant-04/solution,target=/solution,readonly codexiom-factory:5759183edc76aef4 bash -c python /tests/network_guard.py /evidence/network.json && bash /solution/solve.sh && bash /tests/run_suite.sh /evidence
+
+/solution/reference.patch:35: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+Feature exit=1; regression exit=0
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]
+1 failed, 16 passed in 0.05s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.14s

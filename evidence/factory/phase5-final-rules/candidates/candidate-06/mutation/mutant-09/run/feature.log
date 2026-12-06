@@ -1,0 +1,39 @@
+......F.................                                                 [100%]
+=================================== FAILURES ===================================
+_________________ test_conversion[kwargs6-a, a-expected6-True] _________________
+
+kwargs = {}, raw = 'a, a', expected = ('a', 'a'), valid = True
+
+    @pytest.mark.parametrize("kwargs,raw,expected,valid", CASES)
+    def test_conversion(kwargs, raw, expected, valid):
+        converter = factory(**kwargs)
+        if valid:
+>           assert converter(raw) == expected
+                   ^^^^^^^^^^^^^^
+
+/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:166: in __call__
+    return self.convert(value, param, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1456: in convert
+    self.fail('Duplicate delimited item', param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9ed9f8c0>
+message = 'Duplicate delimited item', param = None, ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: Duplicate delimited item
+
+src/click/types.py:222: BadParameter
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_conversion[kwargs6-a, a-expected6-True]
+1 failed, 23 passed in 0.05s

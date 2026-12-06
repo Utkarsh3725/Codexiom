@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="17" time="0.057" timestamp="2026-12-06T08:40:49.402381+00:00" hostname="0ee04fb69bfd"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_records[values0-False-False-&gt; alpha\n&gt; \n&gt; \u03b2\n&gt; two\nlines\n&gt;  \n-5]" time="0.000" /><testcase classname="test_feature" name="test_records[values1-False-True-&gt; alpha\n&gt; \u03b2\n&gt; two\nlines\n&gt;  \n-4]" time="0.000" /><testcase classname="test_feature" name="test_records[values2-True-False-&gt; 1: alpha\n&gt; 2: \n&gt; 3: \u03b2\n&gt; 4: two\nlines\n&gt; 5:  \n-5]" time="0.000" /><testcase classname="test_feature" name="test_records[values3-True-True-&gt; 1: alpha\n&gt; 2: \u03b2\n&gt; 3: two\nlines\n&gt; 4:  \n-4]" time="0.000" /><testcase classname="test_feature" name="test_defaults_and_empty" time="0.000"><failure message="AssertionError: assert '!1: x\n!2: y\n' == '1: x\n2: y\n'&#10;  &#10;  - 1: x&#10;  + !1: x&#10;  ? +&#10;  - 2: y&#10;  + !2: y&#10;  ? +">def test_defaults_and_empty():
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(()), file=output) == 0
+        assert output.getvalue() == ""
+        assert fn(["x", "y"], file=output) == 2
+&gt;       assert output.getvalue() == '1: x\n2: y\n'
+E       AssertionError: assert '!1: x\n!2: y\n' == '1: x\n2: y\n'
+E         
+E         - 1: x
+E         + !1: x
+E         ? +
+E         - 2: y
+E         + !2: y
+E         ? +
+
+/tests/test_feature.py:32: AssertionError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[False-False]" time="0.000"><failure message="AssertionError: assert '!red\n' == 'red\n'&#10;  &#10;  - red&#10;  + !red&#10;  ? +">err = False, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+        assert result.exit_code == 0, result.exception
+        expected = "\x1b[31mred\x1b[0m\n" if color else "red\n"
+        assert result.stderr == (expected if err else "")
+&gt;       assert result.stdout == ("" if err else expected)
+E       AssertionError: assert '!red\n' == 'red\n'
+E         
+E         - red
+E         + !red
+E         ? +
+
+/tests/test_feature.py:46: AssertionError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[True-False]" time="0.000"><failure message="AssertionError: assert '!red\n' == 'red\n'&#10;  &#10;  - red&#10;  + !red&#10;  ? +">err = True, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+        assert result.exit_code == 0, result.exception
+        expected = "\x1b[31mred\x1b[0m\n" if color else "red\n"
+&gt;       assert result.stderr == (expected if err else "")
+E       AssertionError: assert '!red\n' == 'red\n'
+E         
+E         - red
+E         + !red
+E         ? +
+
+/tests/test_feature.py:45: AssertionError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[False-True]" time="0.000"><failure message="AssertionError: assert '!\x1b[31mred\x1b[0m\n' == '\x1b[31mred\x1b[0m\n'&#10;  &#10;  - #x1B[31mred#x1B[0m&#10;  + !#x1B[31mred#x1B[0m&#10;  ? +">err = False, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+        assert result.exit_code == 0, result.exception
+        expected = "\x1b[31mred\x1b[0m\n" if color else "red\n"
+        assert result.stderr == (expected if err else "")
+&gt;       assert result.stdout == ("" if err else expected)
+E       AssertionError: assert '!\x1b[31mred\x1b[0m\n' == '\x1b[31mred\x1b[0m\n'
+E         
+E         - #x1B[31mred#x1B[0m
+E         + !#x1B[31mred#x1B[0m
+E         ? +
+
+/tests/test_feature.py:46: AssertionError</failure></testcase><testcase classname="test_feature" name="test_cli_routing_and_color[True-True]" time="0.000"><failure message="AssertionError: assert '!\x1b[31mred\x1b[0m\n' == '\x1b[31mred\x1b[0m\n'&#10;  &#10;  - #x1B[31mred#x1B[0m&#10;  + !#x1B[31mred#x1B[0m&#10;  ? +">err = True, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+        assert result.exit_code == 0, result.exception
+        expected = "\x1b[31mred\x1b[0m\n" if color else "red\n"
+&gt;       assert result.stderr == (expected if err else "")
+E       AssertionError: assert '!\x1b[31mred\x1b[0m\n' == '\x1b[31mred\x1b[0m\n'
+E         
+E         - #x1B[31mred#x1B[0m
+E         + !#x1B[31mred#x1B[0m
+E         ? +
+
+/tests/test_feature.py:45: AssertionError</failure></testcase><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs0-TypeError]" time="0.000" /><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs1-ValueError]" time="0.000" /><testcase classname="test_feature" name="test_configuration_before_consumption[kwargs2-ValueError]" time="0.000" /><testcase classname="test_feature" name="test_invalid_record_retains_prior_output" time="0.000"><failure message="AssertionError: assert '!ok\n' == 'ok\n'&#10;  &#10;  - ok&#10;  + !ok&#10;  ? +">def test_invalid_record_retains_prior_output():
+        fn = api()
+        output = io.StringIO()
+        with pytest.raises(TypeError):
+            fn(iter(["ok", 12, "later"]), numbered=False, file=output)
+&gt;       assert output.getvalue() == "ok\n"
+E       AssertionError: assert '!ok\n' == 'ok\n'
+E         
+E         - ok
+E         + !ok
+E         ? +
+
+/tests/test_feature.py:66: AssertionError</failure></testcase><testcase classname="test_feature" name="test_numbering_boundaries[-1--1: a\n0: b\n]" time="0.000"><failure message="AssertionError: assert '!-1: a\n!0: b\n' == '-1: a\n0: b\n'&#10;  &#10;  - -1: a&#10;  + !-1: a&#10;  ? +&#10;  - 0: b&#10;  + !0: b&#10;  ? +">start = -1, expected = '-1: a\n0: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+&gt;       assert output.getvalue() == expected
+E       AssertionError: assert '!-1: a\n!0: b\n' == '-1: a\n0: b\n'
+E         
+E         - -1: a
+E         + !-1: a
+E         ? +
+E         - 0: b
+E         + !0: b
+E         ? +
+
+/tests/test_feature.py:73: AssertionError</failure></testcase><testcase classname="test_feature" name="test_numbering_boundaries[0-0: a\n1: b\n]" time="0.000"><failure message="AssertionError: assert '!0: a\n!1: b\n' == '0: a\n1: b\n'&#10;  &#10;  - 0: a&#10;  + !0: a&#10;  ? +&#10;  - 1: b&#10;  + !1: b&#10;  ? +">start = 0, expected = '0: a\n1: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+&gt;       assert output.getvalue() == expected
+E       AssertionError: assert '!0: a\n!1: b\n' == '0: a\n1: b\n'
+E         
+E         - 0: a
+E         + !0: a
+E         ? +
+E         - 1: b
+E         + !1: b
+E         ? +
+
+/tests/test_feature.py:73: AssertionError</failure></testcase><testcase classname="test_feature" name="test_numbering_boundaries[1-1: a\n2: b\n]" time="0.000"><failure message="AssertionError: assert '!1: a\n!2: b\n' == '1: a\n2: b\n'&#10;  &#10;  - 1: a&#10;  + !1: a&#10;  ? +&#10;  - 2: b&#10;  + !2: b&#10;  ? +">start = 1, expected = '1: a\n2: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+&gt;       assert output.getvalue() == expected
+E       AssertionError: assert '!1: a\n!2: b\n' == '1: a\n2: b\n'
+E         
+E         - 1: a
+E         + !1: a
+E         ? +
+E         - 2: b
+E         + !2: b
+E         ? +
+
+/tests/test_feature.py:73: AssertionError</failure></testcase></testsuite></testsuites>

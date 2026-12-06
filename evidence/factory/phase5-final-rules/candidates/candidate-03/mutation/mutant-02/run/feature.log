@@ -1,0 +1,42 @@
+...........FF....                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_configuration_before_consumption[kwargs1-ValueError] ___________
+
+kwargs = {'start': True}, error = <class 'ValueError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+>       with pytest.raises(error):
+             ^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:56: Failed
+----------------------------- Captured stdout call -----------------------------
+1: x
+__________ test_configuration_before_consumption[kwargs2-ValueError] ___________
+
+kwargs = {'start': 1.5}, error = <class 'ValueError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+>       with pytest.raises(error):
+             ^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:56: Failed
+----------------------------- Captured stdout call -----------------------------
+1.5: x
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]
+2 failed, 15 passed in 0.05s

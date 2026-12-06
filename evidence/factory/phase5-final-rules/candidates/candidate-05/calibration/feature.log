@@ -1,0 +1,253 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+______________________________ test_public_export ______________________________
+
+    def test_public_export():
+>       assert api() is getattr(click, 'ListFormatter')
+               ^^^^^
+
+/tests/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+_ test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n] _
+
+numbered = False, expected = '  * one two\n    three\n    four\n  *\n  * β\n'
+
+    @pytest.mark.parametrize("numbered,expected", [(False, "  * one two\n    three\n    four\n  *\n  * β\n"), (True, "  9. one\n     two\n     three\n     four\n  10.\n  11. β\n")])
+    def test_wrapping_and_empty(numbered, expected):
+>       formatter = api()(width=11)
+                    ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+_ test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n] _
+
+numbered = True
+expected = '  9. one\n     two\n     three\n     four\n  10.\n  11. β\n'
+
+    @pytest.mark.parametrize("numbered,expected", [(False, "  * one two\n    three\n    four\n  *\n  * β\n"), (True, "  9. one\n     two\n     three\n     four\n  10.\n  11. β\n")])
+    def test_wrapping_and_empty(numbered, expected):
+>       formatter = api()(width=11)
+                    ^^^^^
+
+/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_default_policy_and_append ________________________
+
+    def test_default_policy_and_append():
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+____________________________ test_ansi_marker_width ____________________________
+
+    def test_ansi_marker_width():
+>       formatter = api()(width=9)
+                    ^^^^^
+
+/tests/test_feature.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs0] _________________________
+
+kwargs = {'marker': ''}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs1] _________________________
+
+kwargs = {'marker': 'x\ny'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs2] _________________________
+
+kwargs = {'marker': '\r'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs3] _________________________
+
+kwargs = {'marker': 1}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs4] _________________________
+
+kwargs = {'start': True}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+________________________ test_invalid_options[kwargs5] _________________________
+
+kwargs = {'start': 1.5}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+___________________ test_width_validation_and_number_growth ____________________
+
+    def test_width_validation_and_number_growth():
+>       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+__________________ test_string_requirement_and_negative_start __________________
+
+    def test_string_requirement_and_negative_start():
+>       formatter = api()(width=40)
+                    ^^^^^
+
+/tests/test_feature.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+_______________________ test_custom_context_integration ________________________
+
+    def test_custom_context_integration():
+>       cls = api()
+              ^^^^^
+
+/tests/test_feature.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def api():
+>       return getattr(click.formatting, 'ListFormatter')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.formatting' has no attribute 'ListFormatter'. Did you mean: 'HelpFormatter'?
+
+/tests/test_feature.py:13: AttributeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_public_export - AttributeError: module ...
+FAILED ../tests/test_feature.py::test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n]
+FAILED ../tests/test_feature.py::test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n]
+FAILED ../tests/test_feature.py::test_default_policy_and_append - AttributeEr...
+FAILED ../tests/test_feature.py::test_ansi_marker_width - AttributeError: mod...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs0] - AttributeErr...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs1] - AttributeErr...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs2] - AttributeErr...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs3] - AttributeErr...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs4] - AttributeErr...
+FAILED ../tests/test_feature.py::test_invalid_options[kwargs5] - AttributeErr...
+FAILED ../tests/test_feature.py::test_width_validation_and_number_growth - At...
+FAILED ../tests/test_feature.py::test_string_requirement_and_negative_start
+FAILED ../tests/test_feature.py::test_custom_context_integration - AttributeE...
+14 failed in 0.07s

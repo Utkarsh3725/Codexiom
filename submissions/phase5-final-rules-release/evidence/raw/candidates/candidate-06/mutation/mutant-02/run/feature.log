@@ -1,0 +1,17 @@
+.......................F                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_configuration[kwargs0] ______________________
+
+kwargs = {'separator': ''}
+
+    @pytest.mark.parametrize("kwargs", [{'separator': ''}])
+    def test_invalid_configuration(kwargs):
+        constructor = getattr(click, 'DelimitedText')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:61: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Failed...
+1 failed, 23 passed in 0.05s

@@ -1,0 +1,15 @@
+Feature exit=1; regression exit=0
+FAILED ../tests/test_feature.py::test_cli_rejection - AttributeError: Delimit...
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Attrib...
+24 failed in 0.11s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.04s
+{
+  "reward": 0.0,
+  "feature_passed": 0,
+  "feature_total": 24,
+  "feature_failed": 24,
+  "regression_required": 2434,
+  "regression_failed": []
+}

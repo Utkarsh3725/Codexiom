@@ -1,0 +1,27 @@
+.......................F                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_configuration[kwargs0] ______________________
+
+kwargs = {'separator': ''}
+
+    @pytest.mark.parametrize("kwargs", [{'separator': ''}])
+    def test_invalid_configuration(kwargs):
+        constructor = getattr(click, 'DelimitedText')
+        with pytest.raises(ValueError):
+>           constructor(**kwargs)
+
+/tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.types.DelimitedText object at 0xffff9d87b0e0>, separator = ''
+unique = False
+
+    def __init__(self, separator: str=',', unique: bool=False) -> None:
+        if not isinstance(separator, str) or not separator:
+>           raise RuntimeError('Separator must be nonempty text')
+E           RuntimeError: Separator must be nonempty text
+
+src/click/types.py:1446: RuntimeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Runtim...
+1 failed, 23 passed in 0.05s
