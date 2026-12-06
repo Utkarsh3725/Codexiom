@@ -11,6 +11,8 @@ from . import repository, rules, cases, features
 from .builder import package, slug, write_json, checksum
 from .providers import ModelProvider, ProviderError, live_candidate
 from . import validator
+from . import semantic, behavioral
+from .integrity import contained
 
 
 def timestamp() -> str:
@@ -65,7 +67,9 @@ def report_markdown(manifest: dict) -> str:
     return "\n".join(text)
 
 
-def generate(root: Path, *, count: int, seed: int, provider: str, model: str | None, max_candidates: int, draft_only: bool, run_id: str | None, mutants: int = 0, grammar: str = "types") -> tuple[dict, Path]:
+def generate(root: Path, *, count: int, seed: int, provider: str, model: str | None, max_candidates: int, draft_only: bool, run_id: str | None, mutants: int = 0, grammar: str = "types", mutation_mode: str = "legacy") -> tuple[dict, Path]:
+    if mutation_mode not in {"legacy", "advanced"}:
+        raise ValueError("Unknown mutation mode")
     if grammar not in {"types", "multi-module"}:
         raise ValueError("Unknown rule grammar")
     if provider != "rules" and grammar != "types":
@@ -77,9 +81,9 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
     run_id = run_id or timestamp()
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", run_id):
         raise ValueError("Invalid run ID")
-    evidence = root / "evidence/factory" / run_id
-    staging = root / "worktrees/factory" / run_id
-    output = root / "generated_tasks" / run_id
+    evidence = contained(root, f"evidence/factory/{run_id}")
+    staging = contained(root, f"worktrees/factory/{run_id}")
+    output = contained(root, f"generated_tasks/{run_id}")
     for path in (evidence, staging, output):
         if path.exists():
             raise ValueError(f"Run path already exists: {path}; choose a new run ID")
@@ -93,7 +97,7 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
     write_json(evidence / "repository_analysis.json", context)
     manifest = {"run_id": run_id, "repository": repository.REPOSITORY, "base_commit": repository.BASE,
                 "baseline_archive_sha256": archive_hash, "provider": provider, "model": engine.model if engine else None,
-                "seed": seed, "grammar": grammar, "requested": count, "accepted": [], "rejected": [], "drafts": [], "complete": False}
+                "seed": seed, "grammar": grammar, "mutation_mode": mutation_mode, "requested": count, "accepted": [], "rejected": [], "drafts": [], "complete": False}
     def save():
         write_json(evidence / "dataset_manifest.json", manifest)
         (evidence / "validation_summary.md").write_text(report_markdown(manifest))
@@ -103,6 +107,7 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
     limit = min(max_candidates, len(rule_specs)) if engine is None else max_candidates
     image = "codexiom-factory:" + archive_hash[:16]
     built = False
+    semantic_inventory = semantic.corpus(repo)
     prior_specs = []
     for index in range(limit):
         if len(manifest["accepted"] if not draft_only else manifest["drafts"]) >= count:
@@ -125,6 +130,8 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
             write_json(candidate_dir / "novelty.json", novel)
             if novel["matches"]:
                 raise ValueError("Public symbol already present in baseline or local upstream main")
+            write_json(candidate_dir / "semantic_novelty.json", semantic.assess(repo, candidate, semantic_inventory))
+            write_json(candidate_dir / "behavioral_quality.json", behavioral.audit(candidate))
             task = staging / f"{index+1:02d}-{slug(label)}"
             package(root, repo, candidate, task, archive)
             print(f"[{index+1}/{limit}] {label}: {', '.join(candidate['families'])}", flush=True)
@@ -139,6 +146,9 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
                 built = True
             calibration = validator.calibrate(task, image, candidate_dir / "calibration")
             write_json(candidate_dir / "calibration_summary.json", calibration)
+            write_json(candidate_dir / "behavioral_quality.json", behavioral.audit(candidate,
+                json.loads((task / "tests/fail_to_pass.json").read_text()),
+                json.loads((task / "tests/pass_to_pass.json").read_text())))
             # Validate at the final package path, so Harbor evidence references
             # the same public location the judges can reproduce.
             final_path = output / slug(label)
@@ -157,7 +167,7 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
             if mutants:
                 try:
                     from .mutation import evaluate
-                    record["mutation"] = evaluate(repo, final_path, image, candidate["changes"], candidate["symbols"], candidate_dir / "mutation", mutants)
+                    record["mutation"] = evaluate(repo, final_path, image, candidate["changes"], candidate["symbols"], candidate_dir / "mutation", mutants, mode=mutation_mode)
                 except Exception as exc:
                     record["mutation"] = {"status": "not-completed", "reason": str(exc)}
             print(f"  ACCEPTED: {len(manifest['accepted'])}/{count}", flush=True)

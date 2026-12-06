@@ -53,6 +53,10 @@ def package(root: Path, repo: Path, candidate: dict, directory: Path, archive_fi
         (directory / name).mkdir()
     for name in ("Dockerfile", "docker-compose.yaml"):
         shutil.copy2(fixture / "environment" / name, directory / "environment" / name)
+    # Harden only newly generated packages; preserve historical fixture/evidence.
+    (directory / "environment/docker-compose.yaml").write_text(
+        "services:\n  main:\n    network_mode: none\n    cap_drop: [ALL]\n"
+        "    security_opt: [no-new-privileges:true]\n    pids_limit: 256\n")
     shutil.copy2(archive_file, directory / "environment/click-baseline.tar")
     shutil.copy2(fixture / "solution/solve.sh", directory / "solution/solve.sh")
     for name in ("compute_reward.py", "nodeid_report.py", "run_suite.sh"):

@@ -14,6 +14,7 @@ import subprocess
 import time
 from .builder import write_json, checksum
 from .network_guard import valid_report
+from .integrity import nodeids
 
 
 class ValidationError(RuntimeError):
@@ -47,7 +48,9 @@ def build_image(task: Path, image: str, log: Path) -> None:
 
 
 def docker_suite(task: Path, image: str, out: Path, solution: Path | None = None) -> tuple[dict, dict]:
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=False)
+    if any("," in str(p) for p in (task, out, solution) if p is not None):
+        raise ValidationError("Comma in Docker bind path is unsupported")
     cmd = ["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", "2g", "--cpus", "2", "--pids-limit", "256",
            "--mount", f"type=bind,source={task / 'tests'},target=/tests,readonly",
            "--mount", f"type=bind,source={out},target=/evidence"]
@@ -59,14 +62,19 @@ def docker_suite(task: Path, image: str, out: Path, solution: Path | None = None
     script += "bash /tests/run_suite.sh /evidence"
     run_command(cmd + [image, "bash", "-c", script], out / "docker.log", timeout=1200)
     network = read_json(out / "network.json")
-    if not network.get("isolated") or not valid_report(network):
+    if network.get("isolated") is not True or not valid_report(network):
         raise ValidationError("Docker network isolation could not be confirmed")
     return read_json(out / "feature.json"), read_json(out / "regression.json")
 
 
 def assert_reports(feature: dict, regression: dict, *, phase: str) -> tuple[list[str], list[str]]:
+    if phase not in {"nop", "oracle"}:
+        raise ValidationError("Unknown validation phase")
     for name, report in [("feature", feature), ("regression", regression)]:
-        if report.get("collection_errors") or report.get("exit_code") not in (0, 1) or not report.get("outcomes"):
+        if (not isinstance(report, dict) or report.get("collection_errors") != []
+                or type(report.get("exit_code")) is not int or report["exit_code"] not in (0, 1)
+                or not isinstance(report.get("outcomes"), dict) or not report["outcomes"]
+                or not all(isinstance(i, str) and i for i in report["outcomes"])):
             raise ValidationError(f"{phase}: invalid {name} run or collection failure")
     f = feature["outcomes"]
     r = regression["outcomes"]
@@ -101,7 +109,9 @@ def _harbor_result(task: Path, out: Path, agent: str) -> dict:
     job_path = job_results[0]
     job = read_json(job_path)
     stats = job.get("stats", {})
-    if job.get("n_total_trials") != 1 or stats.get("n_completed_trials") != 1 or stats.get("n_errored_trials") != 0:
+    if (type(job.get("n_total_trials")) is not int or type(stats.get("n_completed_trials")) is not int
+            or type(stats.get("n_errored_trials")) is not int or job["n_total_trials"] != 1
+            or stats["n_completed_trials"] != 1 or stats["n_errored_trials"] != 0):
         raise ValidationError(f"{agent}: Harbor trial did not finish cleanly")
     trial_reports = list(job_path.parent.glob("*/verifier/result.json"))
     if len(trial_reports) != 1:
@@ -111,16 +121,18 @@ def _harbor_result(task: Path, out: Path, agent: str) -> dict:
     feature = read_json(verifier / "feature.json")
     regression = read_json(verifier / "regression.json")
     network = read_json(verifier / "network.json")
-    if not network.get("isolated") or not valid_report(network):
+    if network.get("isolated") is not True or not valid_report(network):
         raise ValidationError(f"{agent}: network isolation unverified")
     fids, rids = assert_reports(feature, regression, phase=agent)
-    expected_fids = sorted(read_json(task / "tests/fail_to_pass.json"))
-    expected_rids = set(read_json(task / "tests/pass_to_pass.json"))
+    expected_fids = sorted(nodeids(task / "tests/fail_to_pass.json"))
+    expected_rids = nodeids(task / "tests/pass_to_pass.json")
     if fids != expected_fids or not expected_rids <= set(rids):
         raise ValidationError(f"{agent}: actual test IDs differ from calibrated manifests")
     expected = 0.0 if agent == "nop" else 1.0
     rewards = [float(key) for evaluation in stats.get("evals", {}).values() for key, trials in evaluation.get("reward_stats", {}).get("reward", {}).items() for _ in trials]
-    if rewards != [expected] or float((verifier / "reward.txt").read_text()) != expected or result.get("reward") != expected or result.get("regression_failed") != []:
+    if (rewards != [expected] or float((verifier / "reward.txt").read_text()) != expected
+            or type(result.get("reward")) not in (int, float) or result["reward"] != expected
+            or result.get("regression_failed") != []):
         raise ValidationError(f"{agent}: incorrect or inconsistent reward evidence")
     if result.get("feature_total") != len(fids) or result.get("feature_passed") != (len(fids) if agent == "oracle" else 0) or result.get("regression_required") != len(expected_rids):
         raise ValidationError(f"{agent}: verifier counts disagree with raw test reports")

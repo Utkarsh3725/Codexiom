@@ -180,6 +180,8 @@ def test_default_minimum():
     command = click.Command("launch")
     root.add_command(command)
     assert root.get_command(click.Context(root), "l") is {'command' if spec.config['min_prefix'] == 1 else 'None'}
+    assert root.get_command(click.Context(root), "launch"[:{spec.config['min_prefix']}]) is command
+    assert root.get_command(click.Context(root), "launch"[:{spec.config['min_prefix'] - 1}]) is None
 
 
 def test_ambiguity_and_resilient_parsing():
@@ -384,9 +386,10 @@ EMITTERS = {'records': records, 'list-format': list_format, 'prefix-command': pr
 
 
 def render(spec: FeatureSpec, seed: int) -> str:
+    from .behavioral import additional_tests
     module = spec.family.module
     lookup = f'click.{module}'
     source = HEADER + f'\ndef api():\n    return getattr({lookup}, {spec.symbol!r})\n'
     if module != 'testing':
         source += f'\ndef test_public_export():\n    assert api() is getattr(click, {spec.symbol!r})\n'
-    return source + EMITTERS[spec.family.key](spec, random.Random(seed))
+    return source + EMITTERS[spec.family.key](spec, random.Random(seed)) + additional_tests(spec.family.key)
