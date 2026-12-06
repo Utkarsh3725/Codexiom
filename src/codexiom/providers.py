@@ -20,7 +20,9 @@ class ProviderError(RuntimeError):
 
 
 class ModelProvider:
-    def __init__(self, mode: str, model: str | None = None):
+    def __init__(self, mode: str, model: str | None = None, *, allow_paid: bool = False):
+        if mode == 'openai' and not allow_paid:
+            raise ProviderError('External requests require explicit paid-request authorization')
         self.mode = mode
         self.model = model or os.environ.get("CODEXIOM_MODEL")
         if not self.model:

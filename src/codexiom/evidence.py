@@ -126,6 +126,9 @@ def audit_run(root: Path, run_id: str, complete=True):
         require(row.get('status') == 'accepted' and row['validation']['accepted'] is True, 'Not accepted')
         require(row['symbol'] in specs, 'Missing candidate evidence')
         checked.append(check_task(task, specs[row['symbol']], row, manifest['baseline_archive_sha256'], run_id))
+        if row.get('generation', {}).get('kind') == 'llm-generated':
+            from .provenance import verify as verify_provenance
+            checked[-1]['live_provenance'] = verify_provenance(directory/'provider', specs[row['symbol']], task, row)
     return manifest, specs, {'run_id': run_id, 'accepted': len(checked), 'harbor_trials': 2*len(checked),
         'oracle_feature_passes': sum(r['feature_tests'] for r in checked),
         'oracle_regression_passes': sum(r['regression_tests'] for r in checked),

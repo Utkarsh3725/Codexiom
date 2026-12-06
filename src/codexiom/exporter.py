@@ -13,10 +13,12 @@ from .builder import write_json
 from .integrity import IntegrityError, contained, exportable, files, run_name, sha256
 
 RUNTIME = ('__init__.py', 'integrity.py', 'repository.py', 'builder.py', 'validator.py',
-           'network_guard.py', 'mutation.py', 'advanced_mutation.py', 'evidence.py', 'exporter.py')
+           'network_guard.py', 'mutation.py', 'advanced_mutation.py', 'evidence.py', 'exporter.py', 'provenance.py')
 LIMITATIONS = '''# Technical limitations and disclosure
 
-Runtime generation uses a finite deterministic rules grammar, not a live LLM.
+Runtime attribution is recorded per task in the dataset manifest. Rule-generated
+tasks use a finite deterministic grammar. LLM-generated tasks require recorded
+provider provenance; neither mode establishes semantic originality.
 Development assistance: Codex (GPT-6), plus the prior Claude Code/ChatGPT work
 attributed in the source project. No paid API is required to verify this bundle.
 
@@ -25,7 +27,8 @@ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1. Similarity reports are heuristic revie
 evidence, not proof of semantic novelty. In particular, PrefixGroup overlaps
 with Click's documented AliasedGroup recipe. Other families compose existing
 Click primitives into additional policies. No live upstream or ecosystem-wide
-novelty claim is made.
+novelty claim is made. Historical PrefixGroup overlap remains documented even
+when that family is excluded from a later dataset.
 
 Mutation testing is bounded and single-site. Potential equivalence is a review
 hint within survivors; all survivors remain in the mutation score denominator.
@@ -38,8 +41,8 @@ Checksums detect changes relative to this bundle, not malicious coordinated
 replacement of both artifacts and checksums. They are not digital signatures.
 Reports are produced inside test containers and are not cryptographic attestation
 against adversarial generated Python. Static import checks are not a sandbox.
-Docker, local tools and the host are trusted; live model generation remains
-unverified. No Docker socket, credentials, privileged mode or host networking is
+Docker, local tools and the host are trusted. Model validation claims apply only
+to the specific recorded accepted tasks. No Docker socket, credentials, privileged mode or host networking is
 mounted/passed to generated execution. Only task-specific evidence mounts write
 to the host. The baseline clone is never modified.
 
@@ -157,6 +160,10 @@ def export_run(root: Path, run_id: str, name: str, symbols=None):
         for source in (contained(root, row['path']), candidates[row['symbol']]):
             for path in files(source):
                 exportable(path, source)
+    provider_source = source_manifest.parent / 'provider'
+    if provider_source.exists():
+        for path in files(provider_source):
+            exportable(path, provider_source)
     target.mkdir(parents=True, exist_ok=False)
     provenance = {}
     normalized = {k:manifest[k] for k in ('run_id','repository','base_commit','baseline_archive_sha256','provider','model','seed')}
@@ -164,6 +171,8 @@ def export_run(root: Path, run_id: str, name: str, symbols=None):
     raw = target/'evidence/raw'; raw.mkdir(parents=True)
     shutil.copy2(source_manifest, raw/'dataset_manifest.json')
     provenance[(raw/'dataset_manifest.json').as_posix()] = {'original_relative_path':source_manifest.relative_to(root).as_posix(), 'sha256':sha256(source_manifest)}
+    if provider_source.exists():
+        copy_tree(provider_source, raw/'provider', provenance, root)
     for row in rows:
         source = contained(root, row['path'])
         candidate = candidates[row['symbol']]
@@ -281,6 +290,9 @@ def verify_export(root: Path):
                 expected_row['validation'][agent][key] = Path(current[key]).relative_to(root).as_posix()
         evidence.require(row == expected_row, 'Normalized manifest changed more than portable paths')
         reports.append(evidence.check_task(task,candidate,row,manifest['baseline_archive_sha256'], manifest['run_id']))
+        if row.get('generation', {}).get('kind') == 'llm-generated':
+            from .provenance import verify as verify_provenance
+            reports[-1]['live_provenance'] = verify_provenance(root/'evidence/raw/provider', candidate, task, row)
     return {'verified':True, 'run_id':manifest['run_id'], 'packages':len(rows), 'files_checked':len(expected),
             'harbor_trials':2*len(rows), 'oracle_feature_passes':sum(r['feature_tests'] for r in reports),
             'oracle_regression_passes':sum(r['regression_tests'] for r in reports),

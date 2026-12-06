@@ -2,6 +2,14 @@
 
 ## Current milestone
 
+Phase 5 implementation is in validation. Read `PHASE5_PLAN.md`,
+`PHASE5_ARCHITECTURE.md`, `PHASE5_SECURITY.md` and `PHASE5_MUTATION_REVIEW.md`.
+The integrated factory suite has passed 139 tests. The genuine local 7b probe
+succeeded; native 14b feature generation is ongoing. Do not count probes,
+rejected proposals or interrupted runs as accepted coding tasks. New evidence
+is under `evidence/providers/`, `evidence/phase5/` and `evidence/factory/phase5-*`.
+The verified Phase 4 release remains the submission fallback.
+
 Phase 4 implementation: `665db02`, following Phase 3 milestones `e58aee2` and `bd835cd`. Read `PHASE4_RESULTS.md`, `PHASE4_SECURITY.md` and the preserved Phase 3 report before continuing. The pinned Click starter remains clean at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. No GitHub publishing has occurred.
 
 ## Evidence accounting

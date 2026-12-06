@@ -34,7 +34,8 @@ def audit(candidate, feature_ids=(), regression_ids=()):
     return {'schema': 1, 'symbol': candidate['symbol'], 'test_source_sha256': hashlib.sha256(source.encode()).hexdigest(),
             'dimensions': rows, 'test_functions': sorted(tests),
             'assertions': sum(isinstance(n, ast.Assert) for n in ast.walk(tree)), 'private_attribute_accesses': private,
-            'review': 'Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.',
+            'review': ('Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.' if candidate['families'][0] in MAP else
+                       'Open-ended family: no curated coverage mapping exists. Inspect the frozen contract and independent tests; static counts and successful execution do not establish exhaustive behavioral coverage.'),
             'limitations': ['Mapped examples are not proof of exhaustive behavioral coverage.', 'KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.',
                            'Backward compatibility requires genuine upstream regression execution, not source inspection.']}
 

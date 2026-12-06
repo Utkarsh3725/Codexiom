@@ -2,6 +2,29 @@
 
 Innodata AI Hackathon 2026, Track 1. A reusable generator for realistic, opt-in Click features and Harbor 0.25.0 task packages. The reference solution and independent test oracle are emitted separately, and candidates only become accepted when actual Docker/Harbor evidence passes the validation gates.
 
+## Phase 5 intelligent generation (in validation)
+
+The incremental native provider path adds structured local Ollama generation,
+contract review, independent tests/reference authors, bounded reference repair,
+semantic selection and portable live-response provenance. The existing finite
+rule modes and working Phase 4 release remain available. Current factory suite:
+139 tests passed. A genuine 7b JSON probe succeeded; 14b feature generation is
+being validated. A provider probe is not an accepted coding task.
+
+See [architecture](docs/PHASE5_ARCHITECTURE.md), [plan](docs/PHASE5_PLAN.md),
+[security review](docs/PHASE5_SECURITY.md) and [historical survivor review](docs/PHASE5_MUTATION_REVIEW.md).
+
+```bash
+bash scripts/run_factory.sh provider-check --model qwen2.5-coder:7b --run-id NEW_PROBE --infer
+bash scripts/run_factory.sh generate --provider hybrid --model qwen2.5-coder:14b --intelligent --count 5 --run-id NEW_RUN --mutation-mode advanced --mutants 10
+bash scripts/run_factory.sh performance --run-id NEW_RUN
+```
+
+Use new names; do not overwrite submissions. No model downloads or paid API
+requests are needed for Ollama. External adapters remain unverified and require
+explicit `--allow-paid` authorization as well as credentials. Local-model output
+quality and semantic novelty are not guaranteed.
+
 ## Phase 4 quality assurance and portable submission
 
 Phase 4 adds evidence-based semantic overlap reports, ten mutation operator classes, behavioral coverage reviews, stricter evidence/path checks and a portable five-task export. The new run accepted 5/5 packages: 10 successful Harbor trials, 94 Oracle feature passes, 12,170 Oracle regression passes and 48/50 detected advanced mutations (two survivors, zero invalid). The factory suite has 85 passing tests.
