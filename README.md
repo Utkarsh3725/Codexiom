@@ -1,143 +1,273 @@
-# Codexiom — Coding Task Factory
+<div align="center">
+  <img src="assets/codexiom-logo.png" alt="Codexiom logo" width="220" />
+  <h1>Codexiom</h1>
+  <p><strong>From open-source repositories to verified coding benchmarks.</strong></p>
+  <p>Repository-aware task synthesis · Independent behavioral tests · Harbor validation · Portable evidence</p>
+  <p><strong>Innodata AI Hackathon 2026 · Track 1 — Coding Task Factory</strong></p>
+  <p>
+    <a href="#verify-the-submission">Verify the submission</a> ·
+    <a href="#validated-dataset">Explore the tasks</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#reproduce-from-a-fresh-clone">Reproduce the run</a>
+  </p>
+</div>
 
-Innodata AI Hackathon 2026, Track 1. A reusable generator for realistic, opt-in Click features and Harbor 0.25.0 task packages. The reference solution and independent test oracle are emitted separately, and candidates only become accepted when actual Docker/Harbor evidence passes the validation gates.
+## At a glance
 
-## Phase 5 intelligent generation (in validation)
+Codexiom is a repository-aware framework for automatically constructing feature-development benchmarks against a pinned open-source codebase. It synthesizes feature contracts, reference patches and separately emitted behavioral tests; packages them for Harbor; executes real baseline and reference trials; and exports the accepted dataset with auditable evidence.
 
-The incremental native provider path adds structured local Ollama generation,
-contract review, independent tests/reference authors, bounded reference repair,
-semantic selection and portable live-response provenance. The existing finite
-rule modes and working Phase 4 release remain available. Current factory suite:
-139 tests passed. A genuine 7b JSON probe succeeded; 14b feature generation is
-being validated. A provider probe is not an accepted coding task.
+The submitted dataset was generated using the **deterministic mixed-grammar engine**, without paid API access or runtime LLM calls. An optional intelligent generation path supports open-ended, model-assisted proposals, but is experimental.
 
-See [architecture](docs/PHASE5_ARCHITECTURE.md), [plan](docs/PHASE5_PLAN.md),
-[security review](docs/PHASE5_SECURITY.md) and [historical survivor review](docs/PHASE5_MUTATION_REVIEW.md).
+| Final release metric | Measured result |
+| :--- | ---: |
+| Accepted benchmark tasks | **5/5** |
+| Distinct target implementation modules | **5** |
+| Successful Harbor trials (NOP + Oracle) | **10/10** |
+| New feature tests passing on Oracle | **99/99** |
+| New feature tests passing on NOP | **0/99** |
+| Required upstream regression executions passing on Oracle | **12,170** |
+| Unexpected regression failures | **0** |
+| Advanced mutation detection | **49/50 (98%)** |
+| Factory unit tests passing | **141/141** |
+| Portable payload files integrity-checked | **879** |
 
-```bash
-bash scripts/run_factory.sh provider-check --model qwen2.5-coder:7b --run-id NEW_PROBE --infer
-bash scripts/run_factory.sh generate --provider hybrid --model qwen2.5-coder:14b --intelligent --count 5 --run-id NEW_RUN --mutation-mode advanced --mutants 10
-bash scripts/run_factory.sh performance --run-id NEW_RUN
-```
+> **Submission run:** `phase5-final-rules` · **Seed:** `42` · **Runtime provider:** `rules` · **Grammar:** `mixed` · **Harbor:** `0.25.0`
 
-Use new names; do not overwrite submissions. No model downloads or paid API
-requests are needed for Ollama. External adapters remain unverified and require
-explicit `--allow-paid` authorization as well as credentials. Local-model output
-quality and semantic novelty are not guaranteed.
+## Verify the submission
 
-## Phase 4 quality assurance and portable submission
+The [final portable release](submissions/phase5-final-rules-release/) includes exactly five validated tasks, raw and normalized validation evidence, a checksum inventory, an offline verifier and execution-reproduction tools. The release is already checked into this repository.
 
-Phase 4 adds evidence-based semantic overlap reports, ten mutation operator classes, behavioral coverage reviews, stricter evidence/path checks and a portable five-task export. The new run accepted 5/5 packages: 10 successful Harbor trials, 94 Oracle feature passes, 12,170 Oracle regression passes and 48/50 detected advanced mutations (two survivors, zero invalid). The factory suite has 85 passing tests.
-
-The historical audit confirms the reported 25 package executions / 50 trials / 474 feature passes / 60,850 regression passes across the five earlier completed runs. Those are cumulative executions: 20 distinct package hashes, 16 patch hashes and 11 API families. Historical mutation executions total 47/47, not 29/29. See [Phase 4 results](docs/PHASE4_RESULTS.md) and [security findings](docs/PHASE4_SECURITY.md).
-
-```bash
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutation-mode advanced --mutants 10
-bash scripts/run_factory.sh audit --run-id phase4-harbor-42
-bash scripts/run_factory.sh verify-export submissions/phase4-submission-release
-.venv/bin/python -I submissions/phase4-submission-release/verify.py
-```
-
-To export another completed run, use `export --run-id RUN_ID --name NEW_EXPORT_NAME`. Exactly five distinct validated families are required. Raw evidence is copied unchanged; a separate manifest uses relative paths. The delivered [portable release](submissions/phase4-submission-release/README.md) includes all five packages, genuine calibration/Harbor/mutation/network evidence, SHA-256 checksums, reproduction scripts, limitations and AI disclosure.
-
-Semantic similarity is not proof of novelty: `PrefixGroup` substantially overlaps Click's documented `AliasedGroup` recipe. Both surviving mutants remain in the mutation-score denominator. Checksums are integrity checks, not signed provenance or adversarial execution attestation.
-
-## Fast start (existing Mac workspace)
-
-Keep Docker Desktop running. From the project root:
+With Python 3.12 or newer, run from the repository root:
 
 ```bash
-source .venv/bin/activate
-bash scripts/run_factory.sh doctor
-bash scripts/run_factory.sh analyze
-PYTHONPATH=src .venv/bin/python -m pytest -q tests
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --mutants 2
-bash scripts/run_factory.sh report
+python3 -I submissions/phase5-final-rules-release/verify.py
 ```
 
-The default `rules` provider runs without external model access. It uses an AST inventory to discover Click's conversion contracts, selects different reusable grammar operators, composes them where compatible, and synthesizes the feature specifications, source patches and independently computed black-box test cases. No five final task packages are stored in the generator or copied from the integration fixture. The default `--grammar types` preserves Phase 2 behavior. Phase 3 adds `--grammar multi-module` for five other modules. Both are finite rule grammars, not general-purpose AI generation or live model calls.
+No Docker, Harbor, model credentials or external network access is needed for this **offline evidence verification**. It does not rerun the benchmarks.
 
-For a quick non-Docker package check only:
+Expected output from the submitted release:
 
-```bash
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --draft-only
+```json
+{
+  "verified": true,
+  "run_id": "phase5-final-rules",
+  "packages": 5,
+  "files_checked": 879,
+  "harbor_trials": 10,
+  "oracle_feature_passes": 99,
+  "oracle_regression_passes": 12170,
+  "raw_evidence_unchanged": true,
+  "absolute_raw_paths_followed": false
+}
 ```
 
-Drafts are stored under `worktrees/factory/` and have no measured Harbor rewards. **Do not submit them as accepted tasks.** A full generation run executes Docker baseline calibration and genuine Harbor NOP/Oracle checks for every accepted candidate.
+**Judge shortcuts:** [Dataset manifest](submissions/phase5-final-rules-release/dataset_manifest.json) · [Task packages](submissions/phase5-final-rules-release/tasks/) · [Raw evidence](submissions/phase5-final-rules-release/evidence/raw/) · [Run summary](evidence/factory/phase5-final-rules/validation_summary.md) · [Final results and scope](docs/FINAL_RESULTS.md) · [Limitations](submissions/phase5-final-rules-release/LIMITATIONS.md).
+
+## Problem and approach
+
+Reliable coding-agent evaluations require more than a plausible prompt and a reference patch. A benchmark must distinguish missing functionality from a correct implementation, protect existing behavior, avoid flaky or unrelated tests, and preserve enough evidence for another evaluator to reproduce the result. Creating and checking those artifacts manually is time-consuming.
+
+Codexiom automates the process for additive, opt-in features on Click. Instead of treating a generated task as valid by default, it checks candidate scope and novelty, calibrates tests against the clean baseline and accepts tasks only after the required execution gates succeed. Bounded mutation analysis then measures how well the new tests distinguish deliberately incorrect implementations.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Pinned Click repository"] --> B["AST inventory and capability discovery"]
+    B --> C["Seeded feature grammars"]
+    B -.-> L["Experimental LLM proposal and review"]
+    C --> D["Candidate contract, patch and tests"]
+    L -.-> D
+    D --> E{"Novelty, diversity and scope checks"}
+    E -->|Reject| X["Record rejection; try next candidate"]
+    E -->|Eligible| F["Harbor package builder"]
+    F --> G["Isolated Docker calibration"]
+    G --> H["Actual Harbor NOP and Oracle trials"]
+    H --> I{"Rewards, regressions and network evidence valid?"}
+    I -->|No| X
+    I -->|Yes| J["Accepted task"]
+    J --> K["Bounded mutation analysis"]
+    K --> M["Manifest and portable evidence export"]
+    M --> N["Offline integrity verifier"]
+```
+
+The deterministic engine uses discovered repository capabilities to choose compatible feature families and policy configurations. Reference implementations and test cases are emitted separately. The semantic selection gate uses source, API, documentation and behavioral similarity as review signals rather than proof of originality.
+
+The optional intelligent provider path freezes a reviewed contract, requests tests and reference code separately, checks generated source scope, and supports bounded reference-only repair against frozen tests. This path is implemented and unit-tested but has not yet produced an accepted end-to-end LLM-authored benchmark. See [intelligent architecture](docs/PHASE5_ARCHITECTURE.md) and [completion update](docs/PHASE5_COMPLETION.md).
+
+## Validated dataset
+
+All five tasks add new, opt-in public APIs to **[pallets/click](https://github.com/pallets/click)** rather than fixing existing bugs. They cover five different implementation modules and behavioral categories.
+
+| Task / public API | Module | Behavioral objective | Feature tests | Mutants detected |
+| :--- | :--- | :--- | ---: | ---: |
+| [`confirm_token`](submissions/phase5-final-rules-release/tasks/confirm-token/) | `termui.py` | Typed-token confirmation with bounded attempts and normalization | 23 | 9/10 |
+| [`assert_output_lines`](submissions/phase5-final-rules-release/tasks/assert-output-lines/) | `testing.py` | Exact or ordered-subsequence assertions on captured output | 21 | 10/10 |
+| [`echo_records`](submissions/phase5-final-rules-release/tasks/echo-records/) | `utils.py` | Filtered and numbered record output with configurable policies | 17 | 10/10 |
+| [`ListFormatter`](submissions/phase5-final-rules-release/tasks/list-formatter/) | `formatting.py` | Wrapped lists with markers and hanging indentation | 14 | 10/10 |
+| [`DelimitedText`](submissions/phase5-final-rules-release/tasks/delimited-text/) | `types.py` | Convert delimited input into validated text collections | 24 | 10/10 |
+| **Total** | **5 modules** | | **99** | **49/50** |
+
+Each task has **NOP reward 0.0**, **Oracle reward 1.0**, **2,434 required regression tests passing** in each trial and verified network-isolation reports. See the individual task instructions for exact public contracts.
+
+### Pinned baseline
+
+| Property | Value |
+| :--- | :--- |
+| Upstream repository | `pallets/click` |
+| Baseline release | `8.5.1` |
+| Full base commit | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |
+| Upstream license | BSD-3-Clause |
+| Linux default test suite | 2,434 passed, 24 skipped, 1 xfailed |
+
+Every task embeds a source archive produced from the pinned commit, rather than a changed working tree. The upstream default excludes stress tests; the 31,000 deselected stress cases were not validated. See [baseline documentation](docs/BASELINE.md).
+
+### Semantic originality and diversity
+
+The mixed grammar combines capability-aware multi-module features with parameter-type operators. Candidate selection considers module diversity, behavior, existing APIs, AST structure, signatures, documentation and upstream tests. A previous `PrefixGroup` candidate overlapped with Click's documented `AliasedGroup` recipe; the final mixed run excludes it and selects `DelimitedText` instead. This demonstrates evidence-based rejection, not a claim that all accepted ideas are globally novel.
+
+## Validation and quality gates
+
+```mermaid
+flowchart LR
+    A["Clean baseline + task tests"] --> B["NOP: no patch"]
+    A --> C["Oracle: reference patch"]
+    B --> D["0 / feature tests pass; regressions pass"]
+    C --> E["All feature tests and regressions pass"]
+    D --> F{"Evidence and isolation valid?"}
+    E --> F
+    F -->|Yes| G["Accept and record rewards"]
+    F -->|No| H["Reject and preserve evidence"]
+    G --> I["Mutate introduced code; measure test sensitivity"]
+```
+
+- **Calibration:** derive real `fail_to_pass.json` and `pass_to_pass.json` node IDs from test execution, rejecting collection or infrastructure errors.
+- **NOP:** all new feature tests must fail against the unmodified baseline, while required regressions pass. Target reward: `0.0`.
+- **Oracle:** the reference patch must make all feature tests pass without breaking the required regressions. Target reward: `1.0`.
+- **Reward protection:** the generated verifier and outer validation checks enforce the required regression set, reject incomplete results and distinguish infrastructure failures from valid measured rewards.
+- **Mutation analysis:** ten operator categories cover boundaries, comparisons, Boolean logic, return values, validation bypass, exception behavior, defaults, output ordering, state omission and condition negation. Mutations are scoped to introduced implementations.
+
+The final dataset detected 49 of 50 tested mutants. The one survivor is flagged as potentially equivalent, but remains in the denominator. Mutation analysis is bounded and is not proof of complete behavioral coverage.
+
+## Security and reproducibility
+
+Generated test execution is isolated in Docker. Controls include disabled networking, non-loopback interface and route checks, dropped capabilities, prohibited privilege escalation and resource limits. The export layer checks paths, rejects symlinks and validates SHA-256 inventories and raw evidence mappings. The upstream source archive and required regression IDs are checked rather than assumed.
+
+The repeated mixed-grammar seed-42 **draft** comparison produced 75/75 identical package files. Earlier accepted seed-42 runs also produced 75/75 identical package files. A prior Phase 4 export comparison produced 874/874 identical files. These are measured comparisons under the tested configuration, not a guarantee of deterministic live inference or identical execution timestamps across environments.
+
+The offline verifier checks consistency of archived records and checksums. It is not a digital signature, a hostile-code attestation service or a substitute for rerunning Harbor. See the [security review](docs/PHASE5_SECURITY.md) and [Phase 4 security findings](docs/PHASE4_SECURITY.md).
 
 ## Reproduce from a fresh clone
 
-Requirements: Python 3.12, Git, Docker running (Linux containers), Harbor 0.25.x, uv (or an isolated virtual environment). From this submission repository:
+Requirements: Python 3.12+, Git, Docker with Linux containers, Harbor 0.25.0, and `uv` or an equivalent isolated Python environment. The original environment used macOS on Apple Silicon with Docker Desktop. Image builds may require package-registry access; generated test execution is network-isolated.
 
 ```bash
+git clone https://github.com/Utkarsh3725/Codexiom.git
+cd Codexiom
+
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install 'harbor==0.25.0' pytest
+
 mkdir -p repositories
 git clone https://github.com/pallets/click.git repositories/click
 git -C repositories/click checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+
 bash scripts/run_factory.sh doctor
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --mutants 2
+bash scripts/run_factory.sh analyze
+PYTHONPATH=src .venv/bin/python -m pytest -q tests
 ```
 
-The fixture is infrastructure, not one of the final automatically generated tasks. It preserves the Dockerfile, verifier and Harbor layout proven on the participant's machine. Each new package includes a commit-verified source archive created from `git archive`, not from a modified working tree.
-
-## Optional live model generation
-
-The same validation engine can accept live, repository-aware candidates from a separately authorized OpenAI-compatible model endpoint. Live mode performs three separate calls: a feature specification, tests generated without the solution, and exact anchored source edits generated without tests. It uses the same package builder and validation gates. No external API is needed for rule mode.
-
-If an Ollama model is already installed and serving locally:
+With Docker running, reproduce the submitted generation configuration using a **new** run identifier:
 
 ```bash
-ollama list
-# Select an actual installed model name, do not use a placeholder.
-bash scripts/run_factory.sh generate --count 5 --provider ollama --model YOUR_INSTALLED_MODEL
+bash scripts/run_factory.sh generate \
+  --provider rules --grammar mixed --count 5 --seed 42 \
+  --mutation-mode advanced --mutants 10 \
+  --run-id judge-reproduction-42
+
+bash scripts/run_factory.sh audit --run-id judge-reproduction-42
+bash scripts/run_factory.sh export \
+  --run-id judge-reproduction-42 --name judge-reproduction-release
+
+.venv/bin/python -I submissions/judge-reproduction-release/verify.py
 ```
 
-For another authorized endpoint, set `CODEXIOM_API_BASE`, `CODEXIOM_API_KEY` and `CODEXIOM_MODEL` in the shell without committing them. Then use `--provider openai`. Development-assistant subscriptions do not imply API access. The live adapter was implemented but has not been tested against an actual model endpoint in this update. Never claim a live generation run when using rules mode.
+Use another unused run ID and export name if these directories already exist. Export only after five tasks have been accepted. The generator does not overwrite the original submission.
 
-## Outputs
+### Reproduce the saved packages directly
 
-- `generated_tasks/<run-id>/<task>/`: only accepted Harbor packages; each has `instruction.md`, `task.toml`, `environment/`, `solution/`, `tests/`.
-- `evidence/factory/<run-id>/dataset_manifest.json`: accepted, rejected, and draft candidates; seed, baseline commit, model/provider, validation summaries, package checksums and optional mutation results.
-- `evidence/factory/<run-id>/validation_summary.md`: concise readable report.
-- `evidence/factory/<run-id>/candidates/`: specifications, novelty checks, direct Docker calibration and raw Harbor job/trial/verifier evidence. Rejected candidates and reasons remain visible.
-
-Revalidate a calibrated package using:
+After installing Harbor and starting Docker, use the portable release's own reproduction tool. This reruns actual Harbor trials on the saved artifacts, rather than regenerating the dataset. The output path must be new and outside the bundle.
 
 ```bash
-bash scripts/run_factory.sh validate generated_tasks/<run-id>/<task>
+.venv/bin/python -I submissions/phase5-final-rules-release/reproduce.py \
+  --output ./judge-harbor-reproduction --mutants 1
 ```
 
-Use the actual folder names shown in the generation output. The validator requires an actual feature result, the calibrated regression manifest, exactly zero unexpected regression failures, and the official rewards (NOP 0.0, Oracle 1.0). A null reward or crash is a rejection, never a pass. Generated verifiers check that no non-loopback interface is active and no non-loopback route exists, in addition to the Compose `network_mode: none` workaround for Docker Desktop. Direct calibration uses Docker `--network none`.
+For a single-task smoke reproduction, add `--task confirm_token`. For offline inspection only, use `verify.py` instead. See the [portable release instructions](submissions/phase5-final-rules-release/README.md).
 
-## Phase 3 multi-module generation
+### Generation modes
+
+| Mode | Status and scope |
+| :--- | :--- |
+| `rules --grammar types` | Validated parameter-type grammar; seeded and API-independent |
+| `rules --grammar multi-module` | Validated multi-module feature grammar |
+| `rules --grammar mixed` | **Submitted mode**; combines grammars and enables novelty selection |
+| `ollama --intelligent` | Experimental open-ended generation; genuine local inference and proposal records, no accepted end-to-end task |
+| `hybrid --intelligent` | Experimental live/rule orchestration; per-task provider attribution retained |
+| `openai` / `anthropic` | Implemented adapters, not live-validated; explicit authorization and credentials required |
+
+A local provider probe can be run with an already installed Ollama model:
 
 ```bash
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutants 2
+bash scripts/run_factory.sh provider-check \
+  --provider ollama --model qwen2.5-coder:7b \
+  --run-id judge-local-probe --infer
 ```
 
-The new registry uses discovered AST capabilities, public behavioral contracts and policy domains. It generates instructions, independent black-box tests and reference implementations separately. Seeded selection favors distinct target modules, behavioral categories and complexity levels. The existing types generator and its default CLI invocation are unchanged.
+A successful provider probe is not a validated benchmark. No model download or external API credentials are needed for the submitted deterministic mode. Do not use paid providers without explicit authorization. The final 14B experiment timed out; the final 7B experiment exhausted its output-token budget. No experimental candidate was counted as accepted.
 
-| Module | New opt-in API | Behavior |
-|---|---|---|
-| `utils.py` | `echo_records` | Stream records with filtering, prefixes, numbering and an emitted count |
-| `formatting.py` | `ListFormatter` | Marked or numbered lists with wrapping and hanging indentation |
-| `core.py` | `PrefixGroup` | Unique visible command prefixes, exact-match priority and ambiguity handling |
-| `termui.py` | `confirm_token` | Typed-token confirmation with bounded attempts and normalization policies |
-| `testing.py` | `assert_output_lines` | Exact or ordered-subsequence assertions over captured streams |
-| `types.py` | Existing Phase 2 grammar | Conversion, normalization, numeric constraints and collections |
+## Repository structure
 
-Each Phase 3 family has two generated default-policy variants; options expose the full contract at runtime. Variants of one family do **not** count as distinct accepted tasks. Multi-module mode currently supports at most five independent accepted families per run. See [Phase 3 engineering report](docs/PHASE3_RESULTS.md) for actual results, preserved failures, file inventory and reproduction commands.
+```text
+Codexiom/
+├── src/codexiom/                 # Factory, CLI, generation, QA and providers
+├── tests/                        # Factory unit tests
+├── scripts/                      # CLI entry point and engineering audits
+├── fixtures/                     # Harbor integration fixture (not a final task)
+├── generated_tasks/
+│   └── phase5-final-rules/        # Five accepted task packages
+├── evidence/factory/
+│   └── phase5-final-rules/        # Run manifest and raw validation evidence
+├── submissions/
+│   └── phase5-final-rules-release/
+│       ├── tasks/                # Standalone copies of the five tasks
+│       ├── evidence/             # Raw records and normalized metadata
+│       ├── tools/codexiom/       # Portable verification/reproduction code
+│       ├── dataset_manifest.json
+│       ├── checksums.json
+│       ├── verify.py
+│       └── reproduce.py
+└── docs/                         # Architecture, engineering history and limitations
+```
 
-## Preserved evidence
+A task contains `instruction.md`, `task.toml`, `environment/`, `solution/` and `tests/`, including a reference patch, solver, Docker configuration, verifier and real feature/regression manifests.
 
-The original integration fixture and three Phase 2 datasets are preserved. Their manifests and raw reports confirm 15 accepted packages, 30 successful Harbor trials, 302 Oracle feature passes and 36,510 Oracle regression passes. Each accepted package has NOP 0.0 and Oracle 1.0. Each original five-task run detected 9/9 bounded mutations. These counts exclude the fixture and Phase 3 runs.
+**Technology stack:** Python, Python AST, pytest, Git, Docker and Docker Compose, Harbor 0.25.0, JSON manifests, SHA-256 and optional Ollama inference.
 
-The historical authoring-sandbox results in `docs/LOCAL_QA.md` remain distinct from actual Harbor results. Current status and Phase 3 evidence are in `docs/HANDOVER.md` and `docs/PHASE3_RESULTS.md`.
+## Limitations and disclosure
 
-## Limitations and attribution
+- Deterministic generation is bounded by finite, Click-specific feature grammars; it is not unrestricted autonomous software development. No generalization to a different repository has been demonstrated.
+- Semantic similarity is heuristic. The repository corpus is not an exhaustive current upstream or third-party ecosystem survey.
+- Mutation coverage is bounded; potentially equivalent mutants remain counted as survivors. The upstream stress suite is excluded.
+- The pinned source commit does not imply full image or dependency digest pinning. Exact results may depend on the runtime environment.
+- The native LLM path has genuine local model inference and proposal evidence, but no fully LLM-authored candidate passed all acceptance gates. External provider integrations are unverified in live execution. Cross-module live generation and repair are implemented capabilities, not demonstrated accepted tasks.
+- Checksums and container-produced reports do not provide cryptographic attestation against malicious code or coordinated replacement of evidence. Container restrictions are defense in depth, not a guarantee of absolute sandbox security.
 
-See `docs/HANDOVER.md`, `docs/FACTORY_ARCHITECTURE.md`, and `docs/BASELINE.md`. Rule mode uses finite grammars, with composable type operators and capability-checked multi-module families. Exact-symbol searches of the baseline and locally available `origin/main` are evidence of API-name novelty, not proof of semantic novelty or an exhaustive review of current upstream changes. The Docker base image tag and a build-tool version range are inherited from the validated fixture, not fully digest-pinned. Mutation testing is optional and bounded. Failed candidates are rejected and subsequent candidates tried; automatic per-candidate LLM repair is not implemented. Only complete manifests supported by actual Harbor evidence count as completed datasets. Phase 3 includes baseline semantic-overlap reviews, not claims of globally novel functionality.
+**Development assistance:** Utkarsh Arya (team Codexiom) directed the project, ran local validations and prepared the submission with assistance from Claude Code (initial fixture), ChatGPT (fixture, factory development and completion updates) and Codex (multi-module generation, advanced QA and intelligent generation). Runtime attribution for the final five benchmarks is deterministic rules; no live LLM authored the accepted final tasks. Experimental Ollama inference used installed Qwen2.5-Coder 7B and 14B models.
 
-Development assistance: Claude Code (Haiku) created the initial fixture; ChatGPT completed the fixture and Phase 2 implementation. The participant executed setup and real Harbor validation. Phase 3 development assistance: Codex (GPT-6); runtime provider: deterministic rules, with no live model generation. See the Phase 3 report for measured Docker/Harbor runs. Upstream Click is BSD-3-Clause; retain the upstream license included in each source archive. Do not commit API keys, virtual environments, or unrelated repositories.
+**License and acknowledgments:** Click is maintained by the Pallets project and distributed under BSD-3-Clause; its upstream license is retained in the source archives. Harbor provides the benchmark execution framework. No separate license for Codexiom's own source is asserted here unless explicitly supplied by the author.
+
+## Engineering reports
+
+[Final results](docs/FINAL_RESULTS.md) · [Factory architecture](docs/FACTORY_ARCHITECTURE.md) · [Phase 3 results](docs/PHASE3_RESULTS.md) · [Phase 4 results](docs/PHASE4_RESULTS.md) · [Phase 5 architecture](docs/PHASE5_ARCHITECTURE.md) · [Phase 5 completion](docs/PHASE5_COMPLETION.md) · [Phase 5 security](docs/PHASE5_SECURITY.md) · [Mutation survivor review](docs/PHASE5_MUTATION_REVIEW.md).
