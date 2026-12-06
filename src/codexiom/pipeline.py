@@ -29,6 +29,27 @@ def offline_candidate(spec: rules.Spec, repo: Path, seed: int) -> dict:
             "changes": rules.reference(spec, repo), "provider": "rules", "model": None, "seed": seed}
 
 
+def mixed_specs(context: dict, seed: int) -> list:
+    """Interleave existing grammars without changing either legacy order.
+
+    Try one variant per multi-module family before parameter-type candidates;
+    the intelligent selection gate rejects known overlap (including PrefixGroup).
+    """
+    primary, alternatives, seen = [], [], set()
+    for spec in features.discover(context, seed):
+        (alternatives if spec.family.key in seen else primary).append(spec)
+        seen.add(spec.family.key)
+    return primary + rules.discover(context, seed) + alternatives
+
+
+def mixed_candidate(spec, repo: Path, seed: int) -> dict:
+    if isinstance(spec, features.FeatureSpec):
+        return features.candidate(spec, repo, seed)
+    candidate = offline_candidate(spec, repo, seed)
+    return {**candidate, 'modules': ['src/click/types.py'],
+            'category': 'parameter-conversion', 'complexity': min(3, len(spec.keys))}
+
+
 def spec_record(candidate: dict) -> dict:
     record = {k: candidate[k] for k in ("symbol", "symbols", "title", "families", "specification", "provider", "model", "seed")}
     record.update({k: candidate[k] for k in ("modules", "category", "complexity", "generation") if k in candidate})
@@ -77,8 +98,12 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
         raise ProviderError('External requests require explicit --allow-paid authorization')
     if mutation_mode not in {"legacy", "advanced"}:
         raise ValueError("Unknown mutation mode")
-    if grammar not in {"types", "multi-module"}:
+    if grammar not in {"types", "multi-module", "mixed"}:
         raise ValueError("Unknown rule grammar")
+    if grammar == 'mixed':
+        if provider != 'rules':
+            raise ValueError("Mixed grammar is deterministic rules only")
+        intelligent = True
     if provider != "rules" and grammar != "types" and not intelligent:
         raise ValueError("--grammar applies only to the rules provider")
     root = root.resolve()
@@ -115,7 +140,7 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
         write_json(evidence / "dataset_manifest.json", manifest)
         (evidence / "validation_summary.md").write_text(report_markdown(manifest))
     save()
-    discover = features.discover if grammar == "multi-module" else rules.discover
+    discover = {"types": rules.discover, "multi-module": features.discover, "mixed": mixed_specs}[grammar]
     rule_specs = discover(context, seed) if engine is None else []
     hybrid_specs = [s for s in features.discover(context, seed) if s.family.key != 'prefix-command'] if hybrid else []
     if hybrid:
@@ -157,7 +182,7 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
             elif engine:
                 candidate = live_candidate(engine, repo, context, seed, index, prior_specs)
             else:
-                emit = features.candidate if grammar == "multi-module" else offline_candidate
+                emit = {"types": offline_candidate, "multi-module": features.candidate, "mixed": mixed_candidate}[grammar]
                 candidate = emit(rule_specs[index], repo, seed + index)
             record = spec_record(candidate)
             prior_specs.append(record)
@@ -190,6 +215,8 @@ def generate(root: Path, *, count: int, seed: int, provider: str, model: str | N
                 validator.build_image(task, image, evidence / "docker_build.log")
                 built = True
             calibration = validator.calibrate(task, image, candidate_dir / "calibration")
+            if intelligent:
+                validator.require_regression_baseline(task, root / 'fixtures/integration-truncate-middle/tests/pass_to_pass.json')
             write_json(candidate_dir / "calibration_summary.json", calibration)
             if intelligent and live_this_candidate:
                 from .repair import preflight

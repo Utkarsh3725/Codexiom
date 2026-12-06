@@ -35,8 +35,11 @@ def verify(provider, candidate, task, row):
         if record.get('status') != 'valid':
             continue
         require(record['identity'] == identity, 'Request identity differs from availability record')
+        require(record['request']['model'] == row['model'], 'Requested model differs from task attribution')
         raw = record['response']
         mode = identity['provider']
+        if mode == 'ollama':
+            require(raw.get('model') == row['model'], 'Response model differs from requested local model')
         content = raw['message']['content'] if mode == 'ollama' else raw['choices'][0]['message']['content'] if mode == 'openai' else ''.join(b['text'] for b in raw['content'] if b.get('type') == 'text')
         require(hashlib.sha256(content.encode()).hexdigest() == record['response_sha256'], 'Model response hash mismatch')
         obj = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', content.strip()))

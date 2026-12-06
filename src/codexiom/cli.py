@@ -27,7 +27,7 @@ def main(argv=None) -> int:
     gen.add_argument("--seed", type=int, default=42)
     gen.add_argument("--provider", choices=["rules", "ollama", "openai", "anthropic", "hybrid"], default="rules")
     gen.add_argument("--model")
-    gen.add_argument("--grammar", choices=["types", "multi-module"], default="types", help="Finite rules grammar; types preserves Phase 2 generation")
+    gen.add_argument("--grammar", choices=["types", "multi-module", "mixed"], default="types", help="Finite rules grammar; mixed combines modules and enables novelty selection")
     gen.add_argument("--max-candidates", type=int, default=15)
     gen.add_argument("--run-id")
     gen.add_argument("--draft-only", action="store_true", help="Build unvalidated draft packages only; no accepted tasks")

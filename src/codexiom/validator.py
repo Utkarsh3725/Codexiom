@@ -100,6 +100,14 @@ def calibrate(task: Path, image: str, out: Path) -> dict:
     return {"feature_total": len(fids), "regression_required": len(rids), "baseline_counts": dict(Counter(regression["outcomes"].values()))}
 
 
+def require_regression_baseline(task: Path, baseline_manifest: Path) -> None:
+    """New selection modes may add IDs, but never drop the verified baseline."""
+    required = nodeids(baseline_manifest)
+    actual = nodeids(task / 'tests/pass_to_pass.json')
+    if not required <= actual:
+        raise ValidationError('Calibrated suite dropped required pinned-baseline regression tests')
+
+
 def _harbor_result(task: Path, out: Path, agent: str) -> dict:
     # Each run uses a new output directory, so old evidence cannot be mistaken
     # for this candidate's result.

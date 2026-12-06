@@ -34,6 +34,7 @@ def check_task(task: Path, candidate: Path, row: dict, archive_hash: str, source
     require(sha256(task/'environment/click-baseline.tar') == archive_hash, 'Baseline archive checksum mismatch')
     metadata = tomllib.loads((task/'task.toml').read_text())['metadata']
     require(metadata['base_commit'] == repository.BASE and metadata['repository'] == repository.REPOSITORY, 'Wrong task baseline identity')
+    require(metadata.get('generator') == row['provider'] and metadata.get('feature') == row['symbol'], 'Task generation attribution mismatch')
     fids, rids = nodeids(task/'tests/fail_to_pass.json'), nodeids(task/'tests/pass_to_pass.json')
     calibration = candidate/'calibration'
     network(calibration/'network.json')

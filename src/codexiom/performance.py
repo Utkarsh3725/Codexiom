@@ -9,7 +9,7 @@ def summarize(directory: Path):
     responses = [r['response'] for r in records if isinstance(r.get('response'), dict)]
     manifest_path = directory / 'dataset_manifest.json'
     manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
-    totals = {key: sum(r.get(key, 0) for r in responses if isinstance(r.get(key), (int, float)))
+    totals = {key: sum(r[key] for r in responses if type(r.get(key)) in (int, float)) if any(type(r.get(key)) in (int, float) for r in responses) else None
               for key in ('prompt_eval_count', 'prompt_eval_cached_count', 'eval_count', 'total_duration', 'load_duration', 'prompt_eval_duration', 'eval_duration')}
     native = any('eval_duration' in r for r in responses)
     return {'scope': 'Recorded requests, including rejected outputs; cumulative inference work is not elapsed run time.',

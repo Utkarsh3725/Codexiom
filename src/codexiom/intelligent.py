@@ -25,6 +25,7 @@ SPEC_SCHEMA = {'type': 'object', 'properties': {**{k: {'type': 'string'} for k i
 SPEC_SCHEMA['properties']['requirements'].update(minItems=6, maxItems=12)
 SPEC_SCHEMA['properties']['modules'].update(minItems=1, maxItems=2)
 SPEC_SCHEMA['properties']['difficulty']['enum'] = ['easy', 'medium', 'hard']
+SPEC_SCHEMA['properties']['public_api']['pattern'] = '^[^\\n\\r]+$'
 for _field in SPEC_LISTS:
     SPEC_SCHEMA['properties'][_field].setdefault('minItems', 1)
 TEST_SCHEMA = {'type': 'object', 'properties': {'tests': {'type': 'string'}}, 'required': ['tests'], 'additionalProperties': False}
@@ -48,8 +49,10 @@ boundary_conditions (list), error_behavior (list), compatibility_considerations,
 difficulty (easy|medium|hard), novelty_justification, examples (list).
 Define all defaults, validation types, ordering, return values and error behavior
 unambiguously. Specify whether CLI help bypasses validation and what ordinary
-Click behavior remains. public_api must contain ONLY signatures and argument
-shape descriptions, not method bodies, loops or calls to super(). Do not write
+Click behavior remains. public_api must be ONE LINE containing ONLY signatures
+and argument shape descriptions, for example: "NewPolicyCommand(*args, rules=(),
+**kwargs), exported from click and click.core; rules is a sequence of ...".
+Never include a class body, method body, loops or calls to super(). Do not write
 reference code or tests.'''
 TEST_ROLE = '''Independently author black-box pytest tests from this frozen public
 contract. You never see the reference implementation. Return {"tests": "Python source"}.
@@ -60,7 +63,14 @@ never import new names at module level or in parametrization arguments. Use publ
 behavior, not implementation details. Tests may import click, pytest and safe
 stdlib. No mocks of the new feature, no subprocess/network/host environment/file
 access. Do not alter upstream tests. Assert only what the frozen contract says.
-Do not use test return values or conditional skips to hide failures.'''
+Do not use test return values or conditional skips to hide failures.
+The tests string MUST contain raw Python, never Markdown fences. For Click CLI
+fixtures, every callback parameter needs a matching @click.option or
+@click.argument declaration. Every CLI token must match a declared parameter.
+For optional values use options with explicit defaults. Defaults are not
+explicit command-line input. Do not invent exact diagnostic strings unless the
+contract mandates them. Ensure error tests cannot pass merely because ordinary
+Click rejects an invalid fixture. Keep the suite compact and runnable.'''
 REVIEW_ROLE = '''You are reviewing an initial proposal BEFORE its public contract
 is frozen. Return a complete corrected specification in the same JSON schema.
 Resolve every ambiguity: exact argument shapes and defaults; numeric bounds;
@@ -72,8 +82,17 @@ Unknown parameter names, empty collections and invalid types need exact rules.
 Keep the API small and feasible in <100 lines. Ordinary Click --help must exit
 successfully before command execution policies run. A new policy is not inherently
 impossible with existing callbacks: acknowledge composition and avoid novelty hype.
-Do not include reference code or tests. The public_api field is a STRING containing
-only the signatures/export locations and a prose description of argument shapes.'''
+Do not include reference code or tests. The public_api field is a SINGLE-LINE
+STRING containing only signatures/export locations and prose argument shapes.
+Do not include class definitions or method implementations. Explicitly check
+that every collection's elements have a defined meaning and count semantics.
+For any parameter-source policy, specify exactly which ParameterSource values
+count, whether a repeated option counts once, the rule for missing/unknown
+names, the allowed integer bounds, and when validation occurs. Examples using
+Click commands must declare every callback parameter with option or argument
+decorators. Avoid ambiguous phrases such as "provided by the user" without an
+explicit source definition. Prefer a small pure helper over an elaborate command
+subclass when both meet the opportunity brief.'''
 IMPLEMENT_ROLE = '''Implement the frozen Click feature contract without seeing
 the independent tests. Return {"definitions": [{"path": "src/click/core.py",
 "source": "complete new Python definitions"}]} for one or two allowed modules.
@@ -84,6 +103,7 @@ globals shown in context. New methods may override inherited methods in an opt-i
 subclass. Do not change ordinary Click classes or monkeypatch anything. No file,
 network, environment, process, dynamic-code or grading operations. Implement all
 validation and default behavior exactly as specified. Keep existing semantics.
+Source fields must contain raw Python, never Markdown fences.
 Define every proposed public symbol, and no unrelated public symbols. In core.py
 use the existing Command, Context, ParameterSource and UsageError globals rather
 than importing them from click (which creates import cycles). Do not shadow

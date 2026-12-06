@@ -155,8 +155,13 @@ class Client:
 
     def unload(self):
         if self.mode == "ollama" and self.identity:
-            self._request("/api/generate", {"model": self.model, "keep_alive": 0})
+            response = self._request("/api/generate", {"model": self.model, "keep_alive": 0})
             remaining = self._request("/api/ps").get("models", [])
+            index = len(list(self.directory.glob('unload-*.json'))) + 1
+            write_json(self.directory / f'unload-{index:03d}.json', {
+                'model': self.model, 'requested_keep_alive': 0, 'response': response,
+                'running_models_after': [m.get('name') for m in remaining],
+                'unloaded': not any(m.get('name') == self.model for m in remaining)})
             if any(m.get("name") == self.model for m in remaining):
                 raise GenerationError("resource", "Requested model remains loaded")
 

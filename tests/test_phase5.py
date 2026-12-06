@@ -302,9 +302,9 @@ def test_live_provenance_binds_model_artifacts_without_execution(tmp_path):
     (t / 'solution/reference.patch').write_text(patch)
     for i, obj in enumerate([contract, {'tests': tests}, {'definitions': [{'path': 'src/click/core.py', 'source': code}]}]):
         content = json.dumps(obj)
-        record = {'status': 'valid', 'identity': identity, 'response': {'message': {'content': content}},
+        record = {'status': 'valid', 'identity': identity, 'response': {'model': 'mock-model', 'message': {'content': content}},
                   'response_sha256': hashlib.sha256(content.encode()).hexdigest(),
-                  'request': {'messages': [{'role': 'user', 'content': json.dumps({'frozen_contract': contract, 'baseline': {}})}]}}
+                  'request': {'model': 'mock-model', 'messages': [{'role': 'user', 'content': json.dumps({'frozen_contract': contract, 'baseline': {}})}]}}
         (p / f'request-{i:03d}.json').write_text(json.dumps(record))
     row = {'provider': 'ollama', 'model': 'mock-model', 'specification': contract,
            'generation': {'kind': 'llm-generated', 'identity': identity}}
@@ -337,3 +337,17 @@ def test_native_proposal_schema_has_count_and_difficulty_constraints():
     s['public_api'] = 'class Example:\n    def __init__(self):\n        super().__init__()'
     with pytest.raises(llm.GenerationError, match='implementation bodies'):
         intelligent.validate_spec(s)
+
+
+def test_new_mode_cannot_drop_verified_regressions(tmp_path):
+    from codexiom import validator
+    tests = tmp_path / 'tests'
+    tests.mkdir()
+    baseline = tmp_path / 'baseline.json'
+    baseline.write_text('["test_a", "test_b"]')
+    manifest = tests / 'pass_to_pass.json'
+    manifest.write_text('["test_a"]')
+    with pytest.raises(validator.ValidationError, match='dropped required'):
+        validator.require_regression_baseline(tmp_path, baseline)
+    manifest.write_text('["test_a", "test_b", "test_added"]')
+    validator.require_regression_baseline(tmp_path, baseline)
