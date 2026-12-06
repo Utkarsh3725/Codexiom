@@ -1,0 +1,33 @@
+..........F......                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_configuration_before_consumption[kwargs0-TypeError] ___________
+
+kwargs = {'prefix': 1}, error = <class 'TypeError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(error):
+>           fn(values(), **kwargs)
+
+/tests/test_feature.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <generator object test_configuration_before_consumption.<locals>.values at 0xffff7de04400>
+prefix = 1, numbered = True, start = 1, skip_empty = False, file = None
+err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not isinstance(prefix, str):
+>           raise RuntimeError('prefix must be a string')
+E           RuntimeError: prefix must be a string
+
+src/click/utils.py:681: RuntimeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]
+1 failed, 16 passed in 0.05s

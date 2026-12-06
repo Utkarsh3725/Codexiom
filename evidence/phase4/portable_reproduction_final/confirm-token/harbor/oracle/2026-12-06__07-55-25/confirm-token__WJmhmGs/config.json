@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/private/tmp/codexiom-phase4-final-fx622264/bundle/tasks/confirm-token"
+    },
+    "trial_name": "confirm-token__WJmhmGs",
+    "trials_dir": "/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/oracle/2026-12-06__07-55-25",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "53f0a970-c1e1-4064-9033-ccbf5495f6fa"
+}

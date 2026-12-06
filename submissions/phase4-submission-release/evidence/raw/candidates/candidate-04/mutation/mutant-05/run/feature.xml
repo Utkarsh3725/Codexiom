@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="19" time="0.058" timestamp="2026-12-05T21:50:55.398043+00:00" hostname="28c165e1cd15"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_lookup[star-start]" time="0.000" /><testcase classname="test_feature" name="test_lookup[stop-stop]" time="0.000" /><testcase classname="test_feature" name="test_lookup[secret-secret]" time="0.000" /><testcase classname="test_feature" name="test_lookup[se-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[missing-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[STAR-None]" time="0.000" /><testcase classname="test_feature" name="test_default_minimum" time="0.000" /><testcase classname="test_feature" name="test_ambiguity_and_resilient_parsing" time="0.001" /><testcase classname="test_feature" name="test_exact_wins_and_dynamic_registry" time="0.000" /><testcase classname="test_feature" name="test_decorator_options_help_and_completion" time="0.002" /><testcase classname="test_feature" name="test_invalid_minimum[0]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">value = 0
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:93: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[-1]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">value = -1
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:93: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[True]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">value = True
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:93: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[1.5]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">value = 1.5
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:93: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[2]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">value = '2'
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:93: Failed</failure></testcase><testcase classname="test_feature" name="test_minimum_boundary[1]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[2]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[3]" time="0.000" /></testsuite></testsuites>

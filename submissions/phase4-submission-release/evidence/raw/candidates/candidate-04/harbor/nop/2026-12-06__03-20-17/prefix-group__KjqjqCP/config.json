@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase4-harbor-42/prefix-group"
+    },
+    "trial_name": "prefix-group__KjqjqCP",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase4-harbor-42/candidates/candidate-04/harbor/nop/2026-12-06__03-20-17",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d8849f4d-2025-4149-84c1-d911195f0741"
+}

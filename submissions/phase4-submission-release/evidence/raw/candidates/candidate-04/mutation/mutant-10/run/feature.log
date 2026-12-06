@@ -1,0 +1,53 @@
+.........F......F..                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_exact_wins_and_dynamic_registry _____________________
+
+    def test_exact_wins_and_dynamic_registry():
+        root = group(min_prefix=10)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "start").name == "start"
+        assert root.get_command(ctx, "star") is None
+>       root = group(min_prefix=1)
+               ^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:20: in group
+    root = cls("tool", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffffa4cb86e0>
+min_prefix = 1, args = ('tool',), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix <= 1:
+>           raise ValueError('min_prefix must be a positive integer')
+E           ValueError: min_prefix must be a positive integer
+
+src/click/core.py:3832: ValueError
+___________________________ test_minimum_boundary[1] ___________________________
+
+minimum = 1
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+>       root = api()("tool", min_prefix=minimum)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffffa4c973b0>
+min_prefix = 1, args = ('tool',), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix <= 1:
+>           raise ValueError('min_prefix must be a positive integer')
+E           ValueError: min_prefix must be a positive integer
+
+src/click/core.py:3832: ValueError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_exact_wins_and_dynamic_registry - Value...
+FAILED ../tests/test_feature.py::test_minimum_boundary[1] - ValueError: min_p...
+2 failed, 17 passed in 0.08s

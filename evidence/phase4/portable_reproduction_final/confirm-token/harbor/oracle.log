@@ -1,0 +1,28 @@
+Command: harbor run -p /private/tmp/codexiom-phase4-final-fx622264/bundle/tasks/confirm-token -a oracle -k 1 -n 1 -o /private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/oracle --no-delete -y
+
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:08 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 8s
+Results written to 
+/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/or
+acle/2026-12-06__07-55-25/result.json
+Inspect results by running `harbor view 
+/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/or
+acle`
+Share results by running `harbor upload 
+/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/or
+acle/2026-12-06__07-55-25`
+

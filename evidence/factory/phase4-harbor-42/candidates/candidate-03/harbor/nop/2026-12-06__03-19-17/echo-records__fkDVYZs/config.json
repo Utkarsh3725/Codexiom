@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase4-harbor-42/echo-records"
+    },
+    "trial_name": "echo-records__fkDVYZs",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase4-harbor-42/candidates/candidate-03/harbor/nop/2026-12-06__03-19-17",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fa78cbf6-d9e9-473b-bf44-e3c42646d071"
+}

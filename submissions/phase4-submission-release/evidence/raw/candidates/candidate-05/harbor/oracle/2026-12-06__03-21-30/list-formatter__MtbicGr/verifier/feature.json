@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_public_export": "pass",
+    "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]": "pass",
+    "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]": "pass",
+    "test_feature.py::test_default_policy_and_append": "pass",
+    "test_feature.py::test_ansi_marker_width": "pass",
+    "test_feature.py::test_invalid_options[kwargs0]": "pass",
+    "test_feature.py::test_invalid_options[kwargs1]": "pass",
+    "test_feature.py::test_invalid_options[kwargs2]": "pass",
+    "test_feature.py::test_invalid_options[kwargs3]": "pass",
+    "test_feature.py::test_invalid_options[kwargs4]": "pass",
+    "test_feature.py::test_invalid_options[kwargs5]": "pass",
+    "test_feature.py::test_width_validation_and_number_growth": "pass",
+    "test_feature.py::test_string_requirement_and_negative_start": "pass",
+    "test_feature.py::test_custom_context_integration": "pass"
+  }
+}

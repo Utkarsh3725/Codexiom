@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-12-06__03-17-18",
+    "jobs_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase4-harbor-42/candidates/candidate-01/harbor/nop",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase4-harbor-42/confirm-token"
+        }
+    ]
+}

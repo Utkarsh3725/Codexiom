@@ -1,41 +1,42 @@
 # Development handover
 
-## Current checkpoint
+## Current milestone
 
-Phase 3 implementation milestone: `e58aee2`, following the participant's working checkpoint `e25e085`. Read `PHASE3_RESULTS.md` for the full file inventory, commands, evidence, failure disclosure and limitations. Baseline remains `pallets/click` at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, with tracked starter files clean. Do not restart or replace the preserved datasets.
+Phase 4 implementation: `665db02`, following Phase 3 milestones `e58aee2` and `bd835cd`. Read `PHASE4_RESULTS.md`, `PHASE4_SECURITY.md` and the preserved Phase 3 report before continuing. The pinned Click starter remains clean at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. No GitHub publishing has occurred.
 
-## Verified prior evidence
+## Evidence accounting
 
-The integration fixture remains separate from benchmark tasks. Its participant-side evidence has NOP 0.0, Oracle 1.0, 14 feature passes and 2,434 Linux regression passes per trial. The three complete Phase 2 runs contain 15 accepted packages, 30 successful Harbor trials, 302 Oracle feature passes and 36,510 Oracle regression passes. Their raw reports and package hashes were re-audited during Phase 3. The first original run detected 9/9 mutations; the other two also record 9/9 each.
+The five completed pre-Phase-4 runs were independently re-audited: 25 package executions, 50 successful Harbor trials, 474 Oracle feature executions and 60,850 Oracle regression executions. These correspond to 20 package hashes, 16 reference-patch hashes, 11 API families and 2,434 unique regression node IDs. Historical mutation results are 47/47 killed executions across 31 distinct mutant patches; the earlier 29/29 number did not cover all runs. Fixture, incomplete-run and draft evidence remain separate.
 
-Historical authoring-sandbox local checks are retained in `LOCAL_QA.md`; they should not be confused with the later actual Harbor datasets.
+New run `phase4-harbor-42`: 5/5 accepted, zero rejected; 10 successful Harbor trials; NOP 0.0 / Oracle 1.0 throughout; 94 Oracle feature passes; 12,170 Oracle regression passes; 48/50 advanced mutation kills, two survivors, zero invalid. One survivor is automatically flagged potentially equivalent, still in the score denominator. The original reference implementations and upstream tests were not changed.
 
-## Phase 3 delivered
+Across the six complete datasets the cumulative executions are now 30 accepted packages, 60 successful Harbor trials, 568 Oracle feature passes, 73,020 Oracle regression passes and 95 kills out of 97 mutation executions. These totals do not represent unique tasks/tests and exclude smoke reproductions, incomplete runs and the fixture.
 
-A capability-checked finite multi-module grammar, independent solution and test emitters, deterministic policy selection and diversity ranking, module/category/complexity metadata, stronger mutation evidence checks, 34 passing factory unit tests and a read-only evidence audit script. Existing types generation is the CLI default; select new families with `--grammar multi-module`.
+## Delivered work
 
-New families cover `utils.py` (`echo_records`), `formatting.py` (`ListFormatter`), `core.py` (`PrefixGroup`), `termui.py` (`confirm_token`) and `testing.py` (`assert_output_lines`). Existing `types.py` families remain supported. Each new specification includes a baseline overlap review.
-
-Completed primary run: `phase3-harbor-42-b`, 5/5 accepted, zero rejected, 10 actual Harbor trials, all NOP 0.0 / Oracle 1.0, 86 Oracle feature passes, 12,170 Oracle regression passes, 10/10 mutations killed with no invalid probes. Network isolation is checked in all execution modes. Corrected repeated drafts `phase3-draft-42-c` and `phase3-draft-42-d` have 75/75 identical files.
-
-Complementary-policy run `phase3-harbor-0` also completed 5/5 with zero rejections, 86 Oracle feature passes, 12,170 Oracle regression passes and 10/10 mutation kills. Together the two complete runs cover all ten default-policy variants: 20 successful Harbor trials, 172 Oracle feature passes, 24,340 Oracle regression passes and 20/20 mutation kills. These totals exclude the incomplete run and prior Phase 2 evidence.
-
-The incomplete `phase3-harbor-42-a` and its rejected formatter trials are retained. A generated help-output expectation incorrectly included an extra newline; it was corrected to match the baseline `get_help` contract. Reference implementations and upstream tests were unchanged by that correction.
+- Deterministic semantic evidence reports: AST shape, signatures, calls, docs/docstrings, contracts and documented recipes. PrefixGroup has high overlap with Click's AliasedGroup documentation; no proof-of-novelty claim.
+- Ten mutation operator classes, with scoped single-site edits and honest killed/survived/invalid/potential-equivalence reporting. Legacy condition-negation mode remains available.
+- Behavioral review maps plus stronger boundary/default/normalization tests. Final factory suite: 85 passed; original 34 tests unchanged.
+- Path, manifest, reward-schema, network-schema and cross-run provenance hardening; new Docker capability/PID restrictions.
+- Portable five-task release at `submissions/phase4-submission-release/`. Raw records are byte-preserved; normalized metadata uses relative paths. Checksums cover 873 payload files plus the inventory itself.
+- 75/75 repeated package files, 20/20 candidate reports and 874/874 repeated export files identical. Offline verification passed after relocation. A relocated copy of the same task packages reproduced one real NOP/Oracle pair and a killed saved mutant; this is a single-task smoke reproduction, not a full relocated five-task campaign.
 
 ## Commands
 
 ```bash
 bash scripts/run_factory.sh doctor
 PYTHONPATH=src .venv/bin/python -m pytest -q tests
-bash scripts/run_factory.sh report --run-id phase3-harbor-42-b
-PYTHONPATH=src .venv/bin/python scripts/audit_phase3.py phase3-harbor-42-b --repeat phase3-draft-42-c phase3-draft-42-d
-bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutants 2
+bash scripts/run_factory.sh audit
+bash scripts/run_factory.sh audit --run-id phase4-harbor-42
+bash scripts/run_factory.sh verify-export submissions/phase4-submission-release
+.venv/bin/python -I submissions/phase4-submission-release/verify.py
+bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutation-mode advanced --mutants 10
 ```
 
-Use new run IDs or automatic timestamps. Never overwrite a previous run. No GitHub publishing has been performed.
+Use new run/export names. Do not overwrite old evidence. Raw portable-reproduction evidence and live Docker configuration observations are in `evidence/phase4/`. The first failed after-the-fact container observation is documented separately; it was not counted as successful security verification.
 
-## Remaining work and boundaries
+## Remaining boundaries
 
-The optional live provider is still unverified and separate from the development assistant. Rule mode is a finite grammar, not live model generation. Five new families have ten default-policy variants; variants are not counted as new independent families. Cross-module composition and automated candidate repair remain future work. Mutation probes are bounded, semantic novelty is scoped to reviewed baseline contracts, stress cases are excluded, and the fixture's image/build dependency pins remain incomplete. Public submission and presentation work are not part of this update.
+Finite grammar; no unrestricted live generation or cross-module composition. Heuristic similarity is baseline-scoped and can rank unrelated APIs. Two mutation survivors remain disclosed. KeyboardInterrupt inheritance is not directly simulated. Stress tests and live providers remain unverified. Image/build dependency pins are incomplete. Checksums are not signatures; in-container self-reports are not secure attestation against hostile generated code. Secret screening is defense in depth. See the detailed security report before using the optional live adapter with untrusted models.
 
-Keep network guards, regression gates, original datasets and fixture evidence. Do not stop unrelated Docker containers. Use the project `.venv`, not Anaconda base. Development assistance for Phase 3: Codex (GPT-6); runtime generation: rules only.
+Keep all prior datasets and fixture evidence. Use the existing `.venv`, never Anaconda base. Do not stop unrelated Docker containers or publish without a new instruction. Development assistance: Codex (GPT-6); runtime generation: rules only.

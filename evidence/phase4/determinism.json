@@ -1,0 +1,19 @@
+{
+  "packages": {
+    "runs": [
+      "phase4-draft-42-a",
+      "phase4-draft-42-b"
+    ],
+    "identical_package_files": 75,
+    "total_package_files": 75
+  },
+  "exports": {
+    "identical_files": 874,
+    "total_files": 874,
+    "names": [
+      "phase4-submission-release",
+      "phase4-submission-repeat"
+    ]
+  },
+  "candidate_reports_identical": 20
+}

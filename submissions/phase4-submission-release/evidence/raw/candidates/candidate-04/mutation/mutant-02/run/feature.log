@@ -1,0 +1,138 @@
+.F.F...FFFF.....FFF                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_lookup[star-start] ____________________________
+
+token = 'star', want = 'start'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+        found = root.get_command(click.Context(root), token)
+>       assert (found.name if found else None) == want
+E       AssertionError: assert None == 'start'
+
+/tests/test_feature.py:30: AssertionError
+__________________________ test_lookup[secret-secret] __________________________
+
+token = 'secret', want = 'secret'
+
+    @pytest.mark.parametrize("token,want", [("star", "start"), ("stop", "stop"), ("secret", "secret"), ("se", None), ("missing", None), ("STAR", None)])
+    def test_lookup(token, want):
+        root = group()
+        found = root.get_command(click.Context(root), token)
+>       assert (found.name if found else None) == want
+E       AssertionError: assert None == 'secret'
+
+/tests/test_feature.py:30: AssertionError
+_____________________________ test_default_minimum _____________________________
+
+    def test_default_minimum():
+        root = api()("tool")
+        command = click.Command("launch")
+        root.add_command(command)
+        assert root.get_command(click.Context(root), "l") is None
+>       assert root.get_command(click.Context(root), "launch"[:2]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffb3908110>, 'la')
+E        +    where get_command = <PrefixGroup tool>.get_command
+E        +    and   <click.core.Context object at 0xffffb3908110> = <class 'click.core.Context'>(<PrefixGroup tool>)
+E        +      where <class 'click.core.Context'> = click.Context
+
+/tests/test_feature.py:38: AssertionError
+_____________________ test_ambiguity_and_resilient_parsing _____________________
+
+    def test_ambiguity_and_resilient_parsing():
+        root = group()
+>       with pytest.raises(click.UsageError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UsageError
+
+/tests/test_feature.py:44: Failed
+_____________________ test_exact_wins_and_dynamic_registry _____________________
+
+    def test_exact_wins_and_dynamic_registry():
+        root = group(min_prefix=10)
+        ctx = click.Context(root)
+>       assert root.get_command(ctx, "start").name == "start"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'name'
+
+/tests/test_feature.py:58: AttributeError
+__________________ test_decorator_options_help_and_completion __________________
+
+    def test_decorator_options_help_and_completion():
+        @click.group(cls=api())
+        def cli():
+            pass
+        @cli.command()
+        @click.option("--value", default="ok")
+        def launch(value):
+            click.echo(value)
+        result = CliRunner().invoke(cli, ["lau", "--value", "payload"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/tests/test_feature.py:81: AssertionError
+___________________________ test_minimum_boundary[1] ___________________________
+
+minimum = 1
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffb37841a0>, 'l')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+___________________________ test_minimum_boundary[2] ___________________________
+
+minimum = 2
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffb3786540>, 'la')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+___________________________ test_minimum_boundary[3] ___________________________
+
+minimum = 3
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffb3784710>, 'lau')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_lookup[star-start] - AssertionError: as...
+FAILED ../tests/test_feature.py::test_lookup[secret-secret] - AssertionError:...
+FAILED ../tests/test_feature.py::test_default_minimum - AssertionError: asser...
+FAILED ../tests/test_feature.py::test_ambiguity_and_resilient_parsing - Faile...
+FAILED ../tests/test_feature.py::test_exact_wins_and_dynamic_registry - Attri...
+FAILED ../tests/test_feature.py::test_decorator_options_help_and_completion
+FAILED ../tests/test_feature.py::test_minimum_boundary[1] - AssertionError: a...
+FAILED ../tests/test_feature.py::test_minimum_boundary[2] - AssertionError: a...
+FAILED ../tests/test_feature.py::test_minimum_boundary[3] - AssertionError: a...
+9 failed, 10 passed in 0.06s

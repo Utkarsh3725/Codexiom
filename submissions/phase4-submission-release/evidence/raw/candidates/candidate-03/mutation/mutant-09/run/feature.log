@@ -1,0 +1,382 @@
+.FFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = False
+expected = '> alpha\n> \n> β\n> two\nlines\n>  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <list_iterator object at 0xffff997cebc0>, prefix = '> '
+numbered = False, start = 1, skip_empty = False
+file = <_io.StringIO object at 0xffff996dbd00>, err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+__ test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4] ___
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = True
+expected = '> alpha\n> β\n> two\nlines\n>  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <list_iterator object at 0xffff997ce2f0>, prefix = '> '
+numbered = False, start = 1, skip_empty = True
+file = <_io.StringIO object at 0xffff996dbf40>, err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+_ test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = False
+expected = '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <list_iterator object at 0xffff997cec50>, prefix = '> '
+numbered = True, start = 1, skip_empty = False
+file = <_io.StringIO object at 0xffff996d9180>, err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+_ test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = True
+expected = '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <list_iterator object at 0xffff997da0e0>, prefix = '> '
+numbered = True, start = 1, skip_empty = True
+file = <_io.StringIO object at 0xffff99450400>, err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+___________________________ test_defaults_and_empty ____________________________
+
+    def test_defaults_and_empty():
+        fn = api()
+        output = io.StringIO()
+>       assert fn(iter(()), file=output) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <tuple_iterator object at 0xffff997db190>, prefix = ''
+numbered = True, start = 1, skip_empty = False
+file = <_io.StringIO object at 0xffff99450880>, err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+___________________ test_cli_routing_and_color[False-False] ____________________
+
+err = False, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: TypeError('prefix must be a string')
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError('prefix must be a string')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[True-False] ____________________
+
+err = True, color = False
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: TypeError('prefix must be a string')
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError('prefix must be a string')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[False-True] ____________________
+
+err = False, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: TypeError('prefix must be a string')
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError('prefix must be a string')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+____________________ test_cli_routing_and_color[True-True] _____________________
+
+err = True, color = True
+
+    @pytest.mark.parametrize("err,color", [(False, False), (True, False), (False, True), (True, True)])
+    def test_cli_routing_and_color(err, color):
+        fn = api()
+        @click.command()
+        def cmd():
+            count = fn(["\x1b[31mred\x1b[0m"], numbered=False, err=err, color=color)
+            assert count == 1
+        result = CliRunner().invoke(cmd, color=True)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: TypeError('prefix must be a string')
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError('prefix must be a string')>.exit_code
+
+/tests/test_feature.py:43: AssertionError
+___________ test_configuration_before_consumption[kwargs0-TypeError] ___________
+
+kwargs = {'prefix': 1}, error = <class 'TypeError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(error):
+            fn(values(), **kwargs)
+>       assert consumed == []
+E       assert [True] == []
+E         
+E         Left contains one more item: True
+E         Use -v to get more diff
+
+/tests/test_feature.py:58: AssertionError
+__________ test_configuration_before_consumption[kwargs1-ValueError] ___________
+
+kwargs = {'start': True}, error = <class 'ValueError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(error):
+>           fn(values(), **kwargs)
+
+/tests/test_feature.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <generator object test_configuration_before_consumption.<locals>.values at 0xffff996d9180>
+prefix = '', numbered = True, start = True, skip_empty = False, file = None
+err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+__________ test_configuration_before_consumption[kwargs2-ValueError] ___________
+
+kwargs = {'start': 1.5}, error = <class 'ValueError'>
+
+    @pytest.mark.parametrize("kwargs,error", [({"prefix": 1}, TypeError), ({"start": True}, ValueError), ({"start": 1.5}, ValueError)])
+    def test_configuration_before_consumption(kwargs, error):
+        fn = api()
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(error):
+>           fn(values(), **kwargs)
+
+/tests/test_feature.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = <generator object test_configuration_before_consumption.<locals>.values at 0xffff994519c0>
+prefix = '', numbered = True, start = 1.5, skip_empty = False, file = None
+err = False, color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+___________________ test_invalid_record_retains_prior_output ___________________
+
+    def test_invalid_record_retains_prior_output():
+        fn = api()
+        output = io.StringIO()
+        with pytest.raises(TypeError):
+            fn(iter(["ok", 12, "later"]), numbered=False, file=output)
+>       assert output.getvalue() == "ok\n"
+E       AssertionError: assert '' == 'ok\n'
+E         
+E         - ok
+
+/tests/test_feature.py:66: AssertionError
+_________________ test_numbering_boundaries[-1--1: a\n0: b\n] __________________
+
+start = -1, expected = '-1: a\n0: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = ['a', '', 'b'], prefix = '', numbered = True, start = -1
+skip_empty = True, file = <_io.StringIO object at 0xffff994510c0>, err = False
+color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+__________________ test_numbering_boundaries[0-0: a\n1: b\n] ___________________
+
+start = 0, expected = '0: a\n1: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = ['a', '', 'b'], prefix = '', numbered = True, start = 0
+skip_empty = True, file = <_io.StringIO object at 0xffff99450ac0>, err = False
+color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+__________________ test_numbering_boundaries[1-1: a\n2: b\n] ___________________
+
+start = 1, expected = '1: a\n2: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+>       assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+records = ['a', '', 'b'], prefix = '', numbered = True, start = 1
+skip_empty = True, file = <_io.StringIO object at 0xffff99450640>, err = False
+color = None
+
+    def echo_records(records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None):
+        """Echo string records with optional prefixes and numbering; return their count."""
+        if not not isinstance(prefix, str):
+>           raise TypeError('prefix must be a string')
+E           TypeError: prefix must be a string
+
+src/click/utils.py:681: TypeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5]
+FAILED ../tests/test_feature.py::test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4]
+FAILED ../tests/test_feature.py::test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5]
+FAILED ../tests/test_feature.py::test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4]
+FAILED ../tests/test_feature.py::test_defaults_and_empty - TypeError: prefix ...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[False-False] - As...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[True-False] - Ass...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[False-True] - Ass...
+FAILED ../tests/test_feature.py::test_cli_routing_and_color[True-True] - Asse...
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]
+FAILED ../tests/test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]
+FAILED ../tests/test_feature.py::test_invalid_record_retains_prior_output - A...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[-1--1: a\n0: b\n]
+FAILED ../tests/test_feature.py::test_numbering_boundaries[0-0: a\n1: b\n] - ...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[1-1: a\n2: b\n] - ...
+16 failed, 1 passed in 0.11s

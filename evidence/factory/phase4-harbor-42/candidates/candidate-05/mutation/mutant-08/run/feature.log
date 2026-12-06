@@ -1,0 +1,127 @@
+.FFF.......FFF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n] _
+
+numbered = False, expected = '  * one two\n    three\n    four\n  *\n  * β\n'
+
+    @pytest.mark.parametrize("numbered,expected", [(False, "  * one two\n    three\n    four\n  *\n  * β\n"), (True, "  9. one\n     two\n     three\n     four\n  10.\n  11. β\n")])
+    def test_wrapping_and_empty(numbered, expected):
+        formatter = api()(width=11)
+        with formatter.indentation():
+            formatter.write_items(iter(["one two three four", "", "β"]), numbered=numbered, start=9)
+            assert formatter.current_indent == 2
+        assert formatter.current_indent == 0
+>       assert formatter.getvalue() == expected
+E       AssertionError: assert '  * β\n  *\n...e\n    four\n' == '  * one two\...n  *\n  * β\n'
+E         
+E         +   * β
+E         +   *
+E             * one two
+E               three
+E               four
+E         -   *
+E         -   * β
+
+/tests/test_feature.py:25: AssertionError
+_ test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n] _
+
+numbered = True
+expected = '  9. one\n     two\n     three\n     four\n  10.\n  11. β\n'
+
+    @pytest.mark.parametrize("numbered,expected", [(False, "  * one two\n    three\n    four\n  *\n  * β\n"), (True, "  9. one\n     two\n     three\n     four\n  10.\n  11. β\n")])
+    def test_wrapping_and_empty(numbered, expected):
+        formatter = api()(width=11)
+        with formatter.indentation():
+            formatter.write_items(iter(["one two three four", "", "β"]), numbered=numbered, start=9)
+            assert formatter.current_indent == 2
+        assert formatter.current_indent == 0
+>       assert formatter.getvalue() == expected
+E       AssertionError: assert '  11. β\n  1...\n     four\n' == '  9. one\n  ...0.\n  11. β\n'
+E         
+E         +   11. β
+E         +   10.
+E             9. one
+E                two
+E                three
+E                four
+E         -   10.
+E         -   11. β
+
+/tests/test_feature.py:25: AssertionError
+________________________ test_default_policy_and_append ________________________
+
+    def test_default_policy_and_append():
+        formatter = api()(width=40)
+        formatter.write("before\n")
+        formatter.write_items(["alpha", "beta"])
+>       assert formatter.getvalue() == 'before\n* alpha\n* beta\n'
+E       AssertionError: assert 'before\n* beta\n* alpha\n' == 'before\n* alpha\n* beta\n'
+E         
+E           before
+E         + * beta
+E           * alpha
+E         - * beta
+
+/tests/test_feature.py:32: AssertionError
+___________________ test_width_validation_and_number_growth ____________________
+
+    def test_width_validation_and_number_growth():
+        cls = api()
+        formatter = cls(width=2)
+        with pytest.raises(ValueError):
+            formatter.write_items([], numbered=False)
+        formatter = cls(width=4)
+        with pytest.raises(ValueError):
+            formatter.write_items(["x", "y"], numbered=True, start=9)
+>       assert formatter.getvalue() == "9. x\n"
+E       AssertionError: assert '' == '9. x\n'
+E         
+E         - 9. x
+
+/tests/test_feature.py:64: AssertionError
+__________________ test_string_requirement_and_negative_start __________________
+
+    def test_string_requirement_and_negative_start():
+        formatter = api()(width=40)
+        formatter.write_items(["x", "y"], numbered=True, start=-1)
+        with pytest.raises(TypeError):
+            formatter.write_items([None])
+>       assert formatter.getvalue() == "-1. x\n0. y\n"
+E       AssertionError: assert '0. y\n-1. x\n' == '-1. x\n0. y\n'
+E         
+E         + 0. y
+E           -1. x
+E         - 0. y
+
+/tests/test_feature.py:72: AssertionError
+_______________________ test_custom_context_integration ________________________
+
+    def test_custom_context_integration():
+        cls = api()
+        class Context(click.Context):
+            formatter_class = cls
+        class Command(click.Command):
+            context_class = Context
+            def format_help(self, ctx, formatter):
+                formatter.write_heading("Steps")
+                with formatter.indentation():
+                    formatter.write_items(["build", "run"], numbered=False)
+        result = CliRunner().invoke(Command("workflow"), ["--help"])
+        assert result.exit_code == 0, result.exception
+>       assert result.output == "Steps:\n  * build\n  * run\n"
+E       AssertionError: assert 'Steps:\n  * run\n  * build\n' == 'Steps:\n  * build\n  * run\n'
+E         
+E           Steps:
+E         +   * run
+E             * build
+E         -   * run
+
+/tests/test_feature.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n]
+FAILED ../tests/test_feature.py::test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n]
+FAILED ../tests/test_feature.py::test_default_policy_and_append - AssertionEr...
+FAILED ../tests/test_feature.py::test_width_validation_and_number_growth - As...
+FAILED ../tests/test_feature.py::test_string_requirement_and_negative_start
+FAILED ../tests/test_feature.py::test_custom_context_integration - AssertionE...
+6 failed, 8 passed in 0.05s

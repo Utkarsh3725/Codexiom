@@ -1,0 +1,200 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 10,
+  "survived": 0,
+  "invalid": 0,
+  "potentially_equivalent": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "boundary-ListFormatter-L333-c40999618c",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 333,
+      "description": "GtE -> Gt",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_width_validation_and_number_growth"
+      ]
+    },
+    {
+      "name": "comparison-ListFormatter-L333-52e7c7f2e2",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 333,
+      "description": "GtE -> LtE",
+      "equivalence_hint": null,
+      "feature_failed": 7,
+      "failed_nodeids": [
+        "test_feature.py::test_ansi_marker_width",
+        "test_feature.py::test_custom_context_integration",
+        "test_feature.py::test_default_policy_and_append",
+        "test_feature.py::test_string_requirement_and_negative_start",
+        "test_feature.py::test_width_validation_and_number_growth",
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+        "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+      ]
+    },
+    {
+      "name": "boolean-ListFormatter-L326-1cc14ad84c",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 326,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]"
+      ]
+    },
+    {
+      "name": "return-value-ListFormatter-L332-9dc7bc7f19",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "return-value",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 332,
+      "description": "replace returned value",
+      "equivalence_hint": null,
+      "feature_failed": 7,
+      "failed_nodeids": [
+        "test_feature.py::test_ansi_marker_width",
+        "test_feature.py::test_custom_context_integration",
+        "test_feature.py::test_default_policy_and_append",
+        "test_feature.py::test_string_requirement_and_negative_start",
+        "test_feature.py::test_width_validation_and_number_growth",
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+        "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+      ]
+    },
+    {
+      "name": "validation-bypass-ListFormatter-L326-cf59e45e62",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 326,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]"
+      ]
+    },
+    {
+      "name": "exception-ListFormatter-L327-7e1755da54",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 327,
+      "description": "ValueError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]"
+      ]
+    },
+    {
+      "name": "default-value-ListFormatter-L325-73c8b94fd5",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 325,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 3,
+      "failed_nodeids": [
+        "test_feature.py::test_custom_context_integration",
+        "test_feature.py::test_default_policy_and_append",
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]"
+      ]
+    },
+    {
+      "name": "output-order-ListFormatter-L335-6fe1b57e2c",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "output-order",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 335,
+      "description": "reverse iteration order",
+      "equivalence_hint": null,
+      "feature_failed": 6,
+      "failed_nodeids": [
+        "test_feature.py::test_custom_context_integration",
+        "test_feature.py::test_default_policy_and_append",
+        "test_feature.py::test_string_requirement_and_negative_start",
+        "test_feature.py::test_width_validation_and_number_growth",
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+        "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+      ]
+    },
+    {
+      "name": "negate-condition-ListFormatter-L326-30e89345a5",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 326,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 11,
+      "failed_nodeids": [
+        "test_feature.py::test_ansi_marker_width",
+        "test_feature.py::test_custom_context_integration",
+        "test_feature.py::test_default_policy_and_append",
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]",
+        "test_feature.py::test_string_requirement_and_negative_start",
+        "test_feature.py::test_width_validation_and_number_growth",
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+        "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+      ]
+    },
+    {
+      "name": "boundary-ListFormatter-L339-4b61749e31",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/formatting.py",
+      "symbol": "ListFormatter",
+      "line": 339,
+      "description": "GtE -> Gt",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_width_validation_and_number_growth"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

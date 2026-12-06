@@ -1,0 +1,22 @@
+........F..........                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_ambiguity_and_resilient_parsing _____________________
+
+    def test_ambiguity_and_resilient_parsing():
+        root = group()
+        with pytest.raises(click.UsageError) as exc:
+            root.get_command(click.Context(root), "sta")
+        message = str(exc.value)
+        assert "start" in message and "status" in message
+        assert message.index("start") < message.index("status")
+>       assert root.get_command(click.Context(root, resilient_parsing=True), "sta") is None
+E       AssertionError: assert False is None
+E        +  where False = get_command(<click.core.Context object at 0xffffb029fb00>, 'sta')
+E        +    where get_command = <PrefixGroup tool>.get_command
+E        +    and   <click.core.Context object at 0xffffb029fb00> = <class 'click.core.Context'>(<PrefixGroup tool>, resilient_parsing=True)
+E        +      where <class 'click.core.Context'> = click.Context
+
+/tests/test_feature.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_ambiguity_and_resilient_parsing - Asser...
+1 failed, 18 passed in 0.05s

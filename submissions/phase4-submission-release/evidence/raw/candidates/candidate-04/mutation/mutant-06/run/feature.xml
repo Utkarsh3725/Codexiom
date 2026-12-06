@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="19" time="0.132" timestamp="2026-12-05T21:50:58.395995+00:00" hostname="1c1c48c6721e"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_lookup[star-start]" time="0.000" /><testcase classname="test_feature" name="test_lookup[stop-stop]" time="0.000" /><testcase classname="test_feature" name="test_lookup[secret-secret]" time="0.000" /><testcase classname="test_feature" name="test_lookup[se-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[missing-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[STAR-None]" time="0.000" /><testcase classname="test_feature" name="test_default_minimum" time="0.000" /><testcase classname="test_feature" name="test_ambiguity_and_resilient_parsing" time="0.001" /><testcase classname="test_feature" name="test_exact_wins_and_dynamic_registry" time="0.000" /><testcase classname="test_feature" name="test_decorator_options_help_and_completion" time="0.002" /><testcase classname="test_feature" name="test_invalid_minimum[0]" time="0.000"><failure message="RuntimeError: min_prefix must be a positive integer">value = 0
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+        with pytest.raises(ValueError):
+&gt;           cls(min_prefix=value)
+
+/tests/test_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffff857cb320&gt;
+min_prefix = 0, args = (), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt; 1:
+&gt;           raise RuntimeError('min_prefix must be a positive integer')
+E           RuntimeError: min_prefix must be a positive integer
+
+src/click/core.py:3832: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[-1]" time="0.000"><failure message="RuntimeError: min_prefix must be a positive integer">value = -1
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+        with pytest.raises(ValueError):
+&gt;           cls(min_prefix=value)
+
+/tests/test_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffff857cbad0&gt;
+min_prefix = -1, args = (), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt; 1:
+&gt;           raise RuntimeError('min_prefix must be a positive integer')
+E           RuntimeError: min_prefix must be a positive integer
+
+src/click/core.py:3832: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[True]" time="0.000"><failure message="RuntimeError: min_prefix must be a positive integer">value = True
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+        with pytest.raises(ValueError):
+&gt;           cls(min_prefix=value)
+
+/tests/test_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffff857a6db0&gt;
+min_prefix = True, args = (), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt; 1:
+&gt;           raise RuntimeError('min_prefix must be a positive integer')
+E           RuntimeError: min_prefix must be a positive integer
+
+src/click/core.py:3832: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[1.5]" time="0.000"><failure message="RuntimeError: min_prefix must be a positive integer">value = 1.5
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+        with pytest.raises(ValueError):
+&gt;           cls(min_prefix=value)
+
+/tests/test_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffff857a7dd0&gt;
+min_prefix = 1.5, args = (), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt; 1:
+&gt;           raise RuntimeError('min_prefix must be a positive integer')
+E           RuntimeError: min_prefix must be a positive integer
+
+src/click/core.py:3832: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_minimum[2]" time="0.000"><failure message="RuntimeError: min_prefix must be a positive integer">value = '2'
+
+    @pytest.mark.parametrize("value", [0, -1, True, 1.5, "2"])
+    def test_invalid_minimum(value):
+        cls = api()
+        with pytest.raises(ValueError):
+&gt;           cls(min_prefix=value)
+
+/tests/test_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffff856470e0&gt;
+min_prefix = '2', args = (), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt; 1:
+&gt;           raise RuntimeError('min_prefix must be a positive integer')
+E           RuntimeError: min_prefix must be a positive integer
+
+src/click/core.py:3832: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_minimum_boundary[1]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[2]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[3]" time="0.000" /></testsuite></testsuites>

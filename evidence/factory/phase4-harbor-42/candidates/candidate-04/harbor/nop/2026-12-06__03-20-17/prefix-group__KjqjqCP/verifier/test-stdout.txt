@@ -1,0 +1,15 @@
+Feature exit=1; regression exit=0
+FAILED ../tests/test_feature.py::test_minimum_boundary[2] - AttributeError: P...
+FAILED ../tests/test_feature.py::test_minimum_boundary[3] - AttributeError: P...
+19 failed in 0.34s
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.11s
+{
+  "reward": 0.0,
+  "feature_passed": 0,
+  "feature_total": 19,
+  "feature_failed": 19,
+  "regression_required": 2434,
+  "regression_failed": []
+}

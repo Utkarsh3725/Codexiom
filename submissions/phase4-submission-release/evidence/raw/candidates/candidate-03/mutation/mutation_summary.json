@@ -1,0 +1,226 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 10,
+  "survived": 0,
+  "invalid": 0,
+  "potentially_equivalent": 0,
+  "score": 1.0,
+  "records": [
+    {
+      "name": "comparison-echo_records-L689-598e9348ea",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 689,
+      "description": "Eq -> NotEq",
+      "equivalence_hint": null,
+      "feature_failed": 5,
+      "failed_nodeids": [
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    },
+    {
+      "name": "boolean-echo_records-L683-cd024e5d8e",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 683,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+        "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]"
+      ]
+    },
+    {
+      "name": "return-value-echo_records-L696-2fb0322e06",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "return-value",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 696,
+      "description": "replace returned value",
+      "equivalence_hint": null,
+      "feature_failed": 12,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_routing_and_color[False-False]",
+        "test_feature.py::test_cli_routing_and_color[False-True]",
+        "test_feature.py::test_cli_routing_and_color[True-False]",
+        "test_feature.py::test_cli_routing_and_color[True-True]",
+        "test_feature.py::test_defaults_and_empty",
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    },
+    {
+      "name": "validation-bypass-echo_records-L681-a6527fc9e5",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 681,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]"
+      ]
+    },
+    {
+      "name": "exception-echo_records-L682-9a9584597a",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 682,
+      "description": "TypeError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]"
+      ]
+    },
+    {
+      "name": "default-value-echo_records-L678-82e632112a",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 678,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 9,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_routing_and_color[False-False]",
+        "test_feature.py::test_cli_routing_and_color[False-True]",
+        "test_feature.py::test_cli_routing_and_color[True-False]",
+        "test_feature.py::test_cli_routing_and_color[True-True]",
+        "test_feature.py::test_defaults_and_empty",
+        "test_feature.py::test_invalid_record_retains_prior_output",
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]"
+      ]
+    },
+    {
+      "name": "output-order-echo_records-L686-c4e54616ff",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "output-order",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 686,
+      "description": "reverse iteration order",
+      "equivalence_hint": null,
+      "feature_failed": 9,
+      "failed_nodeids": [
+        "test_feature.py::test_defaults_and_empty",
+        "test_feature.py::test_invalid_record_retains_prior_output",
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    },
+    {
+      "name": "state-omission-echo_records-L695-3e1c5a0f03",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "state-omission",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 695,
+      "description": "omit augmented state update",
+      "equivalence_hint": null,
+      "feature_failed": 12,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_routing_and_color[False-False]",
+        "test_feature.py::test_cli_routing_and_color[False-True]",
+        "test_feature.py::test_cli_routing_and_color[True-False]",
+        "test_feature.py::test_cli_routing_and_color[True-True]",
+        "test_feature.py::test_defaults_and_empty",
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    },
+    {
+      "name": "negate-condition-echo_records-L681-3649399112",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 681,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 16,
+      "failed_nodeids": [
+        "test_feature.py::test_cli_routing_and_color[False-False]",
+        "test_feature.py::test_cli_routing_and_color[False-True]",
+        "test_feature.py::test_cli_routing_and_color[True-False]",
+        "test_feature.py::test_cli_routing_and_color[True-True]",
+        "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]",
+        "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+        "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]",
+        "test_feature.py::test_defaults_and_empty",
+        "test_feature.py::test_invalid_record_retains_prior_output",
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    },
+    {
+      "name": "boolean-echo_records-L689-12c707a8a7",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/utils.py",
+      "symbol": "echo_records",
+      "line": 689,
+      "description": "And -> Or",
+      "equivalence_hint": null,
+      "feature_failed": 7,
+      "failed_nodeids": [
+        "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+        "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+        "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+        "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+        "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+        "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+        "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

@@ -1,0 +1,52 @@
+Command: docker build -t codexiom-factory:5759183edc76aef4 /Users/utkarsharya/Desktop/Codexiom/worktrees/factory/phase4-harbor-42/01-confirm-token/environment
+
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.80MB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] RUN apt-get update && apt-get install -y --no-install-recommends git less && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] COPY click-baseline.tar /tmp/click-baseline.tar
+#9 CACHED
+
+#10 [5/5] RUN test "$(git get-tar-commit-id < /tmp/click-baseline.tar)" = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1     && tar -xf /tmp/click-baseline.tar --strip-components=1 -C /app     && rm /tmp/click-baseline.tar     && python -m pip install --no-cache-dir 'pytest==9.2.0' 'flit_core>=3.11,<4'     && python -m pip install --no-cache-dir --no-build-isolation -e .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:87bc40988d5cded447971d7d1a50ffec773f3744be5daabe494ffd904ce95ee8 done
+#11 exporting config sha256:3e410c7a8f13a6fec492ac37f37a90c1615a26b93bf3f2e299b797432e49ac11 done
+#11 exporting attestation manifest sha256:676d6ee2fe75b0a3703238e389af6c0e076517ac2d23908c756e3b39dd79caeb done
+#11 exporting manifest list sha256:c361b786c65e9c911718a264d72926d1ea64f3c58eabef6f6b2779fd63089cc4 done
+#11 naming to docker.io/library/codexiom-factory:5759183edc76aef4 done
+#11 unpacking to docker.io/library/codexiom-factory:5759183edc76aef4 done
+#11 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/43mbcpnubith6rs8f77llcnis

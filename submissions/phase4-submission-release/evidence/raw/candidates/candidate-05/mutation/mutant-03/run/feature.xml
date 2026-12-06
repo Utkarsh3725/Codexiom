@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="14" time="0.052" timestamp="2026-12-05T21:51:49.104457+00:00" hostname="d23747c6abbd"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_wrapping_and_empty[False-  * one two\n    three\n    four\n  *\n  * \u03b2\n]" time="0.001" /><testcase classname="test_feature" name="test_wrapping_and_empty[True-  9. one\n     two\n     three\n     four\n  10.\n  11. \u03b2\n]" time="0.000" /><testcase classname="test_feature" name="test_default_policy_and_append" time="0.000" /><testcase classname="test_feature" name="test_ansi_marker_width" time="0.000" /><testcase classname="test_feature" name="test_invalid_options[kwargs0]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">kwargs = {'marker': ''}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs1]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">kwargs = {'marker': 'x\ny'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs2]" time="0.000"><failure message="Failed: DID NOT RAISE ValueError">kwargs = {'marker': '\r'}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:50: Failed</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs3]" time="0.000"><failure message="TypeError: can only concatenate str (not &quot;int&quot;) to str">kwargs = {'marker': 1}
+
+    @pytest.mark.parametrize("kwargs", [{"marker": ""}, {"marker": "x\ny"}, {"marker": "\r"}, {"marker": 1}, {"start": True}, {"start": 1.5}])
+    def test_invalid_options(kwargs):
+        formatter = api()(width=40)
+        consumed = []
+        def values():
+            consumed.append(True)
+            yield "x"
+        with pytest.raises(ValueError):
+&gt;           formatter.write_items(values(), **kwargs)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/formatting.py:334: in write_items
+    if term_len(prefix_at(start)) &gt;= self.width:
+                ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+index = 1
+
+    def prefix_at(index):
+        label = str(index) + '.' if numbered else marker
+&gt;       return ' ' * self.current_indent + label + ' '
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can only concatenate str (not "int") to str
+
+src/click/formatting.py:333: TypeError</failure></testcase><testcase classname="test_feature" name="test_invalid_options[kwargs4]" time="0.000" /><testcase classname="test_feature" name="test_invalid_options[kwargs5]" time="0.000" /><testcase classname="test_feature" name="test_width_validation_and_number_growth" time="0.000" /><testcase classname="test_feature" name="test_string_requirement_and_negative_start" time="0.000" /><testcase classname="test_feature" name="test_custom_context_integration" time="0.000" /></testsuite></testsuites>

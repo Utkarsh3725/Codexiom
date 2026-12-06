@@ -1,0 +1,577 @@
+{
+  "run_id": "phase4-harbor-42",
+  "accepted": 5,
+  "harbor_trials": 10,
+  "oracle_feature_passes": 94,
+  "oracle_regression_passes": 12170,
+  "mutation_executions": {
+    "killed": 48,
+    "potentially_equivalent": 1,
+    "survived": 2
+  },
+  "tasks": [
+    {
+      "symbol": "confirm_token",
+      "sha256": "4eea213df8b563fab8f5b2353dc2ee7b33c37851bb54166251266fcee64e601b",
+      "feature_tests": 23,
+      "regression_tests": 2434,
+      "trials": {
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 23,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 23,
+          "feature_passed": 23,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        }
+      },
+      "mutations": {
+        "killed": 9,
+        "potentially_equivalent": 1,
+        "survived": 1
+      },
+      "operators": {
+        "boundary": 1,
+        "comparison": 2,
+        "boolean": 1,
+        "return-value": 1,
+        "validation-bypass": 1,
+        "exception": 1,
+        "default-value": 1,
+        "output-order": 1,
+        "negate-condition": 1
+      }
+    },
+    {
+      "symbol": "assert_output_lines",
+      "sha256": "608d88af7635be0be8cff2af3640e1723e9f51e6ccd4cd3c2bcadcf131489678",
+      "feature_tests": 21,
+      "regression_tests": 2434,
+      "trials": {
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 21,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 21,
+          "feature_passed": 21,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        }
+      },
+      "mutations": {
+        "killed": 10
+      },
+      "operators": {
+        "boundary": 1,
+        "comparison": 2,
+        "boolean": 1,
+        "validation-bypass": 1,
+        "exception": 1,
+        "default-value": 1,
+        "output-order": 1,
+        "state-omission": 1,
+        "negate-condition": 1
+      }
+    },
+    {
+      "symbol": "echo_records",
+      "sha256": "fc74c0ef768f2870fecf20ae7c512c0553e81310e778ce3dd41ea3f39adb6fcf",
+      "feature_tests": 17,
+      "regression_tests": 2434,
+      "trials": {
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 17,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 17,
+          "feature_passed": 17,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        }
+      },
+      "mutations": {
+        "killed": 10
+      },
+      "operators": {
+        "comparison": 1,
+        "boolean": 2,
+        "return-value": 1,
+        "validation-bypass": 1,
+        "exception": 1,
+        "default-value": 1,
+        "output-order": 1,
+        "state-omission": 1,
+        "negate-condition": 1
+      }
+    },
+    {
+      "symbol": "PrefixGroup",
+      "sha256": "37f189f11dc3623877829aae027a0f485e7d34e056b8e2ef571a543d3b758cb1",
+      "feature_tests": 19,
+      "regression_tests": 2434,
+      "trials": {
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 19,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 19,
+          "feature_passed": 19,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        }
+      },
+      "mutations": {
+        "killed": 9,
+        "survived": 1
+      },
+      "operators": {
+        "boundary": 2,
+        "comparison": 1,
+        "boolean": 1,
+        "return-value": 1,
+        "validation-bypass": 1,
+        "exception": 1,
+        "default-value": 1,
+        "output-order": 1,
+        "negate-condition": 1
+      }
+    },
+    {
+      "symbol": "ListFormatter",
+      "sha256": "ef260888660df0b331cdc8f34b81690594da95b6bec3805e772f236e48ddf39f",
+      "feature_tests": 14,
+      "regression_tests": 2434,
+      "trials": {
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 14,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 14,
+          "feature_passed": 14,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          }
+        }
+      },
+      "mutations": {
+        "killed": 10
+      },
+      "operators": {
+        "boundary": 2,
+        "comparison": 1,
+        "boolean": 1,
+        "return-value": 1,
+        "validation-bypass": 1,
+        "exception": 1,
+        "default-value": 1,
+        "output-order": 1,
+        "negate-condition": 1
+      }
+    }
+  ]
+}

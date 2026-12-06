@@ -1,0 +1,206 @@
+.FFFFF.......FFFF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = False
+expected = '> alpha\n> \n> β\n> two\nlines\n>  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+>       assert output.getvalue() == expected
+E       AssertionError: assert '>  \n> two\n...> \n> alpha\n' == '> alpha\n> \...nlines\n>  \n'
+E         
+E         - > alpha
+E         - > 
+E         + >  
+E         ?   +
+E         - > β
+E           > two...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+/tests/test_feature.py:23: AssertionError
+__ test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4] ___
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = False, skip = True
+expected = '> alpha\n> β\n> two\nlines\n>  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+>       assert output.getvalue() == expected
+E       AssertionError: assert '>  \n> two\n... β\n> alpha\n' == '> alpha\n> β...nlines\n>  \n'
+E         
+E         - > alpha
+E         - > β
+E         ?   ^
+E         + >  
+E         ?   ^
+E           > two...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+/tests/test_feature.py:23: AssertionError
+_ test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = False
+expected = '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', count = 5
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+>       assert output.getvalue() == expected
+E       AssertionError: assert '> 1:  \n> 2:...n> 5: alpha\n' == '> 1: alpha\n...nes\n> 5:  \n'
+E         
+E         - > 1: alpha
+E         + > 1:  
+E         - > 2: 
+E         + > 2: two
+E         ?      +++
+E         + lines...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+/tests/test_feature.py:23: AssertionError
+_ test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4] _
+
+values = ['alpha', '', 'β', 'two\nlines', ' '], numbered = True, skip = True
+expected = '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', count = 4
+
+    @pytest.mark.parametrize("values,numbered,skip,expected,count", [(['alpha', '', 'β', 'two\nlines', ' '], False, False, '> alpha\n> \n> β\n> two\nlines\n>  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], False, True, '> alpha\n> β\n> two\nlines\n>  \n', 4), (['alpha', '', 'β', 'two\nlines', ' '], True, False, '> 1: alpha\n> 2: \n> 3: β\n> 4: two\nlines\n> 5:  \n', 5), (['alpha', '', 'β', 'two\nlines', ' '], True, True, '> 1: alpha\n> 2: β\n> 3: two\nlines\n> 4:  \n', 4)])
+    def test_records(values, numbered, skip, expected, count):
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(values), prefix="> ", numbered=numbered, start=1, skip_empty=skip, file=output) == count
+>       assert output.getvalue() == expected
+E       AssertionError: assert '> 1:  \n> 2:...n> 4: alpha\n' == '> 1: alpha\n...nes\n> 4:  \n'
+E         
+E         + > 1:  
+E         - > 1: alpha
+E         - > 2: β
+E         - > 3: two
+E         ?   ^
+E         + > 2: two...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+/tests/test_feature.py:23: AssertionError
+___________________________ test_defaults_and_empty ____________________________
+
+    def test_defaults_and_empty():
+        fn = api()
+        output = io.StringIO()
+        assert fn(iter(()), file=output) == 0
+        assert output.getvalue() == ""
+        assert fn(["x", "y"], file=output) == 2
+>       assert output.getvalue() == '1: x\n2: y\n'
+E       AssertionError: assert '1: y\n2: x\n' == '1: x\n2: y\n'
+E         
+E         - 1: x
+E         ?    ^
+E         + 1: y
+E         ?    ^
+E         - 2: y
+E         ?    ^
+E         + 2: x
+E         ?    ^
+
+/tests/test_feature.py:32: AssertionError
+___________________ test_invalid_record_retains_prior_output ___________________
+
+    def test_invalid_record_retains_prior_output():
+        fn = api()
+        output = io.StringIO()
+        with pytest.raises(TypeError):
+            fn(iter(["ok", 12, "later"]), numbered=False, file=output)
+>       assert output.getvalue() == "ok\n"
+E       AssertionError: assert 'later\n' == 'ok\n'
+E         
+E         - ok
+E         + later
+
+/tests/test_feature.py:66: AssertionError
+_________________ test_numbering_boundaries[-1--1: a\n0: b\n] __________________
+
+start = -1, expected = '-1: a\n0: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+>       assert output.getvalue() == expected
+E       AssertionError: assert '-1: b\n0: a\n' == '-1: a\n0: b\n'
+E         
+E         - -1: a
+E         ?     ^
+E         + -1: b
+E         ?     ^
+E         - 0: b
+E         ?    ^
+E         + 0: a
+E         ?    ^
+
+/tests/test_feature.py:73: AssertionError
+__________________ test_numbering_boundaries[0-0: a\n1: b\n] ___________________
+
+start = 0, expected = '0: a\n1: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+>       assert output.getvalue() == expected
+E       AssertionError: assert '0: b\n1: a\n' == '0: a\n1: b\n'
+E         
+E         - 0: a
+E         ?    ^
+E         + 0: b
+E         ?    ^
+E         - 1: b
+E         ?    ^
+E         + 1: a
+E         ?    ^
+
+/tests/test_feature.py:73: AssertionError
+__________________ test_numbering_boundaries[1-1: a\n2: b\n] ___________________
+
+start = 1, expected = '1: a\n2: b\n'
+
+    @pytest.mark.parametrize("start,expected", [(-1, "-1: a\n0: b\n"), (0, "0: a\n1: b\n"), (1, "1: a\n2: b\n")])
+    def test_numbering_boundaries(start, expected):
+        fn = api()
+        output = io.StringIO()
+        assert fn(["a", "", "b"], numbered=True, skip_empty=True, start=start, file=output) == 2
+>       assert output.getvalue() == expected
+E       AssertionError: assert '1: b\n2: a\n' == '1: a\n2: b\n'
+E         
+E         - 1: a
+E         ?    ^
+E         + 1: b
+E         ?    ^
+E         - 2: b
+E         ?    ^
+E         + 2: a
+E         ?    ^
+
+/tests/test_feature.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_records[values0-False-False-> alpha\n> \n> \u03b2\n> two\nlines\n>  \n-5]
+FAILED ../tests/test_feature.py::test_records[values1-False-True-> alpha\n> \u03b2\n> two\nlines\n>  \n-4]
+FAILED ../tests/test_feature.py::test_records[values2-True-False-> 1: alpha\n> 2: \n> 3: \u03b2\n> 4: two\nlines\n> 5:  \n-5]
+FAILED ../tests/test_feature.py::test_records[values3-True-True-> 1: alpha\n> 2: \u03b2\n> 3: two\nlines\n> 4:  \n-4]
+FAILED ../tests/test_feature.py::test_defaults_and_empty - AssertionError: as...
+FAILED ../tests/test_feature.py::test_invalid_record_retains_prior_output - A...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[-1--1: a\n0: b\n]
+FAILED ../tests/test_feature.py::test_numbering_boundaries[0-0: a\n1: b\n] - ...
+FAILED ../tests/test_feature.py::test_numbering_boundaries[1-1: a\n2: b\n] - ...
+9 failed, 8 passed in 0.06s

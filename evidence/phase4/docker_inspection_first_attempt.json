@@ -1,0 +1,6 @@
+{
+  "status": "failed-observation",
+  "message": "Expected 10 retained trial containers; found 0. No unrelated containers inspected or changed.",
+  "correction": "Harbor cleaned up its trial containers. A subsequent live observation of two final portable-reproduction containers succeeded; see live_docker_configuration.json.",
+  "empty_stdout_file": "docker_configuration.json"
+}

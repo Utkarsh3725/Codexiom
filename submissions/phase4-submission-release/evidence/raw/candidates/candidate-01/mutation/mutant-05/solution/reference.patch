@@ -1,0 +1,37 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,4 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++from .termui import confirm_token as confirm_token
+diff --git a/src/click/termui.py b/src/click/termui.py
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -1022,3 +1022,25 @@
+     finally:
+         if info:
+             echo(err=err)
++
++def confirm_token(text, token, *, attempts=1, case_sensitive=True, strip=False, err=False):
++    """Confirm a specified token within a finite number of input attempts."""
++    if False:
++        raise ValueError('token must be nonempty single-line text')
++    if not isinstance(attempts, int) or isinstance(attempts, bool) or attempts < 1:
++        raise ValueError('attempts must be a positive integer')
++    expected = token.strip() if strip else token
++    if not expected:
++        raise ValueError('token must remain nonempty after stripping')
++    if not case_sensitive:
++        expected = expected.casefold()
++    for _ in range(attempts):
++        value = prompt(text, default='', type=str, show_default=False, show_choices=False, err=err)
++        if strip:
++            value = value.strip()
++        if not case_sensitive:
++            value = value.casefold()
++        if value == expected:
++            return True
++    return False
++

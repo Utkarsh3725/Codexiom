@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="19" time="0.086" timestamp="2026-12-05T21:51:10.831779+00:00" hostname="ef8daf4d5405"><testcase classname="test_feature" name="test_public_export" time="0.000" /><testcase classname="test_feature" name="test_lookup[star-start]" time="0.000" /><testcase classname="test_feature" name="test_lookup[stop-stop]" time="0.000" /><testcase classname="test_feature" name="test_lookup[secret-secret]" time="0.000" /><testcase classname="test_feature" name="test_lookup[se-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[missing-None]" time="0.000" /><testcase classname="test_feature" name="test_lookup[STAR-None]" time="0.000" /><testcase classname="test_feature" name="test_default_minimum" time="0.000" /><testcase classname="test_feature" name="test_ambiguity_and_resilient_parsing" time="0.001" /><testcase classname="test_feature" name="test_exact_wins_and_dynamic_registry" time="0.000"><failure message="ValueError: min_prefix must be a positive integer">def test_exact_wins_and_dynamic_registry():
+        root = group(min_prefix=10)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "start").name == "start"
+        assert root.get_command(ctx, "star") is None
+&gt;       root = group(min_prefix=1)
+               ^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_feature.py:20: in group
+    root = cls("tool", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffffa4cb86e0&gt;
+min_prefix = 1, args = ('tool',), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt;= 1:
+&gt;           raise ValueError('min_prefix must be a positive integer')
+E           ValueError: min_prefix must be a positive integer
+
+src/click/core.py:3832: ValueError</failure></testcase><testcase classname="test_feature" name="test_decorator_options_help_and_completion" time="0.002" /><testcase classname="test_feature" name="test_invalid_minimum[0]" time="0.000" /><testcase classname="test_feature" name="test_invalid_minimum[-1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_minimum[True]" time="0.000" /><testcase classname="test_feature" name="test_invalid_minimum[1.5]" time="0.000" /><testcase classname="test_feature" name="test_invalid_minimum[2]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[1]" time="0.000"><failure message="ValueError: min_prefix must be a positive integer">minimum = 1
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+&gt;       root = api()("tool", min_prefix=minimum)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'PrefixGroup' object has no attribute 'name'") raised in repr()] PrefixGroup object at 0xffffa4c973b0&gt;
+min_prefix = 1, args = ('tool',), kwargs = {}
+
+    def __init__(self, *args, min_prefix=2, **kwargs):
+        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix &lt;= 1:
+&gt;           raise ValueError('min_prefix must be a positive integer')
+E           ValueError: min_prefix must be a positive integer
+
+src/click/core.py:3832: ValueError</failure></testcase><testcase classname="test_feature" name="test_minimum_boundary[2]" time="0.000" /><testcase classname="test_feature" name="test_minimum_boundary[3]" time="0.000" /></testsuite></testsuites>

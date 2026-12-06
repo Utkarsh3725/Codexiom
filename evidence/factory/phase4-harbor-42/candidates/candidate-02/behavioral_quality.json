@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "symbol": "assert_output_lines",
+  "test_source_sha256": "e12fac12416384cb840f07df36b54152cc6183d2cec924086b88ef88490f8f56",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": "test_matching",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_matching[actual0-expected0-exact-True]",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": "test_matching",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_matching[actual0-expected0-exact-True]",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": "test_normalize_expected_empty_lines",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_normalize_expected_empty_lines"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": "test_invalid_expected",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_expected[expected1]",
+        "test_feature.py::test_invalid_expected[expected2]",
+        "test_feature.py::test_invalid_expected[line]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": "test_default_policy",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_default_policy"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": null,
+      "status": "executed-regression-manifest",
+      "actual_feature_nodeids": [],
+      "required_regression_count": 2434
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": "test_matching",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_matching[actual0-expected0-exact-True]",
+        "test_feature.py::test_matching[actual1-expected1-exact-False]",
+        "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+        "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+        "test_feature.py::test_matching[actual4-expected4-exact-False]",
+        "test_feature.py::test_matching[actual5-expected5-exact-False]",
+        "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+        "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+        "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+        "test_feature.py::test_matching[actual9-expected9-exact-True]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": "test_stream_selection",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_stream_selection[output]",
+        "test_feature.py::test_stream_selection[stderr]",
+        "test_feature.py::test_stream_selection[stdout]"
+      ],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_default_policy",
+    "test_invalid_configuration",
+    "test_invalid_expected",
+    "test_matching",
+    "test_normalization",
+    "test_normalize_expected_empty_lines",
+    "test_stream_selection"
+  ],
+  "assertions": 10,
+  "private_attribute_accesses": [],
+  "review": "Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

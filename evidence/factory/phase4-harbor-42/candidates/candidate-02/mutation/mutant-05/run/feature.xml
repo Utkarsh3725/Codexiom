@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="21" time="0.059" timestamp="2026-12-05T21:48:55.786542+00:00" hostname="567a81f349a0"><testcase classname="test_feature" name="test_matching[actual0-expected0-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual1-expected1-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual2-expected2-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual3-expected3-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual4-expected4-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual5-expected5-exact-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual6-expected6-subsequence-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual7-expected7-subsequence-True]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual8-expected8-subsequence-False]" time="0.000" /><testcase classname="test_feature" name="test_matching[actual9-expected9-exact-True]" time="0.000" /><testcase classname="test_feature" name="test_default_policy" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[output]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stdout]" time="0.000" /><testcase classname="test_feature" name="test_stream_selection[stderr]" time="0.000" /><testcase classname="test_feature" name="test_normalization" time="0.000" /><testcase classname="test_feature" name="test_invalid_configuration[kwargs0]" time="0.000"><failure message="RuntimeError: invalid stream or mode">kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+&gt;           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [], stream = 'invalid', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise RuntimeError('invalid stream or mode')
+E           RuntimeError: invalid stream or mode
+
+src/click/testing.py:802: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_configuration[kwargs1]" time="0.000"><failure message="RuntimeError: invalid stream or mode">kwargs = {'mode': 'unordered'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+&gt;           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [], stream = 'output', mode = 'unordered'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise RuntimeError('invalid stream or mode')
+E           RuntimeError: invalid stream or mode
+
+src/click/testing.py:802: RuntimeError</failure></testcase><testcase classname="test_feature" name="test_invalid_expected[line]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[expected2]" time="0.000" /><testcase classname="test_feature" name="test_normalize_expected_empty_lines" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "symbol": "assert_output_lines",
+  "family": "output-assertion",
+  "review": {
+    "overlap_level": "moderate",
+    "finding": "Result already decodes and normalizes captured streams; documentation demonstrates output assertions. Normalization plus ordered-subsequence assertion is a reusable convenience.",
+    "related_api_evidence": [
+      {
+        "id": "testing.Result",
+        "path": "src/click/testing.py",
+        "line": 231,
+        "signature": "self, runner: CliRunner, stdout_bytes: bytes, stderr_bytes: bytes, output_bytes: bytes, return_value: t.Any, exit_code: int, exception: BaseException | None, exc_info: ExceptionInfo | None=None",
+        "docstring": "Holds the captured result of an invoked CLI script.\n\n:param runner: The runner that created the result\n:param stdout_bytes: The standard output as bytes.\n:param stderr_bytes: The standard error as bytes.\n:param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the\n    user would see  it in its terminal.\n:param return_value: The value returned from the invoked command.\n:param exit_code: The exit code as integer.\n:param exception: The exception that happened if one did.\n:param exc_info: Exception information (exception type, exception instance,\n    traceback type).\n\n.. versionchanged:: 8.2\n    ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and\n    ``mix_stderr`` has been removed.\n\n.. versionadded:: 8.0\n    Added ``return_value``.",
+        "sha256": "2ee6face37e5b0b7356382233d630a4645b53c62e54d36b54c6d1a49e7b5b5b3"
+      },
+      {
+        "id": "testing.CliRunner.invoke",
+        "path": "src/click/testing.py",
+        "line": 595,
+        "signature": "self, cli: Command, args: str | cabc.Sequence[str] | None=None, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, catch_exceptions: bool | None=None, color: bool=False, **extra: t.Any",
+        "docstring": "Invokes a command in an isolated environment.  The arguments are\nforwarded directly to the command line script, the `extra` keyword\narguments are passed to the :meth:`~clickpkg.Command.main` function of\nthe command.\n\nThis returns a :class:`Result` object.\n\n:param cli: the command to invoke\n:param args: the arguments to invoke. It may be given as an iterable\n             or a string. When given as string it will be interpreted\n             as a Unix shell command. More details at\n             :func:`shlex.split`.\n:param input: the input data for `sys.stdin`.\n:param env: the environment overrides.\n:param catch_exceptions: Whether to catch any other exceptions than\n                         ``SystemExit``. If :data:`None`, the value\n                         from :class:`CliRunner` is used.\n:param extra: the keyword arguments to pass to :meth:`main`.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n\n.. versionadded:: 8.2\n    The result object has the ``output_bytes`` attribute with\n    the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would\n    see it in its terminal.\n\n.. versionchanged:: 8.2\n    The result object always returns the ``stderr_bytes`` stream.\n\n.. versionchanged:: 8.0\n    The result object has the ``return_value`` attribute with\n    the value returned from the invoked command.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionchanged:: 3.0\n    Added the ``catch_exceptions`` parameter.\n\n.. versionchanged:: 3.0\n    The result object has the ``exc_info`` attribute with the\n    traceback if available.",
+        "sha256": "2ee6face37e5b0b7356382233d630a4645b53c62e54d36b54c6d1a49e7b5b5b3"
+      }
+    ],
+    "documentation_paths": [
+      "docs/testing.md"
+    ],
+    "contract": [
+      "Select result.output, result.stdout or result.stderr. Require stream in those three names and mode in exact/subsequence (ValueError). Consume expected string lines once; a bare string or any non-string entry raises TypeError.",
+      "Split the selected captured text with str.splitlines. Optionally remove ANSI styling from both actual and expected lines; optionally discard only empty lines from both sides. Preserve whitespace otherwise.",
+      "In exact mode require equal ordered line sequences. In subsequence mode every expected line must match a distinct actual line in order, allowing extra actual lines between matches. Duplicate expected lines require distinct occurrences.",
+      "Return None on success; otherwise raise AssertionError with a message identifying the stream and containing reprs of normalized expected and actual line lists. Do not mutate the Result or input expected collection.",
+      "Expose the helper in click.testing only. Support actual CliRunner results, including separate stdout/stderr and mixed output."
+    ]
+  },
+  "comparisons": [
+    {
+      "symbol": "assert_output_lines",
+      "path": "src/click/testing.py",
+      "signature": "result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False",
+      "ast_sha256": "d377f7c544f4245786b414bfd3c7375e5d77e0b45d91d643841e9583231f6387",
+      "public_dependencies": [
+        "AssertionError",
+        "TypeError",
+        "ValueError",
+        "any",
+        "getattr",
+        "getattr(result, stream).splitlines",
+        "isinstance",
+        "len",
+        "list",
+        "unstyle"
+      ],
+      "nearest_apis": [
+        {
+          "id": "_compat.open_stream",
+          "path": "src/click/_compat.py",
+          "line": 374,
+          "signature": "filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', atomic: bool=False",
+          "docstring": "",
+          "sha256": "8db1da2965cf3e5dc66c6c53833cbc613ea1cd2440b9d0eb6aa8360eb46d4913",
+          "scores": {
+            "ast_shape": 0.3583,
+            "parameter_names": 0.1,
+            "docstring_contract": 0.0115,
+            "calls": 0.1071
+          },
+          "review_rank_score": 0.1394
+        },
+        {
+          "id": "core.Command.get_params",
+          "path": "src/click/core.py",
+          "line": 1103,
+          "signature": "self, ctx: Context",
+          "docstring": "",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.4274,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0,
+            "calls": 0.1333
+          },
+          "review_rank_score": 0.1335
+        },
+        {
+          "id": "core.Option.consume_value",
+          "path": "src/click/core.py",
+          "line": 3627,
+          "signature": "self, ctx: Context, opts: cabc.Mapping[str, Parameter]",
+          "docstring": "For :class:`Option`, the value can be collected from an interactive prompt\nif the option is a flag that needs a value (and the :attr:`prompt` property is\nset).\n\nAdditionally, this method handles flag option that are activated without a\nvalue, in which case the :attr:`flag_value` is returned.\n\n:meta private:",
+          "sha256": "fac4d7719a062666ae082f3bd2522e680c74e72deae4c4e6915644d924e2b8d8",
+          "scores": {
+            "ast_shape": 0.381,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0189,
+            "calls": 0.1538
+          },
+          "review_rank_score": 0.1317
+        },
+        {
+          "id": "decorators.version_option",
+          "path": "src/click/decorators.py",
+          "line": 421,
+          "signature": "version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any",
+          "docstring": "Add a ``--version`` option which immediately prints the version\nnumber and exits the program.\n\nIf ``version`` is not provided, Click will try to detect it using\n:func:`importlib.metadata.version` to get the version for the\n``package_name``.\n\nIf ``package_name`` is not provided, Click will try to detect it by\ninspecting the stack frames. If the detected (or given) name does\nnot match an installed distribution, Click resolves it as an import\n(top-level module) name via\n:func:`importlib.metadata.packages_distributions`, so e.g. ``PIL``\nresolves to the ``Pillow`` distribution.\n\n.. note::\n    The parameters and message variables accepted by this option are frozen: no new\n    slots will be added, to keep the common case simple and predictable. Extra\n    values have no single right format: a path can point to the entry point or to\n    the module, and a Python version can be the full string or only ``X.Y``. If you\n    need values it does not expose, such as a file path, the Python version, or git\n    metadata, use :func:`custom_version_option` to render the output yourself.\n\n:param version: The version number to show. If not provided, Click\n    will try to detect it.\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--version\"``.\n:param package_name: The package name to detect the version from. If\n    not provided, Click will try to detect it.\n:param prog_name: The name of the CLI to show in the message. If not\n    provided, it will be detected from the command.\n:param message: The message to show. The values ``%(prog)s``,\n    ``%(package)s``, and ``%(version)s`` are available. Defaults to\n    ``\"%(prog)s, version %(version)s\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.\n:raise RuntimeError: ``version`` could not be detected.\n\n.. versionchanged:: 8.0\n    Add the ``package_name`` parameter, and the ``%(package)s``\n    value for messages.\n\n.. versionchanged:: 8.0\n    Use :mod:`importlib.metadata` instead of ``pkg_resources``. The\n    version is detected based on the package name, not the entry\n    point name. The Python package name must match the installed\n    package name, or be passed with ``package_name=``.\n\n.. versionchanged:: 8.4.2\n    When ``package_name`` does not match an installed distribution,\n    Click now resolves it as an import (top-level module).",
+          "sha256": "b8d08ddd7930a3df66003864bb2826e6dd11f14fe46411618d5e566f81d6efc1",
+          "scores": {
+            "ast_shape": 0.3403,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0782,
+            "calls": 0.0417
+          },
+          "review_rank_score": 0.1169
+        },
+        {
+          "id": "recipe:complex.md:LazyGroup",
+          "path": "docs/complex.md",
+          "line": 247,
+          "signature": "self, *args, lazy_subcommands=None, **kwargs",
+          "docstring": "",
+          "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20",
+          "scores": {
+            "ast_shape": 0.3304,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0,
+            "calls": 0.1579
+          },
+          "review_rank_score": 0.1142
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/advanced.md",
+          "line": 70,
+          "heading": "## Callbacks for Validation",
+          "sha256": "d612344be039fd087598aafe911de85c779b6147c357c710014ccbade323cc51",
+          "lexical_contract_similarity": 0.0789,
+          "excerpt": "## Callbacks for Validation\n\n```{versionchanged} 2.0\n```\n\nIf you want to apply custom validation logic, you can do this in the\nparameter callbacks. These callbacks can both modify values and\nraise errors if the validation does not work. The callback runs after\ntype conversion. It is called for all sources, including prompts.\n\nIn Click 1.0, you can only raise the {exc}`UsageError` but starting with\nClick 2.0, you can also raise the {exc}`BadParameter` error, which has the\nadded advantage that it will automatically format the error message to\nalso contain the parameter name.\n\n```{eval-rst}\n.. click:example::\n\n    def validate_rolls(ctx, param, value):\n        if isinstance(value, tuple):\n            return value\n\n        try:\n            rolls, _, dice = value.partition(\"d\")\n            return int(dice), int(rolls)\n        except ValueError:\n            raise click.BadParameter(\"format must be 'NdM'\")\n\n    @click.command()\n    @click.option(\n        \"--rolls\", type=click.UNPROCESSED, callback=validate_rolls,\n        default=\"1d6\", prompt=True,\n    )\n    def roll(rolls):\n        sides, times = rolls\n        click.echo(f\"Rolling a {sides}-sided dice {times} time(s)\")\n\n.. click:run::\n\n    invoke(roll, args=[\"--rolls=42\"])\n    println()\n    invoke(roll, args=[\"--rolls=2d12\"])\n    println()\n    invoke(roll, input=[\"42\", \"2d12\"])\n```\n\n"
+        },
+        {
+          "path": "docs/testing.md",
+          "line": 245,
+          "heading": "### `capture=\"fd\"`",
+          "sha256": "61c905c17ecacd1661478b018d4b4607bedcecd22a340c7a61cf0f684abd33bb",
+          "lexical_contract_similarity": 0.0778,
+          "excerpt": "### `capture=\"fd\"`\n\nRedirects OS file descriptors `1` and `2` to a temporary file via\n{func}`os.dup2`, inspired by [Pytest's\n`capfd`](https://docs.pytest.org/en/stable/how-to/capture-stdout-stderr.html).\nThis catches output that bypasses `sys.stdout`, including:\n\n- Stale references to the original `sys.stdout` and `sys.stderr`.\n- Logging frameworks that cache the original stream (like `structlog` or the\n  stdlib's `logging` module).\n- C extensions and subprocesses that write directly to `fd 1` or `fd 2`.\n\n```python\nfrom click.testing import CliRunner\nfrom myapp import cli\n\n\ndef test_captures_everything():\n    runner = CliRunner(capture=\"fd\")\n    result = runner.invoke(cli)\n    # result.stdout contains both Python-level and fd-level output\n    assert \"expected output\" in result.stdout\n```\n\nIn this mode `sys.stdout.fileno()` returns the saved (pre-redirection) `fd`, so\n{mod}`faulthandler` and similar consumers keep working. Writes to `fd 1` and\n`fd 2` land in the capture tmpfile, so `os.dup2()` calls inside the CLI no\nlonger leak into the host runner's stdout.\n\n```{note}\n`capture=\"fd\"` is not available on Windows.\n```\n\n```{versionchanged} 8.4.0\nAdded the `capture` parameter. The default `sys` mode no longer exposes the\noriginal `fd` through `fileno()`, reverting the change introduced in `8.3.3`\nthat broke Pytest's `fd`-level capture teardown. Use `capture=\"fd\"` to restore\nthat behavior with proper isolation.\n```\n"
+        },
+        {
+          "path": "docs/exceptions.md",
+          "line": 18,
+          "heading": "## Where are Errors Handled?",
+          "sha256": "c5a5ed2c072aaaa65478be015b42804a7898246ef1a6be7219014b2d1d806f0f",
+          "lexical_contract_similarity": 0.0765,
+          "excerpt": "## Where are Errors Handled?\n\nClick's main error handling is happening in {meth}`Command.main`. In\nthere it handles all subclasses of {exc}`ClickException` as well as the\nstandard {exc}`EOFError` and {exc}`KeyboardInterrupt` exceptions.\n\nThe table below lists every way a command can end, and what Click does\nfor each. The middle column is the default. The last column applies when\n{meth}`Command.main` runs with ``standalone_mode=False``, which the next\nsection describes.\n\n| How the command ends | Standalone mode | ``standalone_mode=False`` |\n| --- | --- | --- |\n| It returns | Exit with code ``0`` | Return the value of {meth}`Command.invoke` |\n| It called {meth}`Context.exit` | Exit with the given code | Return the given code |\n| It raised a {exc}`ClickException` | Call {meth}`ClickException.show`, then exit with {attr}`ClickException.exit_code` | Propagate it |\n| The user pressed {kbd}`Ctrl+C`, which raises a {exc}`KeyboardInterrupt` | Print a blank line, then ``Aborted!`` to standard error, and exit with code ``1`` | Print a blank line, then raise {exc}`Abort` with the original exception as its ``__cause__`` |\n| The user pressed {kbd}`Ctrl+D`, or {kbd}`Ctrl+Z` on Windows, which raises an {exc}`EOFError` | The same as {kbd}`Ctrl+C` | The same as {kbd}`Ctrl+C` |\n| It raised an {exc}`Abort` | Print ``Aborted!`` to standard error, and exit with code ``1`` | Propagate it |\n| The output pipe closed early, which raises an {exc}`OSError` with ``EPIPE`` | Silence the flush errors, and exit with code ``1`` | The same |\n| It raised any other exception | Propagate it | Propagate it |\n\nC"
+        }
+      ]
+    }
+  ],
+  "corpus": {
+    "definitions": 495,
+    "documentation_sections": 280
+  },
+  "method": "Weighted review ranking: 25% AST node-kind multiset, 25% parameter-name Jaccard, 30% contract/docstring token Jaccard, 20% call-name Jaccard. Documentation uses token Jaccard. Curated behavioral findings are separate from numeric rankings.",
+  "limitations": [
+    "Heuristics do not prove semantic novelty or equivalence.",
+    "AST shape ignores data flow; lexical scores can miss synonyms and rank unrelated APIs.",
+    "Documentation recipes are parsed best-effort without execution.",
+    "Pinned repository only; third-party extensions and live upstream are outside this assessment."
+  ]
+}

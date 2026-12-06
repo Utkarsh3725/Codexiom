@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase4-harbor-42/list-formatter"
+    },
+    "trial_name": "list-formatter__3x26wK2",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase4-harbor-42/candidates/candidate-05/harbor/nop/2026-12-06__03-21-17",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "77e093d7-5e7e-40c9-8649-52fc0d5fb046"
+}

@@ -2,6 +2,23 @@
 
 Innodata AI Hackathon 2026, Track 1. A reusable generator for realistic, opt-in Click features and Harbor 0.25.0 task packages. The reference solution and independent test oracle are emitted separately, and candidates only become accepted when actual Docker/Harbor evidence passes the validation gates.
 
+## Phase 4 quality assurance and portable submission
+
+Phase 4 adds evidence-based semantic overlap reports, ten mutation operator classes, behavioral coverage reviews, stricter evidence/path checks and a portable five-task export. The new run accepted 5/5 packages: 10 successful Harbor trials, 94 Oracle feature passes, 12,170 Oracle regression passes and 48/50 detected advanced mutations (two survivors, zero invalid). The factory suite has 85 passing tests.
+
+The historical audit confirms the reported 25 package executions / 50 trials / 474 feature passes / 60,850 regression passes across the five earlier completed runs. Those are cumulative executions: 20 distinct package hashes, 16 patch hashes and 11 API families. Historical mutation executions total 47/47, not 29/29. See [Phase 4 results](docs/PHASE4_RESULTS.md) and [security findings](docs/PHASE4_SECURITY.md).
+
+```bash
+bash scripts/run_factory.sh generate --count 5 --seed 42 --provider rules --grammar multi-module --mutation-mode advanced --mutants 10
+bash scripts/run_factory.sh audit --run-id phase4-harbor-42
+bash scripts/run_factory.sh verify-export submissions/phase4-submission-release
+.venv/bin/python -I submissions/phase4-submission-release/verify.py
+```
+
+To export another completed run, use `export --run-id RUN_ID --name NEW_EXPORT_NAME`. Exactly five distinct validated families are required. Raw evidence is copied unchanged; a separate manifest uses relative paths. The delivered [portable release](submissions/phase4-submission-release/README.md) includes all five packages, genuine calibration/Harbor/mutation/network evidence, SHA-256 checksums, reproduction scripts, limitations and AI disclosure.
+
+Semantic similarity is not proof of novelty: `PrefixGroup` substantially overlaps Click's documented `AliasedGroup` recipe. Both surviving mutants remain in the mutation-score denominator. Checksums are integrity checks, not signed provenance or adversarial execution attestation.
+
 ## Fast start (existing Mac workspace)
 
 Keep Docker Desktop running. From the project root:

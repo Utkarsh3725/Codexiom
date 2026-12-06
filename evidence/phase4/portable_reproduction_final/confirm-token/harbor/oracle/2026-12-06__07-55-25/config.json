@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/oracle",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/private/tmp/codexiom-phase4-final-fx622264/bundle/tasks/confirm-token"
+        }
+    ]
+}

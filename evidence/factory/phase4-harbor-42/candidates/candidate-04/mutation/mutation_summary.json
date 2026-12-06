@@ -1,0 +1,201 @@
+{
+  "mode": "advanced",
+  "attempted": 10,
+  "killed": 9,
+  "survived": 1,
+  "invalid": 0,
+  "potentially_equivalent": 0,
+  "score": 0.9,
+  "records": [
+    {
+      "name": "boundary-PrefixGroup-L3840-5f66a04084",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3840,
+      "description": "Lt -> LtE",
+      "equivalence_hint": null,
+      "feature_failed": 4,
+      "failed_nodeids": [
+        "test_feature.py::test_default_minimum",
+        "test_feature.py::test_minimum_boundary[1]",
+        "test_feature.py::test_minimum_boundary[2]",
+        "test_feature.py::test_minimum_boundary[3]"
+      ]
+    },
+    {
+      "name": "comparison-PrefixGroup-L3838-26903842bc",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "comparison",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3838,
+      "description": "IsNot -> Is",
+      "equivalence_hint": null,
+      "feature_failed": 9,
+      "failed_nodeids": [
+        "test_feature.py::test_ambiguity_and_resilient_parsing",
+        "test_feature.py::test_decorator_options_help_and_completion",
+        "test_feature.py::test_default_minimum",
+        "test_feature.py::test_exact_wins_and_dynamic_registry",
+        "test_feature.py::test_lookup[secret-secret]",
+        "test_feature.py::test_lookup[star-start]",
+        "test_feature.py::test_minimum_boundary[1]",
+        "test_feature.py::test_minimum_boundary[2]",
+        "test_feature.py::test_minimum_boundary[3]"
+      ]
+    },
+    {
+      "name": "boolean-PrefixGroup-L3831-92683cd26a",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boolean",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3831,
+      "description": "Or -> And",
+      "equivalence_hint": null,
+      "feature_failed": 5,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_minimum[-1]",
+        "test_feature.py::test_invalid_minimum[0]",
+        "test_feature.py::test_invalid_minimum[1.5]",
+        "test_feature.py::test_invalid_minimum[2]",
+        "test_feature.py::test_invalid_minimum[True]"
+      ]
+    },
+    {
+      "name": "return-value-PrefixGroup-L3851-a3dc25ba9f",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "return-value",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3851,
+      "description": "replace returned value",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_ambiguity_and_resilient_parsing"
+      ]
+    },
+    {
+      "name": "validation-bypass-PrefixGroup-L3831-6d861e84fb",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "validation-bypass",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3831,
+      "description": "disable raising guard",
+      "equivalence_hint": null,
+      "feature_failed": 5,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_minimum[-1]",
+        "test_feature.py::test_invalid_minimum[0]",
+        "test_feature.py::test_invalid_minimum[1.5]",
+        "test_feature.py::test_invalid_minimum[2]",
+        "test_feature.py::test_invalid_minimum[True]"
+      ]
+    },
+    {
+      "name": "exception-PrefixGroup-L3832-8053a670d3",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "exception",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3832,
+      "description": "ValueError -> RuntimeError",
+      "equivalence_hint": null,
+      "feature_failed": 5,
+      "failed_nodeids": [
+        "test_feature.py::test_invalid_minimum[-1]",
+        "test_feature.py::test_invalid_minimum[0]",
+        "test_feature.py::test_invalid_minimum[1.5]",
+        "test_feature.py::test_invalid_minimum[2]",
+        "test_feature.py::test_invalid_minimum[True]"
+      ]
+    },
+    {
+      "name": "default-value-PrefixGroup-L3830-54615c152f",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "default-value",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3830,
+      "description": "change declared default",
+      "equivalence_hint": null,
+      "feature_failed": 1,
+      "failed_nodeids": [
+        "test_feature.py::test_default_minimum"
+      ]
+    },
+    {
+      "name": "output-order-PrefixGroup-L3843-dbdb1d1d05",
+      "status": "survived",
+      "assessment": "survived",
+      "operator": "output-order",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3843,
+      "description": "reverse iteration order",
+      "equivalence_hint": null,
+      "feature_failed": 0,
+      "failed_nodeids": []
+    },
+    {
+      "name": "negate-condition-PrefixGroup-L3831-296482d6c7",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "negate-condition",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3831,
+      "description": "negate condition",
+      "equivalence_hint": null,
+      "feature_failed": 18,
+      "failed_nodeids": [
+        "test_feature.py::test_ambiguity_and_resilient_parsing",
+        "test_feature.py::test_decorator_options_help_and_completion",
+        "test_feature.py::test_default_minimum",
+        "test_feature.py::test_exact_wins_and_dynamic_registry",
+        "test_feature.py::test_invalid_minimum[-1]",
+        "test_feature.py::test_invalid_minimum[0]",
+        "test_feature.py::test_invalid_minimum[1.5]",
+        "test_feature.py::test_invalid_minimum[2]",
+        "test_feature.py::test_invalid_minimum[True]",
+        "test_feature.py::test_lookup[STAR-None]",
+        "test_feature.py::test_lookup[missing-None]",
+        "test_feature.py::test_lookup[se-None]",
+        "test_feature.py::test_lookup[secret-secret]",
+        "test_feature.py::test_lookup[star-start]",
+        "test_feature.py::test_lookup[stop-stop]",
+        "test_feature.py::test_minimum_boundary[1]",
+        "test_feature.py::test_minimum_boundary[2]",
+        "test_feature.py::test_minimum_boundary[3]"
+      ]
+    },
+    {
+      "name": "boundary-PrefixGroup-L3831-6becb9f414",
+      "status": "killed",
+      "assessment": "killed",
+      "operator": "boundary",
+      "path": "src/click/core.py",
+      "symbol": "PrefixGroup",
+      "line": 3831,
+      "description": "Lt -> LtE",
+      "equivalence_hint": null,
+      "feature_failed": 2,
+      "failed_nodeids": [
+        "test_feature.py::test_exact_wins_and_dynamic_registry",
+        "test_feature.py::test_minimum_boundary[1]"
+      ]
+    }
+  ],
+  "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+}

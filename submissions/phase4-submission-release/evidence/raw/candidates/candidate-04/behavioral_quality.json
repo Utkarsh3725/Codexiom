@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "symbol": "PrefixGroup",
+  "test_source_sha256": "19d08e6b49a7ff993394b18d6435c970c186ef19927c9356e23a67ae9917a694",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": "test_lookup",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_lookup[STAR-None]",
+        "test_feature.py::test_lookup[missing-None]",
+        "test_feature.py::test_lookup[se-None]",
+        "test_feature.py::test_lookup[secret-secret]",
+        "test_feature.py::test_lookup[star-start]",
+        "test_feature.py::test_lookup[stop-stop]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": "test_ambiguity_and_resilient_parsing",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_ambiguity_and_resilient_parsing"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": "test_minimum_boundary",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_minimum_boundary[1]",
+        "test_feature.py::test_minimum_boundary[2]",
+        "test_feature.py::test_minimum_boundary[3]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": "test_invalid_minimum",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_minimum[-1]",
+        "test_feature.py::test_invalid_minimum[0]",
+        "test_feature.py::test_invalid_minimum[1.5]",
+        "test_feature.py::test_invalid_minimum[2]",
+        "test_feature.py::test_invalid_minimum[True]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": "test_default_minimum",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_default_minimum"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": "test_decorator_options_help_and_completion",
+      "status": "executed-regression-manifest",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_decorator_options_help_and_completion"
+      ],
+      "required_regression_count": 2434
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": "test_ambiguity_and_resilient_parsing",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_ambiguity_and_resilient_parsing"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": "test_decorator_options_help_and_completion",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_decorator_options_help_and_completion"
+      ],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_ambiguity_and_resilient_parsing",
+    "test_decorator_options_help_and_completion",
+    "test_default_minimum",
+    "test_exact_wins_and_dynamic_registry",
+    "test_invalid_minimum",
+    "test_lookup",
+    "test_minimum_boundary",
+    "test_public_export"
+  ],
+  "assertions": 22,
+  "private_attribute_accesses": [],
+  "review": "Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

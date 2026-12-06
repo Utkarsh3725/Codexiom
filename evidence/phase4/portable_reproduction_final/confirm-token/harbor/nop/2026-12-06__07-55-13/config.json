@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-12-06__07-55-13",
+    "jobs_dir": "/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/nop",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/private/tmp/codexiom-phase4-final-fx622264/bundle/tasks/confirm-token"
+        }
+    ]
+}

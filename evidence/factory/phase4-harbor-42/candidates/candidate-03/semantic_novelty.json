@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "symbol": "echo_records",
+  "family": "records",
+  "review": {
+    "overlap_level": "moderate",
+    "finding": "Convenience composition of echo and iterable processing; numbering/filtering/count are additional built-in policies.",
+    "related_api_evidence": [
+      {
+        "id": "termui.echo_via_pager",
+        "path": "src/click/termui.py",
+        "line": 367,
+        "signature": "text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None",
+        "docstring": "This function takes a text and shows it via an environment specific\npager on stdout.\n\n.. versionchanged:: 3.0\n   Added the `color` flag.\n\n:param text_or_generator: the text to page, or alternatively, a\n                          generator emitting the text to page.\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection.",
+        "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca"
+      },
+      {
+        "id": "utils.echo",
+        "path": "src/click/utils.py",
+        "line": 240,
+        "signature": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None",
+        "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed.",
+        "sha256": "4720e22c292047ff1a747546b1ba80e96d1d8e8158e2e21ff01cdddb6498db17"
+      }
+    ],
+    "documentation_paths": [
+      "docs/utils.md"
+    ],
+    "contract": [
+      "Consume an iterable of string records once, in order. Each record is one output unit, even if it contains embedded newlines. Non-string records raise TypeError when encountered.",
+      "Prefix each emitted record with prefix, then (when numbered) its decimal index followed by \": \". Append one newline using echo and preserve its file, err and color behavior.",
+      "With skip_empty=True, skip only the empty string; skipped records do not advance numbering. Return the number of emitted records, including when numbering is disabled.",
+      "Validate prefix as str (TypeError) and start as an integer excluding bool (ValueError) before consuming records. Negative and zero starts are valid. Partial output before an invalid record is retained."
+    ]
+  },
+  "comparisons": [
+    {
+      "symbol": "echo_records",
+      "path": "src/click/utils.py",
+      "signature": "records, *, prefix='', numbered=True, start=1, skip_empty=False, file=None, err=False, color=None",
+      "ast_sha256": "c3144a88b4d31042b266509c5a1a49373195201d61303f497fde26df2ce810e1",
+      "public_dependencies": [
+        "TypeError",
+        "ValueError",
+        "echo",
+        "isinstance",
+        "str"
+      ],
+      "nearest_apis": [
+        {
+          "id": "termui.secho",
+          "path": "src/click/termui.py",
+          "line": 780,
+          "signature": "message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any",
+          "docstring": "This function combines :func:`echo` and :func:`style` into one\ncall.  As such the following two calls are the same::\n\n    click.secho('Hello World!', fg='green')\n    click.echo(click.style('Hello World!', fg='green'))\n\nAll keyword arguments are forwarded to the underlying functions\ndepending on which one they go with.\n\nNon-string types will be converted to :class:`str`. However,\n:class:`bytes` are passed directly to :meth:`echo` without applying\nstyle. If you want to style bytes that represent text, call\n:meth:`bytes.decode` first.\n\n.. versionchanged:: 8.0\n    A non-string ``message`` is converted to a string. Bytes are\n    passed through without style applied.\n\n.. versionadded:: 2.0",
+          "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca",
+          "scores": {
+            "ast_shape": 0.3175,
+            "parameter_names": 0.3,
+            "docstring_contract": 0.036,
+            "calls": 0.3333
+          },
+          "review_rank_score": 0.2318
+        },
+        {
+          "id": "utils.echo",
+          "path": "src/click/utils.py",
+          "line": 240,
+          "signature": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None",
+          "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed.",
+          "sha256": "4720e22c292047ff1a747546b1ba80e96d1d8e8158e2e21ff01cdddb6498db17",
+          "scores": {
+            "ast_shape": 0.3,
+            "parameter_names": 0.3,
+            "docstring_contract": 0.0519,
+            "calls": 0.1333
+          },
+          "review_rank_score": 0.1922
+        },
+        {
+          "id": "termui.pause",
+          "path": "src/click/termui.py",
+          "line": 993,
+          "signature": "info: str | None=None, err: bool=False",
+          "docstring": "This command stops execution and waits for the user to press any\nkey to continue.  This is similar to the Windows batch \"pause\"\ncommand.  If the program is not run through a terminal, this command\nwill instead do nothing.\n\n.. versionadded:: 2.0\n\n.. versionadded:: 4.0\n   Added the `err` parameter.\n\n:param info: The message to print before pausing. Defaults to\n    ``\"Press any key to continue...\"``.\n:param err: if set to message goes to ``stderr`` instead of\n            ``stdout``, the same as with echo.",
+          "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca",
+          "scores": {
+            "ast_shape": 0.4355,
+            "parameter_names": 0.1111,
+            "docstring_contract": 0.03,
+            "calls": 0.125
+          },
+          "review_rank_score": 0.1706
+        },
+        {
+          "id": "termui.confirm",
+          "path": "src/click/termui.py",
+          "line": 289,
+          "signature": "text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False",
+          "docstring": "Prompts for confirmation (yes/no question).\n\nIf the user aborts the input by sending a interrupt signal this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the question to ask.\n:param default: The default value to use when no input is given. If\n    ``None``, repeat until input is given.\n:param abort: if this is set to `True` a negative answer aborts the\n              exception by raising :exc:`Abort`.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionchanged:: 8.0\n    Repeat until input is given if ``default`` is ``None``.\n\n.. versionadded:: 4.0\n    Added the ``err`` parameter.",
+          "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca",
+          "scores": {
+            "ast_shape": 0.4133,
+            "parameter_names": 0.0769,
+            "docstring_contract": 0.0536,
+            "calls": 0.0909
+          },
+          "review_rank_score": 0.1568
+        },
+        {
+          "id": "types.Choice.normalize_choice",
+          "path": "src/click/types.py",
+          "line": 406,
+          "signature": "self, choice: object, ctx: Context | None",
+          "docstring": "Normalize a choice value, used to map a passed string to a choice.\nEach choice must have a unique normalized value.\n\nBy default uses :meth:`Context.token_normalize_func` and if not case\nsensitive, convert it to a casefolded value.\n\n.. versionadded:: 8.2.0",
+          "sha256": "30a39185da37bbd98ef47153f7bfd310b04eac44bd9b9b2fe15998406337757e",
+          "scores": {
+            "ast_shape": 0.2857,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0349,
+            "calls": 0.2857
+          },
+          "review_rank_score": 0.139
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/faqs.md",
+          "line": 215,
+          "heading": "### Custom completions show the full value",
+          "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+          "lexical_contract_similarity": 0.0797,
+          "excerpt": "### Custom completions show the full value\n\n`Path` and `File` parameters complete differently from a parameter with a custom completer. Take a command with one of each:\n\n```python\ndef complete_dirs(ctx, param, incomplete):\n    return [\n        CompletionItem(incomplete + name)\n        for name in (\"Documents\", \"Downloads\", \"Pictures\")\n    ]\n\n\n@click.command()\n@click.option(\"--src\", type=click.Path())\n@click.option(\"--dest\", shell_complete=complete_dirs)\ndef copy(src, dest):\n    click.echo(f\"Copy from {src} to {dest}\")\n```\n\nCompleting `--src` shows only the last component of each candidate, and omits the leading path:\n\n```console\n$ copy --src /home/user/<TAB><TAB>\nDocuments  Downloads  Pictures\n```\n\nCompleting `--dest` shows each value in full, exactly as the completer returned it:\n\n```console\n$ copy --dest /home/user/<TAB><TAB>\n/home/user/Documents  /home/user/Downloads  /home/user/Pictures\n```\n\nThis is not a bug in Click. The two parameters are completed by different sides.\n\n`Path.shell_complete` and `File.shell_complete` never enumerate the directory: each returns a single item that is the incomplete value itself, tagged `file` (or `dir` for a `Path` restricted to directories). Then the shell takes over to propose completions, and each shell does so in its own way.\n\nA custom completer sends no such marker. Its `CompletionItem` carries the value, a `type` marker, and an optional `help` string. The value a completer returns is both what the shell displays and what it inserts into the command line.\n\n"
+        },
+        {
+          "path": "docs/prompts.md",
+          "line": 71,
+          "heading": "## Input Prompts",
+          "sha256": "409509e5aba1fb846c24ba716e89fe44ec4e064be5adadbe9d254f227a1a0bf8",
+          "lexical_contract_similarity": 0.0737,
+          "excerpt": "## Input Prompts\n\nTo manually ask for user input, you can use the {func}`prompt` function. By default, it accepts any Unicode string, but\nyou can ask for any other type. For instance, you can ask for a valid integer:\n\n```python\nvalue = click.prompt('Please enter a valid integer', type=int)\n```\n\nAdditionally, the type will be determined automatically if a default value is provided. For instance, the following will\nonly accept floats:\n\n```python\nvalue = click.prompt('Please enter a number', default=42.0)\n```\n\n"
+        },
+        {
+          "path": "docs/parameter-types.md",
+          "line": 158,
+          "heading": "## How Click Infers a Type",
+          "sha256": "877103da442254e54c85d63dd5a284c5b6c46e76978ec981d147627d4fcac0af",
+          "lexical_contract_similarity": 0.0685,
+          "excerpt": "## How Click Infers a Type\n\nWhen `type` is not given, Click infers it from `default`. Only the defaults listed below\nare recognized. Every other default gives {data}`STRING`.\n\n| `default`                                        | Inferred type                                   |\n| ------------------------------------------------ | ----------------------------------------------- |\n| not given, or `None`                             | {data}`STRING`                                  |\n| `\"git\"`                                          | {data}`STRING`                                  |\n| `5`                                              | {data}`INT`                                     |\n| `1.5`                                            | {data}`FLOAT`                                   |\n| `True`                                           | {data}`BOOL`                                    |\n| `[]` or `()`                                     | {data}`STRING`                                  |\n| `[1, 2]` or `(1, 2)`                             | {data}`INT`                                     |\n| `[1.5, 2.5]`                                     | {data}`FLOAT`                                   |\n| `[1, \"git\"]`                                     | {data}`INT`                                     |\n| `[(1, \"git\")]`                                   | {class}`Tuple` of ({data}`INT`, {data}`STRING`) |\n| `{1, 2}` or `frozenset({1, 2})`                  | {data}`STRING`                                  |\n| `{\"a\": 1}`                                       | {data}`STRING`                  "
+        }
+      ]
+    }
+  ],
+  "corpus": {
+    "definitions": 495,
+    "documentation_sections": 280
+  },
+  "method": "Weighted review ranking: 25% AST node-kind multiset, 25% parameter-name Jaccard, 30% contract/docstring token Jaccard, 20% call-name Jaccard. Documentation uses token Jaccard. Curated behavioral findings are separate from numeric rankings.",
+  "limitations": [
+    "Heuristics do not prove semantic novelty or equivalence.",
+    "AST shape ignores data flow; lexical scores can miss synonyms and rank unrelated APIs.",
+    "Documentation recipes are parsed best-effort without execution.",
+    "Pinned repository only; third-party extensions and live upstream are outside this assessment."
+  ]
+}

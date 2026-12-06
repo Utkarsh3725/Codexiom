@@ -1,0 +1,42 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,4 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++from .core import PrefixGroup as PrefixGroup
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3823,3 +3823,30 @@
+         return _MultiCommand
+ 
+     raise AttributeError(name)
++
++class PrefixGroup(Group):
++    """Resolve unique visible command prefixes without changing ordinary groups."""
++
++    def __init__(self, *args, min_prefix=2, **kwargs):
++        if not isinstance(min_prefix, int) or isinstance(min_prefix, bool) or min_prefix < 1:
++            raise ValueError('min_prefix must be a positive integer')
++        self.min_prefix = min_prefix
++        super().__init__(*args, **kwargs)
++
++    def get_command(self, ctx, cmd_name):
++        exact = super().get_command(ctx, cmd_name)
++        if exact is None:
++            return exact
++        if len(cmd_name) < self.min_prefix:
++            return None
++        matches = []
++        for name in self.list_commands(ctx):
++            command = super().get_command(ctx, name)
++            if command is not None and (not command.hidden) and name.startswith(cmd_name):
++                matches.append((name, command))
++        if len(matches) == 1:
++            return matches[0][1]
++        if len(matches) > 1 and (not ctx.resilient_parsing):
++            raise UsageError('Ambiguous command: ' + ', '.join(sorted((name for name, _ in matches))), ctx)
++        return None
++

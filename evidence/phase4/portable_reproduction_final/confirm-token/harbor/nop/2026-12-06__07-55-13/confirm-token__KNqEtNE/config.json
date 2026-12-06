@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/private/tmp/codexiom-phase4-final-fx622264/bundle/tasks/confirm-token"
+    },
+    "trial_name": "confirm-token__KNqEtNE",
+    "trials_dir": "/private/tmp/codexiom-phase4-final-fx622264/reproduction/confirm-token/harbor/nop/2026-12-06__07-55-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d9b06144-234b-4ad8-9bfb-e523a464a26c"
+}

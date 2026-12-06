@@ -1,0 +1,20 @@
+.......F...........                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_default_minimum _____________________________
+
+    def test_default_minimum():
+        root = api()("tool")
+        command = click.Command("launch")
+        root.add_command(command)
+        assert root.get_command(click.Context(root), "l") is None
+>       assert root.get_command(click.Context(root), "launch"[:2]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffffa85cfb60>, 'la')
+E        +    where get_command = <PrefixGroup tool>.get_command
+E        +    and   <click.core.Context object at 0xffffa85cfb60> = <class 'click.core.Context'>(<PrefixGroup tool>)
+E        +      where <class 'click.core.Context'> = click.Context
+
+/tests/test_feature.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_default_minimum - AssertionError: asser...
+1 failed, 18 passed in 0.05s

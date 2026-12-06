@@ -1,0 +1,80 @@
+.............FFFF......                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_before_prompt[-kwargs0] _____________________
+
+token = '', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+        result = CliRunner().invoke(cmd, input="anything\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: RuntimeError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:74: AssertionError
+___________________ test_invalid_before_prompt[None-kwargs1] ___________________
+
+token = None, kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+        result = CliRunner().invoke(cmd, input="anything\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: RuntimeError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:74: AssertionError
+___________________ test_invalid_before_prompt[a\nb-kwargs2] ___________________
+
+token = 'a\nb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+        result = CliRunner().invoke(cmd, input="anything\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: RuntimeError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:74: AssertionError
+___________________ test_invalid_before_prompt[a\rb-kwargs3] ___________________
+
+token = 'a\rb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+        result = CliRunner().invoke(cmd, input="anything\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: RuntimeError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result RuntimeError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[-kwargs0] - Asser...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[None-kwargs1] - A...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\nb-kwargs2] - A...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\rb-kwargs3] - A...
+4 failed, 19 passed in 0.05s

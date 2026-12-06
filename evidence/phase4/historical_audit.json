@@ -1,0 +1,86 @@
+{
+  "scope": "Selected complete runs only; excludes fixture, drafts and incomplete runs.",
+  "runs": [
+    {
+      "run_id": "20261205T203905467864Z",
+      "accepted": 5,
+      "harbor_trials": 10,
+      "oracle_feature_passes": 100,
+      "oracle_regression_passes": 12170,
+      "mutation_executions": {
+        "killed": 9
+      }
+    },
+    {
+      "run_id": "20261205T205115256448Z",
+      "accepted": 5,
+      "harbor_trials": 10,
+      "oracle_feature_passes": 102,
+      "oracle_regression_passes": 12170,
+      "mutation_executions": {
+        "killed": 9
+      }
+    },
+    {
+      "run_id": "20261205T205454244214Z",
+      "accepted": 5,
+      "harbor_trials": 10,
+      "oracle_feature_passes": 100,
+      "oracle_regression_passes": 12170,
+      "mutation_executions": {
+        "killed": 9
+      }
+    },
+    {
+      "run_id": "phase3-harbor-42-b",
+      "accepted": 5,
+      "harbor_trials": 10,
+      "oracle_feature_passes": 86,
+      "oracle_regression_passes": 12170,
+      "mutation_executions": {
+        "killed": 10
+      }
+    },
+    {
+      "run_id": "phase3-harbor-0",
+      "accepted": 5,
+      "harbor_trials": 10,
+      "oracle_feature_passes": 86,
+      "oracle_regression_passes": 12170,
+      "mutation_executions": {
+        "killed": 10
+      }
+    }
+  ],
+  "executions": {
+    "accepted": 25,
+    "harbor_trials": 50,
+    "oracle_feature_passes": 474,
+    "oracle_regression_passes": 60850
+  },
+  "mutation_executions": {
+    "killed": 47
+  },
+  "distinct": {
+    "package_hashes": 20,
+    "reference_patch_hashes": 16,
+    "api_symbols": [
+      "DelimitedText",
+      "FloatFinite",
+      "IntExcluded",
+      "IntMultiple",
+      "ListFormatter",
+      "PrefixGroup",
+      "TextCanonical",
+      "TextLength",
+      "assert_output_lines",
+      "confirm_token",
+      "echo_records"
+    ],
+    "test_source_hashes": 20,
+    "test_source_and_nodeid_pairs": 374,
+    "regression_nodeids": 2434,
+    "mutant_patch_hashes": 31
+  },
+  "identity_limitations": "Hashes measure byte identity, not semantic uniqueness. A test identity is its test-source SHA-256 plus actual node ID; bare IDs collide across packages."
+}

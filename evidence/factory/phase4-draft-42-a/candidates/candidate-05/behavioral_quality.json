@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "symbol": "ListFormatter",
+  "test_source_sha256": "999e3e06a89e1485ffe84fb3f2232c15be2b55d9434f403768f424dd61584328",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": "test_wrapping_and_empty",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": "test_invalid_options",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": "test_width_validation_and_number_growth",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": "test_string_requirement_and_negative_start",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": "test_default_policy_and_append",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": null,
+      "status": "requires-regression-validation",
+      "actual_feature_nodeids": [],
+      "required_regression_count": 0
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": "test_invalid_options",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": "test_custom_context_integration",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_ansi_marker_width",
+    "test_custom_context_integration",
+    "test_default_policy_and_append",
+    "test_invalid_options",
+    "test_public_export",
+    "test_string_requirement_and_negative_start",
+    "test_width_validation_and_number_growth",
+    "test_wrapping_and_empty"
+  ],
+  "assertions": 13,
+  "private_attribute_accesses": [],
+  "review": "Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

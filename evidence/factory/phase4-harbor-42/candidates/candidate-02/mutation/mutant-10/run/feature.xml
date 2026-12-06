@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="20" skipped="0" tests="21" time="0.134" timestamp="2026-12-05T21:49:11.046314+00:00" hostname="7e0b6b17226e"><testcase classname="test_feature" name="test_matching[actual0-expected0-exact-True]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = [], expected = [], mode = 'exact', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5bbef20&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual1-expected1-exact-False]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['a', 'x', 'b'], expected = ['a', 'b'], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+            with pytest.raises(AssertionError) as exc:
+&gt;               fn(result, iter(expected), mode=mode)
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5bbe290&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual2-expected2-subsequence-True]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['a', 'a'], expected = ['a', 'a'], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5bbf340&gt;
+stream = 'output', mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual3-expected3-subsequence-True]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['x'], expected = [], mode = 'subsequence', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5bca710&gt;
+stream = 'output', mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual4-expected4-exact-False]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = [' a '], expected = ['a'], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+            with pytest.raises(AssertionError) as exc:
+&gt;               fn(result, iter(expected), mode=mode)
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5ba7610&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual5-expected5-exact-False]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['x'], expected = [], mode = 'exact', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+            with pytest.raises(AssertionError) as exc:
+&gt;               fn(result, iter(expected), mode=mode)
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5ba7760&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual6-expected6-subsequence-False]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['b', 'a'], expected = ['a', 'b'], mode = 'subsequence'
+success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+            with pytest.raises(AssertionError) as exc:
+&gt;               fn(result, iter(expected), mode=mode)
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5a46e60&gt;
+stream = 'output', mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual7-expected7-subsequence-True]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['a', 'x', 'b'], expected = ['a', 'b'], mode = 'subsequence'
+success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5a44940&gt;
+stream = 'output', mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual8-expected8-subsequence-False]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['a'], expected = ['a', 'a'], mode = 'subsequence', success = False
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+            assert fn(result, iter(expected), mode=mode) is None
+        else:
+            with pytest.raises(AssertionError) as exc:
+&gt;               fn(result, iter(expected), mode=mode)
+
+/tests/test_feature.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5ba73d0&gt;
+stream = 'output', mode = 'subsequence', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_matching[actual9-expected9-exact-True]" time="0.000"><failure message="ValueError: invalid stream or mode">actual = ['a', 'b'], expected = ['a', 'b'], mode = 'exact', success = True
+
+    @pytest.mark.parametrize("actual,expected,mode,success", [([], [], 'exact', True), (['a', 'x', 'b'], ['a', 'b'], 'exact', False), (['a', 'a'], ['a', 'a'], 'subsequence', True), (['x'], [], 'subsequence', True), ([' a '], ['a'], 'exact', False), (['x'], [], 'exact', False), (['b', 'a'], ['a', 'b'], 'subsequence', False), (['a', 'x', 'b'], ['a', 'b'], 'subsequence', True), (['a'], ['a', 'a'], 'subsequence', False), (['a', 'b'], ['a', 'b'], 'exact', True)])
+    def test_matching(actual, expected, mode, success):
+        fn = api()
+        result = result_for(actual)
+        before = (result.output_bytes, list(expected))
+        if success:
+&gt;           assert fn(result, iter(expected), mode=mode) is None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5bcabc0&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_default_policy" time="0.000"><failure message="ValueError: invalid stream or mode">def test_default_policy():
+        fn = api()
+        result = result_for(["a", "extra", "b"])
+        with pytest.raises(AssertionError):
+&gt;           fn(result, ["a", "b"])
+
+/tests/test_feature.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['a', 'b'], stream = 'output', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_stream_selection[output]" time="0.000"><failure message="ValueError: invalid stream or mode">stream = 'output'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+        fn = api()
+        @click.command()
+        def cmd():
+            click.echo("out")
+            click.echo("err", err=True)
+        result = CliRunner().invoke(cmd)
+        expected = {"output": ["out", "err"], "stdout": ["out"], "stderr": ["err"]}[stream]
+&gt;       assert fn(result, expected, stream=stream, mode="exact") is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['out', 'err'], stream = 'output'
+mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_stream_selection[stdout]" time="0.000"><failure message="ValueError: invalid stream or mode">stream = 'stdout'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+        fn = api()
+        @click.command()
+        def cmd():
+            click.echo("out")
+            click.echo("err", err=True)
+        result = CliRunner().invoke(cmd)
+        expected = {"output": ["out", "err"], "stdout": ["out"], "stderr": ["err"]}[stream]
+&gt;       assert fn(result, expected, stream=stream, mode="exact") is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['out'], stream = 'stdout', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_stream_selection[stderr]" time="0.000"><failure message="ValueError: invalid stream or mode">stream = 'stderr'
+
+    @pytest.mark.parametrize("stream", ["output", "stdout", "stderr"])
+    def test_stream_selection(stream):
+        fn = api()
+        @click.command()
+        def cmd():
+            click.echo("out")
+            click.echo("err", err=True)
+        result = CliRunner().invoke(cmd)
+        expected = {"output": ["out", "err"], "stdout": ["out"], "stderr": ["err"]}[stream]
+&gt;       assert fn(result, expected, stream=stream, mode="exact") is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['err'], stream = 'stderr', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_normalization" time="0.000"><failure message="ValueError: invalid stream or mode">def test_normalization():
+        fn = api()
+        result = result_for(["\x1b[31ma\x1b[0m", "", " b "])
+&gt;       assert fn(result, ["a", " b "], skip_empty=True, mode="exact") is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['a', ' b '], stream = 'output'
+mode = 'exact', strip_ansi = True, skip_empty = True
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_invalid_configuration[kwargs0]" time="0.000"><failure message="AttributeError: 'Result' object has no attribute 'invalid'">kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+&gt;           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [], stream = 'invalid', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+            raise ValueError('invalid stream or mode')
+        if isinstance(expected, str):
+            raise TypeError('expected must be an iterable of lines')
+        expected = list(expected)
+        if any((not isinstance(line, str) for line in expected)):
+            raise TypeError('expected lines must be strings')
+&gt;       actual = getattr(result, stream).splitlines()
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'invalid'
+
+src/click/testing.py:808: AttributeError</failure></testcase><testcase classname="test_feature" name="test_invalid_configuration[kwargs1]" time="0.000" /><testcase classname="test_feature" name="test_invalid_expected[line]" time="0.000"><failure message="ValueError: invalid stream or mode">expected = 'line'
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+        fn = api()
+        with pytest.raises(TypeError):
+&gt;           fn(result_for([]), expected)
+
+/tests/test_feature.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = 'line', stream = 'output', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_invalid_expected[expected1]" time="0.000"><failure message="ValueError: invalid stream or mode">expected = [1]
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+        fn = api()
+        with pytest.raises(TypeError):
+&gt;           fn(result_for([]), expected)
+
+/tests/test_feature.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = [1], stream = 'output', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_invalid_expected[expected2]" time="0.000"><failure message="ValueError: invalid stream or mode">expected = ['x', None]
+
+    @pytest.mark.parametrize("expected", ["line", [1], ["x", None]])
+    def test_invalid_expected(expected):
+        fn = api()
+        with pytest.raises(TypeError):
+&gt;           fn(result_for([]), expected)
+
+/tests/test_feature.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = ['x', None], stream = 'output'
+mode = 'exact', strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase><testcase classname="test_feature" name="test_normalize_expected_empty_lines" time="0.000"><failure message="ValueError: invalid stream or mode">def test_normalize_expected_empty_lines():
+        fn = api()
+        result = result_for(["a", " "])
+        expected = ["", "a", "", " ", ""]
+&gt;       assert fn(result, iter(expected), mode="exact", skip_empty=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = &lt;Result okay&gt;, expected = &lt;list_iterator object at 0xffffb5a48430&gt;
+stream = 'output', mode = 'exact', strip_ansi = True, skip_empty = True
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+&gt;           raise ValueError('invalid stream or mode')
+E           ValueError: invalid stream or mode
+
+src/click/testing.py:802: ValueError</failure></testcase></testsuite></testsuites>

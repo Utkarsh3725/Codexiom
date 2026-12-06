@@ -1,0 +1,376 @@
+.FFFFFFFFFFFF..FF.....F                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_confirmation[GO-GO\n-kwargs0-True-1] ___________________
+
+token = 'GO', input = 'GO\n', kwargs = {}, want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+________________ test_confirmation[GO-no\nGO\n-kwargs1-True-2] _________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+________________ test_confirmation[GO-no\nGO\n-kwargs2-False-1] ________________
+
+token = 'GO', input = 'no\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+_________________ test_confirmation[GO-\nGO\n-kwargs3-True-2] __________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 2}, want = True
+prompts = 2
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+_________________ test_confirmation[GO-\nGO\n-kwargs4-False-1] _________________
+
+token = 'GO', input = '\nGO\n', kwargs = {'attempts': 1}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+_________________ test_confirmation[GO- GO \n-kwargs5-False-1] _________________
+
+token = 'GO', input = ' GO \n', kwargs = {'strip': False}, want = False
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+_________________ test_confirmation[ GO -GO\n-kwargs6-True-1] __________________
+
+token = ' GO ', input = 'GO\n', kwargs = {'strip': True}, want = True
+prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1] _____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': False}
+want = True, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+____________ test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1] ____________
+
+token = 'STRASSE', input = 'Straße\n', kwargs = {'case_sensitive': True}
+want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+__________________ test_confirmation[GO-go\n-kwargs9-False-1] __________________
+
+token = 'GO', input = 'go\n', kwargs = {}, want = False, prompts = 1
+
+    @pytest.mark.parametrize("token,input,kwargs,want,prompts", [
+        ("GO", "GO\n", {}, True, 1),
+        ("GO", "no\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "no\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", "\nGO\n", {"attempts": 2}, True, 2),
+        ("GO", "\nGO\n", {"attempts": 1}, False, 1),
+        ("GO", " GO \n", {"strip": False}, False, 1),
+        (" GO ", "GO\n", {"strip": True}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": False}, True, 1),
+        ("STRASSE", "Straße\n", {"case_sensitive": True}, False, 1),
+        ("GO", "go\n", {}, False, 1),
+    ])
+    def test_confirmation(token, input, kwargs, want, prompts):
+        result, received = run(token, input, **kwargs)
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:41: AssertionError
+_________________ test_stop_consuming_after_success_and_stderr _________________
+
+    def test_stop_consuming_after_success_and_stderr():
+        fn = api()
+        @click.command()
+        def cmd():
+            assert fn("Confirm", "GO", attempts=3, err=True) is True
+            click.echo(click.prompt("Next"))
+        result = CliRunner().invoke(cmd, input="GO\nremaining\n")
+>       assert result.exit_code == 0, result.exception
+E       AssertionError: ValueError('token must be nonempty single-line text')
+E       assert 1 == 0
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:53: AssertionError
+_______________________________ test_eof_aborts ________________________________
+
+    def test_eof_aborts():
+        result, received = run("GO", "", attempts=2)
+        assert result.exit_code == 1
+        assert received == []
+>       assert "Aborted" in result.output
+E       AssertionError: assert 'Aborted' in ''
+E        +  where '' = <Result ValueError('token must be nonempty single-line text')>.output
+
+/tests/test_feature.py:63: AssertionError
+___________________ test_invalid_before_prompt[a\nb-kwargs2] ___________________
+
+token = 'a\nb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+>       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed
+___________________ test_invalid_before_prompt[a\rb-kwargs3] ___________________
+
+token = 'a\rb', kwargs = {}
+
+    @pytest.mark.parametrize("token,kwargs", [("", {}), (None, {}), ("a\nb", {}), ("a\rb", {}), (" ", {"strip": True}), ("x", {"attempts": 0}), ("x", {"attempts": -1}), ("x", {"attempts": True}), ("x", {"attempts": 1.5})])
+    def test_invalid_before_prompt(token, kwargs):
+        fn = api()
+        @click.command()
+        def cmd():
+            with pytest.raises(ValueError):
+                fn("Confirm", token, **kwargs)
+>       result = CliRunner().invoke(cmd, input="anything\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @click.command()
+    def cmd():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+/tests/test_feature.py:71: Failed
+__________________ test_exhaustion_and_combined_normalization __________________
+
+    def test_exhaustion_and_combined_normalization():
+        result, received = run(" GO ", "bad\nwrong\nGO\n", attempts=2, strip=True)
+>       assert result.exit_code == 0 and received == [False]
+E       AssertionError: assert (1 == 0)
+E        +  where 1 = <Result ValueError('token must be nonempty single-line text')>.exit_code
+
+/tests/test_feature.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_confirmation[GO-GO\n-kwargs0-True-1] - ...
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs1-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[GO-no\nGO\n-kwargs2-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs3-True-2]
+FAILED ../tests/test_feature.py::test_confirmation[GO-\nGO\n-kwargs4-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO- GO \n-kwargs5-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[ GO -GO\n-kwargs6-True-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs7-True-1]
+FAILED ../tests/test_feature.py::test_confirmation[STRASSE-Stra\xdfe\n-kwargs8-False-1]
+FAILED ../tests/test_feature.py::test_confirmation[GO-go\n-kwargs9-False-1]
+FAILED ../tests/test_feature.py::test_stop_consuming_after_success_and_stderr
+FAILED ../tests/test_feature.py::test_eof_aborts - AssertionError: assert 'Ab...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\nb-kwargs2] - F...
+FAILED ../tests/test_feature.py::test_invalid_before_prompt[a\rb-kwargs3] - F...
+FAILED ../tests/test_feature.py::test_exhaustion_and_combined_normalization
+15 failed, 8 passed in 0.10s

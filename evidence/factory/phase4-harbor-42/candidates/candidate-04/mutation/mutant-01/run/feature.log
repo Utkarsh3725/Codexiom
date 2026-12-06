@@ -1,0 +1,74 @@
+.......F........FFF                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_default_minimum _____________________________
+
+    def test_default_minimum():
+        root = api()("tool")
+        command = click.Command("launch")
+        root.add_command(command)
+        assert root.get_command(click.Context(root), "l") is None
+>       assert root.get_command(click.Context(root), "launch"[:2]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffff9ae9fd40>, 'la')
+E        +    where get_command = <PrefixGroup tool>.get_command
+E        +    and   <click.core.Context object at 0xffff9ae9fd40> = <class 'click.core.Context'>(<PrefixGroup tool>)
+E        +      where <class 'click.core.Context'> = click.Context
+
+/tests/test_feature.py:38: AssertionError
+___________________________ test_minimum_boundary[1] ___________________________
+
+minimum = 1
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffff9ae87980>, 'l')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+___________________________ test_minimum_boundary[2] ___________________________
+
+minimum = 2
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffff9ad24da0>, 'la')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+___________________________ test_minimum_boundary[3] ___________________________
+
+minimum = 3
+
+    @pytest.mark.parametrize("minimum", [1, 2, 3])
+    def test_minimum_boundary(minimum):
+        root = api()("tool", min_prefix=minimum)
+        command = click.Command("launch")
+        root.add_command(command)
+        ctx = click.Context(root)
+        assert root.get_command(ctx, "launch"[:minimum-1]) is None
+>       assert root.get_command(ctx, "launch"[:minimum]) is command
+E       AssertionError: assert None is <Command launch>
+E        +  where None = get_command(<click.core.Context object at 0xffff9ad257c0>, 'lau')
+E        +    where get_command = <PrefixGroup tool>.get_command
+
+/tests/test_feature.py:103: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_default_minimum - AssertionError: asser...
+FAILED ../tests/test_feature.py::test_minimum_boundary[1] - AssertionError: a...
+FAILED ../tests/test_feature.py::test_minimum_boundary[2] - AssertionError: a...
+FAILED ../tests/test_feature.py::test_minimum_boundary[3] - AssertionError: a...
+4 failed, 15 passed in 0.06s

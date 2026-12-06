@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/utkarsharya/Desktop/Codexiom/generated_tasks/phase4-harbor-42/echo-records"
+    },
+    "trial_name": "echo-records__sUvgE88",
+    "trials_dir": "/Users/utkarsharya/Desktop/Codexiom/evidence/factory/phase4-harbor-42/candidates/candidate-03/harbor/oracle/2026-12-06__03-19-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "db0c22ce-4554-4fb2-a336-8239bcf1ed08"
+}

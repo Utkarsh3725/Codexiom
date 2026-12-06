@@ -1,0 +1,1918 @@
+{
+  "run_id": "phase4-harbor-42",
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_archive_sha256": "5759183edc76aef412ff0ac6c71c7ae5491df523d96fff7e190d1c8c0dceb34e",
+  "provider": "rules",
+  "model": null,
+  "seed": 42,
+  "schema": 1,
+  "kind": "normalized-portable-copy",
+  "requested": 5,
+  "complete": true,
+  "accepted": [
+    {
+      "symbol": "confirm_token",
+      "symbols": [
+        "confirm_token"
+      ],
+      "title": "Add confirm_token",
+      "families": [
+        "token-confirm"
+      ],
+      "specification": {
+        "family": "token-confirm",
+        "policy": {
+          "case_sensitive": true
+        },
+        "interface": "confirm_token(text, token, *, attempts=1, case_sensitive=True, strip=False, err=False) -> bool",
+        "requirements": [
+          "Prompt for a specified confirmation token up to attempts times and return True on the first match, False on exhaustion. Every entered line, including empty input, consumes an attempt; do not consume input after success.",
+          "Apply optional strip to both the entered value and token, then Unicode casefold to both when case_sensitive=False. Otherwise require exact equality.",
+          "Require token to be a nonempty string without CR or LF, remaining nonempty after optional stripping (ValueError), and attempts to be a positive integer excluding bool (ValueError). Validate before prompting.",
+          "Use Click prompt behavior with text and suffix \": \", without showing a default or choices. Route prompts to stderr when err=True. EOF and keyboard interrupts retain Click Abort behavior; mismatches need no extra diagnostic."
+        ],
+        "overlap_review": "confirm accepts yes/no and prompt(confirmation_prompt=True) repeats user input. Neither verifies a predetermined token with a finite attempt budget. This is typed-phrase confirmation, not authentication.",
+        "capabilities": [
+          {
+            "symbol": "prompt",
+            "methods": []
+          },
+          {
+            "symbol": "confirm",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 42,
+      "modules": [
+        "src/click/termui.py"
+      ],
+      "category": "interactive-input",
+      "complexity": 3,
+      "status": "accepted",
+      "path": "tasks/confirm-token",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "confirm_token"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "4eea213df8b563fab8f5b2353dc2ee7b33c37851bb54166251266fcee64e601b",
+        "duration_sec": 24.69,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 23,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-01/harbor/nop/2026-12-06__03-17-18/result.json",
+          "verifier": "evidence/raw/candidates/candidate-01/harbor/nop/2026-12-06__03-17-18/confirm-token__oVSaWGE/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 23,
+          "feature_passed": 23,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-01/harbor/oracle/2026-12-06__03-17-30/result.json",
+          "verifier": "evidence/raw/candidates/candidate-01/harbor/oracle/2026-12-06__03-17-30/confirm-token__L4AH4c9/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 23,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "4eea213df8b563fab8f5b2353dc2ee7b33c37851bb54166251266fcee64e601b",
+      "mutation": {
+        "mode": "advanced",
+        "attempted": 10,
+        "killed": 9,
+        "survived": 1,
+        "invalid": 0,
+        "potentially_equivalent": 1,
+        "score": 0.9,
+        "records": [
+          {
+            "name": "boundary-confirm_token-L1031-4958bdc9fc",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1031,
+            "description": "Lt -> LtE",
+            "equivalence_hint": null,
+            "feature_failed": 9,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+              "test_feature.py::test_exhaustion_and_combined_normalization"
+            ]
+          },
+          {
+            "name": "comparison-confirm_token-L1029-6da3e2ff44",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1029,
+            "description": "In -> NotIn",
+            "equivalence_hint": null,
+            "feature_failed": 14,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+              "test_feature.py::test_eof_aborts",
+              "test_feature.py::test_exhaustion_and_combined_normalization",
+              "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]",
+              "test_feature.py::test_stop_consuming_after_success_and_stderr"
+            ]
+          },
+          {
+            "name": "boolean-confirm_token-L1029-65872f6a72",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1029,
+            "description": "Or -> And",
+            "equivalence_hint": null,
+            "feature_failed": 3,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_before_prompt[None-kwargs1]",
+              "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+              "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+            ]
+          },
+          {
+            "name": "return-value-confirm_token-L1046-6ef92f8a5d",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "return-value",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1046,
+            "description": "replace returned value",
+            "equivalence_hint": null,
+            "feature_failed": 6,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+              "test_feature.py::test_exhaustion_and_combined_normalization"
+            ]
+          },
+          {
+            "name": "validation-bypass-confirm_token-L1029-8e422ab85f",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "validation-bypass",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1029,
+            "description": "disable raising guard",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+              "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+            ]
+          },
+          {
+            "name": "exception-confirm_token-L1030-f05c1f3adb",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "exception",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1030,
+            "description": "ValueError -> RuntimeError",
+            "equivalence_hint": null,
+            "feature_failed": 4,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_before_prompt[-kwargs0]",
+              "test_feature.py::test_invalid_before_prompt[None-kwargs1]",
+              "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+              "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]"
+            ]
+          },
+          {
+            "name": "default-value-confirm_token-L1026-4a1ba57baa",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "default-value",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1026,
+            "description": "change declared default",
+            "equivalence_hint": null,
+            "feature_failed": 3,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]"
+            ]
+          },
+          {
+            "name": "output-order-confirm_token-L1038-622dac912d",
+            "status": "survived",
+            "assessment": "potentially_equivalent",
+            "operator": "output-order",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1038,
+            "description": "reverse iteration order",
+            "equivalence_hint": "Reverses a range whose iteration value is unused; same body repetition count. Potential equivalence, not proved.",
+            "feature_failed": 0,
+            "failed_nodeids": []
+          },
+          {
+            "name": "negate-condition-confirm_token-L1029-540bad674a",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "negate-condition",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1029,
+            "description": "negate condition",
+            "equivalence_hint": null,
+            "feature_failed": 15,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+              "test_feature.py::test_eof_aborts",
+              "test_feature.py::test_exhaustion_and_combined_normalization",
+              "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+              "test_feature.py::test_invalid_before_prompt[a\\rb-kwargs3]",
+              "test_feature.py::test_stop_consuming_after_success_and_stderr"
+            ]
+          },
+          {
+            "name": "comparison-confirm_token-L1029-a8693a4c1e",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/termui.py",
+            "symbol": "confirm_token",
+            "line": 1029,
+            "description": "In -> NotIn",
+            "equivalence_hint": null,
+            "feature_failed": 14,
+            "failed_nodeids": [
+              "test_feature.py::test_confirmation[ GO -GO\\n-kwargs6-True-1]",
+              "test_feature.py::test_confirmation[GO- GO \\n-kwargs5-False-1]",
+              "test_feature.py::test_confirmation[GO-GO\\n-kwargs0-True-1]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs3-True-2]",
+              "test_feature.py::test_confirmation[GO-\\nGO\\n-kwargs4-False-1]",
+              "test_feature.py::test_confirmation[GO-go\\n-kwargs9-False-1]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs1-True-2]",
+              "test_feature.py::test_confirmation[GO-no\\nGO\\n-kwargs2-False-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs7-True-1]",
+              "test_feature.py::test_confirmation[STRASSE-Stra\\xdfe\\n-kwargs8-False-1]",
+              "test_feature.py::test_eof_aborts",
+              "test_feature.py::test_exhaustion_and_combined_normalization",
+              "test_feature.py::test_invalid_before_prompt[a\\nb-kwargs2]",
+              "test_feature.py::test_stop_consuming_after_success_and_stderr"
+            ]
+          }
+        ],
+        "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+      },
+      "evidence_path": "evidence/raw/candidates/candidate-01"
+    },
+    {
+      "symbol": "assert_output_lines",
+      "symbols": [
+        "assert_output_lines"
+      ],
+      "title": "Add assert_output_lines",
+      "families": [
+        "output-assertion"
+      ],
+      "specification": {
+        "family": "output-assertion",
+        "policy": {
+          "mode": "exact"
+        },
+        "interface": "assert_output_lines(result, expected, *, stream=\"output\", mode='exact', strip_ansi=True, skip_empty=False) -> None",
+        "requirements": [
+          "Select result.output, result.stdout or result.stderr. Require stream in those three names and mode in exact/subsequence (ValueError). Consume expected string lines once; a bare string or any non-string entry raises TypeError.",
+          "Split the selected captured text with str.splitlines. Optionally remove ANSI styling from both actual and expected lines; optionally discard only empty lines from both sides. Preserve whitespace otherwise.",
+          "In exact mode require equal ordered line sequences. In subsequence mode every expected line must match a distinct actual line in order, allowing extra actual lines between matches. Duplicate expected lines require distinct occurrences.",
+          "Return None on success; otherwise raise AssertionError with a message identifying the stream and containing reprs of normalized expected and actual line lists. Do not mutate the Result or input expected collection.",
+          "Expose the helper in click.testing only. Support actual CliRunner results, including separate stdout/stderr and mixed output."
+        ],
+        "overlap_review": "Result exposes decoded streams and normalizes CRLF. It has no line-assertion API. This adds explicit ordered-subsequence and normalization policies over captured output; plain equality remains sufficient for simple snapshots.",
+        "capabilities": [
+          {
+            "symbol": "Result",
+            "methods": []
+          },
+          {
+            "symbol": "CliRunner",
+            "methods": [
+              "invoke"
+            ]
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 43,
+      "modules": [
+        "src/click/testing.py"
+      ],
+      "category": "test-observation",
+      "complexity": 1,
+      "status": "accepted",
+      "path": "tasks/assert-output-lines",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "assert_output_lines"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "608d88af7635be0be8cff2af3640e1723e9f51e6ccd4cd3c2bcadcf131489678",
+        "duration_sec": 26.64,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 21,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-02/harbor/nop/2026-12-06__03-18-17/result.json",
+          "verifier": "evidence/raw/candidates/candidate-02/harbor/nop/2026-12-06__03-18-17/assert-output-lines__MY9pca5/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 21,
+          "feature_passed": 21,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-02/harbor/oracle/2026-12-06__03-18-30/result.json",
+          "verifier": "evidence/raw/candidates/candidate-02/harbor/oracle/2026-12-06__03-18-30/assert-output-lines__EL6RMJ3/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 21,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "608d88af7635be0be8cff2af3640e1723e9f51e6ccd4cd3c2bcadcf131489678",
+      "mutation": {
+        "mode": "advanced",
+        "attempted": 10,
+        "killed": 10,
+        "survived": 0,
+        "invalid": 0,
+        "potentially_equivalent": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "boundary-assert_output_lines-L821-7743d33124",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 821,
+            "description": "Lt -> LtE",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_matching[actual3-expected3-subsequence-True]"
+            ]
+          },
+          {
+            "name": "comparison-assert_output_lines-L816-5ce4b2040d",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 816,
+            "description": "Eq -> NotEq",
+            "equivalence_hint": null,
+            "feature_failed": 7,
+            "failed_nodeids": [
+              "test_feature.py::test_default_policy",
+              "test_feature.py::test_matching[actual1-expected1-exact-False]",
+              "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+              "test_feature.py::test_matching[actual5-expected5-exact-False]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+              "test_feature.py::test_normalization",
+              "test_feature.py::test_normalize_expected_empty_lines"
+            ]
+          },
+          {
+            "name": "boolean-assert_output_lines-L802-38c1d81c88",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 802,
+            "description": "Or -> And",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_configuration[kwargs0]",
+              "test_feature.py::test_invalid_configuration[kwargs1]"
+            ]
+          },
+          {
+            "name": "validation-bypass-assert_output_lines-L802-6c4ec5c15a",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "validation-bypass",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 802,
+            "description": "disable raising guard",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_configuration[kwargs0]",
+              "test_feature.py::test_invalid_configuration[kwargs1]"
+            ]
+          },
+          {
+            "name": "exception-assert_output_lines-L803-c2ee5ccb72",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "exception",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 803,
+            "description": "ValueError -> RuntimeError",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_configuration[kwargs0]",
+              "test_feature.py::test_invalid_configuration[kwargs1]"
+            ]
+          },
+          {
+            "name": "default-value-assert_output_lines-L798-fff5412f98",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "default-value",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 798,
+            "description": "change declared default",
+            "equivalence_hint": null,
+            "feature_failed": 10,
+            "failed_nodeids": [
+              "test_feature.py::test_matching[actual1-expected1-exact-False]",
+              "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+              "test_feature.py::test_matching[actual4-expected4-exact-False]",
+              "test_feature.py::test_matching[actual5-expected5-exact-False]",
+              "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+              "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+              "test_feature.py::test_matching[actual9-expected9-exact-True]",
+              "test_feature.py::test_normalization",
+              "test_feature.py::test_normalize_expected_empty_lines"
+            ]
+          },
+          {
+            "name": "output-order-assert_output_lines-L820-26bf45b17e",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "output-order",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 820,
+            "description": "reverse iteration order",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]"
+            ]
+          },
+          {
+            "name": "state-omission-assert_output_lines-L822-2fbca81eef",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "state-omission",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 822,
+            "description": "omit augmented state update",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]"
+            ]
+          },
+          {
+            "name": "negate-condition-assert_output_lines-L802-9d17066799",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "negate-condition",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 802,
+            "description": "negate condition",
+            "equivalence_hint": null,
+            "feature_failed": 21,
+            "failed_nodeids": [
+              "test_feature.py::test_default_policy",
+              "test_feature.py::test_invalid_configuration[kwargs0]",
+              "test_feature.py::test_invalid_configuration[kwargs1]",
+              "test_feature.py::test_invalid_expected[expected1]",
+              "test_feature.py::test_invalid_expected[expected2]",
+              "test_feature.py::test_invalid_expected[line]",
+              "test_feature.py::test_matching[actual0-expected0-exact-True]",
+              "test_feature.py::test_matching[actual1-expected1-exact-False]",
+              "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+              "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+              "test_feature.py::test_matching[actual4-expected4-exact-False]",
+              "test_feature.py::test_matching[actual5-expected5-exact-False]",
+              "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+              "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+              "test_feature.py::test_matching[actual9-expected9-exact-True]",
+              "test_feature.py::test_normalization",
+              "test_feature.py::test_normalize_expected_empty_lines",
+              "test_feature.py::test_stream_selection[output]",
+              "test_feature.py::test_stream_selection[stderr]",
+              "test_feature.py::test_stream_selection[stdout]"
+            ]
+          },
+          {
+            "name": "comparison-assert_output_lines-L802-aed5e1c10f",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/testing.py",
+            "symbol": "assert_output_lines",
+            "line": 802,
+            "description": "NotIn -> In",
+            "equivalence_hint": null,
+            "feature_failed": 20,
+            "failed_nodeids": [
+              "test_feature.py::test_default_policy",
+              "test_feature.py::test_invalid_configuration[kwargs0]",
+              "test_feature.py::test_invalid_expected[expected1]",
+              "test_feature.py::test_invalid_expected[expected2]",
+              "test_feature.py::test_invalid_expected[line]",
+              "test_feature.py::test_matching[actual0-expected0-exact-True]",
+              "test_feature.py::test_matching[actual1-expected1-exact-False]",
+              "test_feature.py::test_matching[actual2-expected2-subsequence-True]",
+              "test_feature.py::test_matching[actual3-expected3-subsequence-True]",
+              "test_feature.py::test_matching[actual4-expected4-exact-False]",
+              "test_feature.py::test_matching[actual5-expected5-exact-False]",
+              "test_feature.py::test_matching[actual6-expected6-subsequence-False]",
+              "test_feature.py::test_matching[actual7-expected7-subsequence-True]",
+              "test_feature.py::test_matching[actual8-expected8-subsequence-False]",
+              "test_feature.py::test_matching[actual9-expected9-exact-True]",
+              "test_feature.py::test_normalization",
+              "test_feature.py::test_normalize_expected_empty_lines",
+              "test_feature.py::test_stream_selection[output]",
+              "test_feature.py::test_stream_selection[stderr]",
+              "test_feature.py::test_stream_selection[stdout]"
+            ]
+          }
+        ],
+        "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+      },
+      "evidence_path": "evidence/raw/candidates/candidate-02"
+    },
+    {
+      "symbol": "echo_records",
+      "symbols": [
+        "echo_records"
+      ],
+      "title": "Add echo_records",
+      "families": [
+        "records"
+      ],
+      "specification": {
+        "family": "records",
+        "policy": {
+          "numbered": true
+        },
+        "interface": "echo_records(records, *, prefix=\"\", numbered=True, start=1, skip_empty=False, file=None, err=False, color=None) -> int",
+        "requirements": [
+          "Consume an iterable of string records once, in order. Each record is one output unit, even if it contains embedded newlines. Non-string records raise TypeError when encountered.",
+          "Prefix each emitted record with prefix, then (when numbered) its decimal index followed by \": \". Append one newline using echo and preserve its file, err and color behavior.",
+          "With skip_empty=True, skip only the empty string; skipped records do not advance numbering. Return the number of emitted records, including when numbering is disabled.",
+          "Validate prefix as str (TypeError) and start as an integer excluding bool (ValueError) before consuming records. Negative and zero starts are valid. Partial output before an invalid record is retained."
+        ],
+        "overlap_review": "echo emits one object; echo_via_pager streams through a pager. Neither provides record numbering, filtering and an emitted-record count. This is a convenience composition, not a replacement for echo.",
+        "capabilities": [
+          {
+            "symbol": "echo",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 44,
+      "modules": [
+        "src/click/utils.py"
+      ],
+      "category": "stream-output",
+      "complexity": 2,
+      "status": "accepted",
+      "path": "tasks/echo-records",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "echo_records"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "fc74c0ef768f2870fecf20ae7c512c0553e81310e778ce3dd41ea3f39adb6fcf",
+        "duration_sec": 25.83,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 17,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-03/harbor/nop/2026-12-06__03-19-17/result.json",
+          "verifier": "evidence/raw/candidates/candidate-03/harbor/nop/2026-12-06__03-19-17/echo-records__fkDVYZs/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 17,
+          "feature_passed": 17,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-03/harbor/oracle/2026-12-06__03-19-30/result.json",
+          "verifier": "evidence/raw/candidates/candidate-03/harbor/oracle/2026-12-06__03-19-30/echo-records__sUvgE88/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 17,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "fc74c0ef768f2870fecf20ae7c512c0553e81310e778ce3dd41ea3f39adb6fcf",
+      "mutation": {
+        "mode": "advanced",
+        "attempted": 10,
+        "killed": 10,
+        "survived": 0,
+        "invalid": 0,
+        "potentially_equivalent": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "comparison-echo_records-L689-598e9348ea",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 689,
+            "description": "Eq -> NotEq",
+            "equivalence_hint": null,
+            "feature_failed": 5,
+            "failed_nodeids": [
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          },
+          {
+            "name": "boolean-echo_records-L683-cd024e5d8e",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 683,
+            "description": "Or -> And",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+              "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]"
+            ]
+          },
+          {
+            "name": "return-value-echo_records-L696-2fb0322e06",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "return-value",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 696,
+            "description": "replace returned value",
+            "equivalence_hint": null,
+            "feature_failed": 12,
+            "failed_nodeids": [
+              "test_feature.py::test_cli_routing_and_color[False-False]",
+              "test_feature.py::test_cli_routing_and_color[False-True]",
+              "test_feature.py::test_cli_routing_and_color[True-False]",
+              "test_feature.py::test_cli_routing_and_color[True-True]",
+              "test_feature.py::test_defaults_and_empty",
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          },
+          {
+            "name": "validation-bypass-echo_records-L681-a6527fc9e5",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "validation-bypass",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 681,
+            "description": "disable raising guard",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]"
+            ]
+          },
+          {
+            "name": "exception-echo_records-L682-9a9584597a",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "exception",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 682,
+            "description": "TypeError -> RuntimeError",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]"
+            ]
+          },
+          {
+            "name": "default-value-echo_records-L678-82e632112a",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "default-value",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 678,
+            "description": "change declared default",
+            "equivalence_hint": null,
+            "feature_failed": 9,
+            "failed_nodeids": [
+              "test_feature.py::test_cli_routing_and_color[False-False]",
+              "test_feature.py::test_cli_routing_and_color[False-True]",
+              "test_feature.py::test_cli_routing_and_color[True-False]",
+              "test_feature.py::test_cli_routing_and_color[True-True]",
+              "test_feature.py::test_defaults_and_empty",
+              "test_feature.py::test_invalid_record_retains_prior_output",
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]"
+            ]
+          },
+          {
+            "name": "output-order-echo_records-L686-c4e54616ff",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "output-order",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 686,
+            "description": "reverse iteration order",
+            "equivalence_hint": null,
+            "feature_failed": 9,
+            "failed_nodeids": [
+              "test_feature.py::test_defaults_and_empty",
+              "test_feature.py::test_invalid_record_retains_prior_output",
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          },
+          {
+            "name": "state-omission-echo_records-L695-3e1c5a0f03",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "state-omission",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 695,
+            "description": "omit augmented state update",
+            "equivalence_hint": null,
+            "feature_failed": 12,
+            "failed_nodeids": [
+              "test_feature.py::test_cli_routing_and_color[False-False]",
+              "test_feature.py::test_cli_routing_and_color[False-True]",
+              "test_feature.py::test_cli_routing_and_color[True-False]",
+              "test_feature.py::test_cli_routing_and_color[True-True]",
+              "test_feature.py::test_defaults_and_empty",
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          },
+          {
+            "name": "negate-condition-echo_records-L681-3649399112",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "negate-condition",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 681,
+            "description": "negate condition",
+            "equivalence_hint": null,
+            "feature_failed": 16,
+            "failed_nodeids": [
+              "test_feature.py::test_cli_routing_and_color[False-False]",
+              "test_feature.py::test_cli_routing_and_color[False-True]",
+              "test_feature.py::test_cli_routing_and_color[True-False]",
+              "test_feature.py::test_cli_routing_and_color[True-True]",
+              "test_feature.py::test_configuration_before_consumption[kwargs0-TypeError]",
+              "test_feature.py::test_configuration_before_consumption[kwargs1-ValueError]",
+              "test_feature.py::test_configuration_before_consumption[kwargs2-ValueError]",
+              "test_feature.py::test_defaults_and_empty",
+              "test_feature.py::test_invalid_record_retains_prior_output",
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          },
+          {
+            "name": "boolean-echo_records-L689-12c707a8a7",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/utils.py",
+            "symbol": "echo_records",
+            "line": 689,
+            "description": "And -> Or",
+            "equivalence_hint": null,
+            "feature_failed": 7,
+            "failed_nodeids": [
+              "test_feature.py::test_numbering_boundaries[-1--1: a\\n0: b\\n]",
+              "test_feature.py::test_numbering_boundaries[0-0: a\\n1: b\\n]",
+              "test_feature.py::test_numbering_boundaries[1-1: a\\n2: b\\n]",
+              "test_feature.py::test_records[values0-False-False-> alpha\\n> \\n> \\u03b2\\n> two\\nlines\\n>  \\n-5]",
+              "test_feature.py::test_records[values1-False-True-> alpha\\n> \\u03b2\\n> two\\nlines\\n>  \\n-4]",
+              "test_feature.py::test_records[values2-True-False-> 1: alpha\\n> 2: \\n> 3: \\u03b2\\n> 4: two\\nlines\\n> 5:  \\n-5]",
+              "test_feature.py::test_records[values3-True-True-> 1: alpha\\n> 2: \\u03b2\\n> 3: two\\nlines\\n> 4:  \\n-4]"
+            ]
+          }
+        ],
+        "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+      },
+      "evidence_path": "evidence/raw/candidates/candidate-03"
+    },
+    {
+      "symbol": "PrefixGroup",
+      "symbols": [
+        "PrefixGroup"
+      ],
+      "title": "Add PrefixGroup",
+      "families": [
+        "prefix-command"
+      ],
+      "specification": {
+        "family": "prefix-command",
+        "policy": {
+          "min_prefix": 2
+        },
+        "interface": "PrefixGroup(*args, min_prefix=2, **kwargs), a Group subclass",
+        "requirements": [
+          "Exact command names always win, including hidden commands. Otherwise resolve a unique visible command whose registered name starts with the requested token, case sensitively.",
+          "Prefix tokens shorter than min_prefix and unknown tokens return None from get_command. Exclude hidden commands from abbreviation matching. Resolve against current registered commands on every call.",
+          "Ambiguous prefixes raise UsageError mentioning all matches in sorted order; return None instead during resilient parsing. CLI invocations must retain ordinary Click usage-error exit behavior.",
+          "Require min_prefix to be a positive integer excluding bool (ValueError). Existing Group decorators, command options, help and completion must continue working; list_commands lists canonical names only.",
+          "Export PrefixGroup from click and click.core. Regular Group behavior must remain unchanged."
+        ],
+        "overlap_review": "Group.get_command uses exact lookup; resolve_command supports token normalization and NoSuchCommand suggestions. Custom Group subclasses can implement abbreviation. This promotes a bounded opt-in policy to a built-in API; it does not claim a new command-resolution concept.",
+        "capabilities": [
+          {
+            "symbol": "Group",
+            "methods": [
+              "get_command",
+              "list_commands"
+            ]
+          },
+          {
+            "symbol": "Context",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 45,
+      "modules": [
+        "src/click/core.py"
+      ],
+      "category": "command-resolution",
+      "complexity": 3,
+      "status": "accepted",
+      "path": "tasks/prefix-group",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "PrefixGroup"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "37f189f11dc3623877829aae027a0f485e7d34e056b8e2ef571a543d3b758cb1",
+        "duration_sec": 25.76,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 19,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-04/harbor/nop/2026-12-06__03-20-17/result.json",
+          "verifier": "evidence/raw/candidates/candidate-04/harbor/nop/2026-12-06__03-20-17/prefix-group__KjqjqCP/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 19,
+          "feature_passed": 19,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-04/harbor/oracle/2026-12-06__03-20-30/result.json",
+          "verifier": "evidence/raw/candidates/candidate-04/harbor/oracle/2026-12-06__03-20-30/prefix-group__QYFStJE/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 19,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "37f189f11dc3623877829aae027a0f485e7d34e056b8e2ef571a543d3b758cb1",
+      "mutation": {
+        "mode": "advanced",
+        "attempted": 10,
+        "killed": 9,
+        "survived": 1,
+        "invalid": 0,
+        "potentially_equivalent": 0,
+        "score": 0.9,
+        "records": [
+          {
+            "name": "boundary-PrefixGroup-L3840-5f66a04084",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3840,
+            "description": "Lt -> LtE",
+            "equivalence_hint": null,
+            "feature_failed": 4,
+            "failed_nodeids": [
+              "test_feature.py::test_default_minimum",
+              "test_feature.py::test_minimum_boundary[1]",
+              "test_feature.py::test_minimum_boundary[2]",
+              "test_feature.py::test_minimum_boundary[3]"
+            ]
+          },
+          {
+            "name": "comparison-PrefixGroup-L3838-26903842bc",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3838,
+            "description": "IsNot -> Is",
+            "equivalence_hint": null,
+            "feature_failed": 9,
+            "failed_nodeids": [
+              "test_feature.py::test_ambiguity_and_resilient_parsing",
+              "test_feature.py::test_decorator_options_help_and_completion",
+              "test_feature.py::test_default_minimum",
+              "test_feature.py::test_exact_wins_and_dynamic_registry",
+              "test_feature.py::test_lookup[secret-secret]",
+              "test_feature.py::test_lookup[star-start]",
+              "test_feature.py::test_minimum_boundary[1]",
+              "test_feature.py::test_minimum_boundary[2]",
+              "test_feature.py::test_minimum_boundary[3]"
+            ]
+          },
+          {
+            "name": "boolean-PrefixGroup-L3831-92683cd26a",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3831,
+            "description": "Or -> And",
+            "equivalence_hint": null,
+            "feature_failed": 5,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_minimum[-1]",
+              "test_feature.py::test_invalid_minimum[0]",
+              "test_feature.py::test_invalid_minimum[1.5]",
+              "test_feature.py::test_invalid_minimum[2]",
+              "test_feature.py::test_invalid_minimum[True]"
+            ]
+          },
+          {
+            "name": "return-value-PrefixGroup-L3851-a3dc25ba9f",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "return-value",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3851,
+            "description": "replace returned value",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_ambiguity_and_resilient_parsing"
+            ]
+          },
+          {
+            "name": "validation-bypass-PrefixGroup-L3831-6d861e84fb",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "validation-bypass",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3831,
+            "description": "disable raising guard",
+            "equivalence_hint": null,
+            "feature_failed": 5,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_minimum[-1]",
+              "test_feature.py::test_invalid_minimum[0]",
+              "test_feature.py::test_invalid_minimum[1.5]",
+              "test_feature.py::test_invalid_minimum[2]",
+              "test_feature.py::test_invalid_minimum[True]"
+            ]
+          },
+          {
+            "name": "exception-PrefixGroup-L3832-8053a670d3",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "exception",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3832,
+            "description": "ValueError -> RuntimeError",
+            "equivalence_hint": null,
+            "feature_failed": 5,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_minimum[-1]",
+              "test_feature.py::test_invalid_minimum[0]",
+              "test_feature.py::test_invalid_minimum[1.5]",
+              "test_feature.py::test_invalid_minimum[2]",
+              "test_feature.py::test_invalid_minimum[True]"
+            ]
+          },
+          {
+            "name": "default-value-PrefixGroup-L3830-54615c152f",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "default-value",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3830,
+            "description": "change declared default",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_default_minimum"
+            ]
+          },
+          {
+            "name": "output-order-PrefixGroup-L3843-dbdb1d1d05",
+            "status": "survived",
+            "assessment": "survived",
+            "operator": "output-order",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3843,
+            "description": "reverse iteration order",
+            "equivalence_hint": null,
+            "feature_failed": 0,
+            "failed_nodeids": []
+          },
+          {
+            "name": "negate-condition-PrefixGroup-L3831-296482d6c7",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "negate-condition",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3831,
+            "description": "negate condition",
+            "equivalence_hint": null,
+            "feature_failed": 18,
+            "failed_nodeids": [
+              "test_feature.py::test_ambiguity_and_resilient_parsing",
+              "test_feature.py::test_decorator_options_help_and_completion",
+              "test_feature.py::test_default_minimum",
+              "test_feature.py::test_exact_wins_and_dynamic_registry",
+              "test_feature.py::test_invalid_minimum[-1]",
+              "test_feature.py::test_invalid_minimum[0]",
+              "test_feature.py::test_invalid_minimum[1.5]",
+              "test_feature.py::test_invalid_minimum[2]",
+              "test_feature.py::test_invalid_minimum[True]",
+              "test_feature.py::test_lookup[STAR-None]",
+              "test_feature.py::test_lookup[missing-None]",
+              "test_feature.py::test_lookup[se-None]",
+              "test_feature.py::test_lookup[secret-secret]",
+              "test_feature.py::test_lookup[star-start]",
+              "test_feature.py::test_lookup[stop-stop]",
+              "test_feature.py::test_minimum_boundary[1]",
+              "test_feature.py::test_minimum_boundary[2]",
+              "test_feature.py::test_minimum_boundary[3]"
+            ]
+          },
+          {
+            "name": "boundary-PrefixGroup-L3831-6becb9f414",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/core.py",
+            "symbol": "PrefixGroup",
+            "line": 3831,
+            "description": "Lt -> LtE",
+            "equivalence_hint": null,
+            "feature_failed": 2,
+            "failed_nodeids": [
+              "test_feature.py::test_exact_wins_and_dynamic_registry",
+              "test_feature.py::test_minimum_boundary[1]"
+            ]
+          }
+        ],
+        "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+      },
+      "evidence_path": "evidence/raw/candidates/candidate-04"
+    },
+    {
+      "symbol": "ListFormatter",
+      "symbols": [
+        "ListFormatter"
+      ],
+      "title": "Add ListFormatter",
+      "families": [
+        "list-format"
+      ],
+      "specification": {
+        "family": "list-format",
+        "policy": {
+          "numbered": false
+        },
+        "interface": "ListFormatter(HelpFormatter); write_items(items, *, marker=\"*\", numbered=False, start=1) -> None",
+        "requirements": [
+          "Add an opt-in HelpFormatter subclass with write_items. Consume string items once; preserve order and the current formatter indentation.",
+          "Use marker plus one space, or decimal index plus \". \" when numbered. Numbering starts at start and advances for every item. Continuation lines align after the visible prefix.",
+          "Wrap each item with existing Click wrap_text semantics and the formatter width. Preserve ANSI sequences and measure prefix width without ANSI codes. Empty items emit only the indented marker with a newline (no trailing separator space).",
+          "Before consuming items, require a nonempty string marker without CR or LF (ValueError), an integer start excluding bool (ValueError), and space for at least one content character after the first prefix (ValueError). Recheck width for subsequent numbered prefixes. Non-string items raise TypeError.",
+          "Append to the existing buffer and leave current_indent unchanged. Inherited HelpFormatter behavior remains available."
+        ],
+        "overlap_review": "HelpFormatter.write_dl formats two-column definitions; write_text wraps prose. wrap_text already supplies ANSI-aware wrapping. The new API adds list enumeration and hanging indentation, delegating wrapping rather than reimplementing it.",
+        "capabilities": [
+          {
+            "symbol": "HelpFormatter",
+            "methods": [
+              "write",
+              "getvalue",
+              "indentation"
+            ]
+          },
+          {
+            "symbol": "wrap_text",
+            "methods": []
+          }
+        ]
+      },
+      "provider": "rules",
+      "model": null,
+      "seed": 46,
+      "modules": [
+        "src/click/formatting.py"
+      ],
+      "category": "help-layout",
+      "complexity": 2,
+      "status": "accepted",
+      "path": "tasks/list-formatter",
+      "novelty": {
+        "checked_refs": [
+          "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+          "origin/main"
+        ],
+        "symbols": [
+          "ListFormatter"
+        ],
+        "matches": {},
+        "limitation": "Exact-symbol search, not a proof of semantic novelty or a live upstream fetch."
+      },
+      "validation": {
+        "accepted": true,
+        "sha256": "ef260888660df0b331cdc8f34b81690594da95b6bec3805e772f236e48ddf39f",
+        "duration_sec": 25.64,
+        "nop": {
+          "reward": 0.0,
+          "feature_total": 14,
+          "feature_passed": 0,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-05/harbor/nop/2026-12-06__03-21-17/result.json",
+          "verifier": "evidence/raw/candidates/candidate-05/harbor/nop/2026-12-06__03-21-17/list-formatter__3x26wK2/verifier/result.json"
+        },
+        "oracle": {
+          "reward": 1.0,
+          "feature_total": 14,
+          "feature_passed": 14,
+          "regression_required": 2434,
+          "regression_outcomes": {
+            "pass": 2434,
+            "xfail": 1,
+            "skip": 24
+          },
+          "network": {
+            "schema": 2,
+            "isolated": true,
+            "interfaces": [
+              "lo",
+              "tunl0",
+              "gre0",
+              "gretap0",
+              "erspan0",
+              "ip_vti0",
+              "ip6_vti0",
+              "sit0",
+              "ip6tnl0",
+              "ip6gre0"
+            ],
+            "interface_flags": {
+              "lo": 9,
+              "tunl0": 128,
+              "gre0": 128,
+              "gretap0": 4098,
+              "erspan0": 4098,
+              "ip_vti0": 128,
+              "ip6_vti0": 128,
+              "sit0": 128,
+              "ip6tnl0": 128,
+              "ip6gre0": 128
+            },
+            "ipv4_route_interfaces": [],
+            "ipv6_route_interfaces": [
+              "lo",
+              "lo",
+              "lo"
+            ]
+          },
+          "harbor_job": "evidence/raw/candidates/candidate-05/harbor/oracle/2026-12-06__03-21-30/result.json",
+          "verifier": "evidence/raw/candidates/candidate-05/harbor/oracle/2026-12-06__03-21-30/list-formatter__MtbicGr/verifier/result.json"
+        }
+      },
+      "calibration": {
+        "feature_total": 14,
+        "regression_required": 2434,
+        "baseline_counts": {
+          "pass": 2434,
+          "xfail": 1,
+          "skip": 24
+        }
+      },
+      "sha256": "ef260888660df0b331cdc8f34b81690594da95b6bec3805e772f236e48ddf39f",
+      "mutation": {
+        "mode": "advanced",
+        "attempted": 10,
+        "killed": 10,
+        "survived": 0,
+        "invalid": 0,
+        "potentially_equivalent": 0,
+        "score": 1.0,
+        "records": [
+          {
+            "name": "boundary-ListFormatter-L333-c40999618c",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 333,
+            "description": "GtE -> Gt",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_width_validation_and_number_growth"
+            ]
+          },
+          {
+            "name": "comparison-ListFormatter-L333-52e7c7f2e2",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "comparison",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 333,
+            "description": "GtE -> LtE",
+            "equivalence_hint": null,
+            "feature_failed": 7,
+            "failed_nodeids": [
+              "test_feature.py::test_ansi_marker_width",
+              "test_feature.py::test_custom_context_integration",
+              "test_feature.py::test_default_policy_and_append",
+              "test_feature.py::test_string_requirement_and_negative_start",
+              "test_feature.py::test_width_validation_and_number_growth",
+              "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+              "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+            ]
+          },
+          {
+            "name": "boolean-ListFormatter-L326-1cc14ad84c",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boolean",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 326,
+            "description": "Or -> And",
+            "equivalence_hint": null,
+            "feature_failed": 4,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_options[kwargs0]",
+              "test_feature.py::test_invalid_options[kwargs1]",
+              "test_feature.py::test_invalid_options[kwargs2]",
+              "test_feature.py::test_invalid_options[kwargs3]"
+            ]
+          },
+          {
+            "name": "return-value-ListFormatter-L332-9dc7bc7f19",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "return-value",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 332,
+            "description": "replace returned value",
+            "equivalence_hint": null,
+            "feature_failed": 7,
+            "failed_nodeids": [
+              "test_feature.py::test_ansi_marker_width",
+              "test_feature.py::test_custom_context_integration",
+              "test_feature.py::test_default_policy_and_append",
+              "test_feature.py::test_string_requirement_and_negative_start",
+              "test_feature.py::test_width_validation_and_number_growth",
+              "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+              "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+            ]
+          },
+          {
+            "name": "validation-bypass-ListFormatter-L326-cf59e45e62",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "validation-bypass",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 326,
+            "description": "disable raising guard",
+            "equivalence_hint": null,
+            "feature_failed": 4,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_options[kwargs0]",
+              "test_feature.py::test_invalid_options[kwargs1]",
+              "test_feature.py::test_invalid_options[kwargs2]",
+              "test_feature.py::test_invalid_options[kwargs3]"
+            ]
+          },
+          {
+            "name": "exception-ListFormatter-L327-7e1755da54",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "exception",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 327,
+            "description": "ValueError -> RuntimeError",
+            "equivalence_hint": null,
+            "feature_failed": 4,
+            "failed_nodeids": [
+              "test_feature.py::test_invalid_options[kwargs0]",
+              "test_feature.py::test_invalid_options[kwargs1]",
+              "test_feature.py::test_invalid_options[kwargs2]",
+              "test_feature.py::test_invalid_options[kwargs3]"
+            ]
+          },
+          {
+            "name": "default-value-ListFormatter-L325-73c8b94fd5",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "default-value",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 325,
+            "description": "change declared default",
+            "equivalence_hint": null,
+            "feature_failed": 3,
+            "failed_nodeids": [
+              "test_feature.py::test_custom_context_integration",
+              "test_feature.py::test_default_policy_and_append",
+              "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]"
+            ]
+          },
+          {
+            "name": "output-order-ListFormatter-L335-6fe1b57e2c",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "output-order",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 335,
+            "description": "reverse iteration order",
+            "equivalence_hint": null,
+            "feature_failed": 6,
+            "failed_nodeids": [
+              "test_feature.py::test_custom_context_integration",
+              "test_feature.py::test_default_policy_and_append",
+              "test_feature.py::test_string_requirement_and_negative_start",
+              "test_feature.py::test_width_validation_and_number_growth",
+              "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+              "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+            ]
+          },
+          {
+            "name": "negate-condition-ListFormatter-L326-30e89345a5",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "negate-condition",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 326,
+            "description": "negate condition",
+            "equivalence_hint": null,
+            "feature_failed": 11,
+            "failed_nodeids": [
+              "test_feature.py::test_ansi_marker_width",
+              "test_feature.py::test_custom_context_integration",
+              "test_feature.py::test_default_policy_and_append",
+              "test_feature.py::test_invalid_options[kwargs0]",
+              "test_feature.py::test_invalid_options[kwargs1]",
+              "test_feature.py::test_invalid_options[kwargs2]",
+              "test_feature.py::test_invalid_options[kwargs3]",
+              "test_feature.py::test_string_requirement_and_negative_start",
+              "test_feature.py::test_width_validation_and_number_growth",
+              "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+              "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+            ]
+          },
+          {
+            "name": "boundary-ListFormatter-L339-4b61749e31",
+            "status": "killed",
+            "assessment": "killed",
+            "operator": "boundary",
+            "path": "src/click/formatting.py",
+            "symbol": "ListFormatter",
+            "line": 339,
+            "description": "GtE -> Gt",
+            "equivalence_hint": null,
+            "feature_failed": 1,
+            "failed_nodeids": [
+              "test_feature.py::test_width_validation_and_number_growth"
+            ]
+          }
+        ],
+        "limitation": "Bounded single-site mutations. Potential equivalence is a review hint within survivors, not proof; all survivors remain in the score denominator. No invalid mutants count as kills."
+      },
+      "evidence_path": "evidence/raw/candidates/candidate-05"
+    }
+  ],
+  "source_manifest": "evidence/raw/dataset_manifest.json"
+}

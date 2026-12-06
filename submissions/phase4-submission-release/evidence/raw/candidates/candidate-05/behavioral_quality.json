@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "symbol": "ListFormatter",
+  "test_source_sha256": "999e3e06a89e1485ffe84fb3f2232c15be2b55d9434f403768f424dd61584328",
+  "dimensions": [
+    {
+      "dimension": "positive",
+      "test_function": "test_wrapping_and_empty",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_wrapping_and_empty[False-  * one two\\n    three\\n    four\\n  *\\n  * \\u03b2\\n]",
+        "test_feature.py::test_wrapping_and_empty[True-  9. one\\n     two\\n     three\\n     four\\n  10.\\n  11. \\u03b2\\n]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "negative",
+      "test_function": "test_invalid_options",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]",
+        "test_feature.py::test_invalid_options[kwargs4]",
+        "test_feature.py::test_invalid_options[kwargs5]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "boundary",
+      "test_function": "test_width_validation_and_number_growth",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_width_validation_and_number_growth"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "invalid-input",
+      "test_function": "test_string_requirement_and_negative_start",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_string_requirement_and_negative_start"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "defaults",
+      "test_function": "test_default_policy_and_append",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_default_policy_and_append"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "backward-compatibility",
+      "test_function": null,
+      "status": "executed-regression-manifest",
+      "actual_feature_nodeids": [],
+      "required_regression_count": 2434
+    },
+    {
+      "dimension": "error-handling",
+      "test_function": "test_invalid_options",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_invalid_options[kwargs0]",
+        "test_feature.py::test_invalid_options[kwargs1]",
+        "test_feature.py::test_invalid_options[kwargs2]",
+        "test_feature.py::test_invalid_options[kwargs3]",
+        "test_feature.py::test_invalid_options[kwargs4]",
+        "test_feature.py::test_invalid_options[kwargs5]"
+      ],
+      "required_regression_count": null
+    },
+    {
+      "dimension": "integration",
+      "test_function": "test_custom_context_integration",
+      "status": "mapped-test-present",
+      "actual_feature_nodeids": [
+        "test_feature.py::test_custom_context_integration"
+      ],
+      "required_regression_count": null
+    }
+  ],
+  "test_functions": [
+    "test_ansi_marker_width",
+    "test_custom_context_integration",
+    "test_default_policy_and_append",
+    "test_invalid_options",
+    "test_public_export",
+    "test_string_requirement_and_negative_start",
+    "test_width_validation_and_number_growth",
+    "test_wrapping_and_empty"
+  ],
+  "assertions": 13,
+  "private_attribute_accesses": [],
+  "review": "Assertions exercise public outputs, errors, public formatter state and actual CliRunner integration. Exact whitespace and diagnostics are required only where specified. Internal implementation strategy is not prescribed.",
+  "limitations": [
+    "Mapped examples are not proof of exhaustive behavioral coverage.",
+    "KeyboardInterrupt is inherited through prompt but not directly simulated by these black-box tests.",
+    "Backward compatibility requires genuine upstream regression execution, not source inspection."
+  ]
+}

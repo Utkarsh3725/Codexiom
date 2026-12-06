@@ -1,0 +1,54 @@
+...............FF....                                                    [100%]
+=================================== FAILURES ===================================
+_____________________ test_invalid_configuration[kwargs0] ______________________
+
+kwargs = {'stream': 'invalid'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+>           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = <Result okay>, expected = [], stream = 'invalid', mode = 'exact'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+>           raise RuntimeError('invalid stream or mode')
+E           RuntimeError: invalid stream or mode
+
+src/click/testing.py:802: RuntimeError
+_____________________ test_invalid_configuration[kwargs1] ______________________
+
+kwargs = {'mode': 'unordered'}
+
+    @pytest.mark.parametrize("kwargs", [{"stream": "invalid"}, {"mode": "unordered"}])
+    def test_invalid_configuration(kwargs):
+        fn = api()
+        with pytest.raises(ValueError):
+>           fn(result_for([]), [], **kwargs)
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = <Result okay>, expected = [], stream = 'output', mode = 'unordered'
+strip_ansi = True, skip_empty = False
+
+    def assert_output_lines(result, expected, *, stream='output', mode='exact', strip_ansi=True, skip_empty=False):
+        """Assert exact or ordered-subsequence captured lines after optional normalization."""
+        from .termui import unstyle
+        if stream not in ('output', 'stdout', 'stderr') or mode not in ('exact', 'subsequence'):
+>           raise RuntimeError('invalid stream or mode')
+E           RuntimeError: invalid stream or mode
+
+src/click/testing.py:802: RuntimeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs0] - Runtim...
+FAILED ../tests/test_feature.py::test_invalid_configuration[kwargs1] - Runtim...
+2 failed, 19 passed in 0.06s

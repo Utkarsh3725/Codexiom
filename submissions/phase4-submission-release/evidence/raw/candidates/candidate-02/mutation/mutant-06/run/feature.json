@@ -1,0 +1,27 @@
+{
+  "exit_code": 1,
+  "collection_errors": [],
+  "outcomes": {
+    "test_feature.py::test_matching[actual0-expected0-exact-True]": "pass",
+    "test_feature.py::test_matching[actual1-expected1-exact-False]": "fail",
+    "test_feature.py::test_matching[actual2-expected2-subsequence-True]": "fail",
+    "test_feature.py::test_matching[actual3-expected3-subsequence-True]": "pass",
+    "test_feature.py::test_matching[actual4-expected4-exact-False]": "fail",
+    "test_feature.py::test_matching[actual5-expected5-exact-False]": "fail",
+    "test_feature.py::test_matching[actual6-expected6-subsequence-False]": "fail",
+    "test_feature.py::test_matching[actual7-expected7-subsequence-True]": "fail",
+    "test_feature.py::test_matching[actual8-expected8-subsequence-False]": "fail",
+    "test_feature.py::test_matching[actual9-expected9-exact-True]": "fail",
+    "test_feature.py::test_default_policy": "pass",
+    "test_feature.py::test_stream_selection[output]": "pass",
+    "test_feature.py::test_stream_selection[stdout]": "pass",
+    "test_feature.py::test_stream_selection[stderr]": "pass",
+    "test_feature.py::test_normalization": "fail",
+    "test_feature.py::test_invalid_configuration[kwargs0]": "pass",
+    "test_feature.py::test_invalid_configuration[kwargs1]": "pass",
+    "test_feature.py::test_invalid_expected[line]": "pass",
+    "test_feature.py::test_invalid_expected[expected1]": "pass",
+    "test_feature.py::test_invalid_expected[expected2]": "pass",
+    "test_feature.py::test_normalize_expected_empty_lines": "fail"
+  }
+}

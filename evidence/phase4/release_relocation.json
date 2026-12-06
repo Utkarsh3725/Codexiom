@@ -1,0 +1,14 @@
+{
+  "bundle": "/private/tmp/codexiom-phase4-release-jnrchl7b/bundle",
+  "verification": {
+    "verified": true,
+    "run_id": "phase4-harbor-42",
+    "packages": 5,
+    "files_checked": 873,
+    "harbor_trials": 10,
+    "oracle_feature_passes": 94,
+    "oracle_regression_passes": 12170,
+    "raw_evidence_unchanged": true,
+    "absolute_raw_paths_followed": false
+  }
+}

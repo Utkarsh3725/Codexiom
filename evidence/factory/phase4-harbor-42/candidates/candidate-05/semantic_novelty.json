@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "symbol": "ListFormatter",
+  "family": "list-format",
+  "review": {
+    "overlap_level": "moderate",
+    "finding": "Existing HelpFormatter and wrap_text already provide indentation and ANSI-aware wrapping. Enumeration and list-specific layout are the added contract.",
+    "related_api_evidence": [
+      {
+        "id": "formatting.wrap_text",
+        "path": "src/click/formatting.py",
+        "line": 31,
+        "signature": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False",
+        "docstring": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` character (``\\x08``) to indicate that\nno rewrapping should happen in that block.\n\n:param text: the text that should be rewrapped.\n:param width: the maximum width for the text.\n:param initial_indent: the initial indent that should be placed on the\n                       first line as a string.\n:param subsequent_indent: the indent string that should be placed on\n                          each consecutive line.\n:param preserve_paragraphs: if this flag is set then the wrapping will\n                            intelligently handle paragraphs.\n\n.. versionchanged:: 8.4.0\n    Width is measured in visible characters. ANSI escape sequences in\n    ``text``, ``initial_indent``, or ``subsequent_indent`` no longer\n    count toward the width budget, so styled input wraps based on what\n    the user sees instead of raw byte length.",
+        "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b"
+      },
+      {
+        "id": "formatting.HelpFormatter",
+        "path": "src/click/formatting.py",
+        "line": 110,
+        "signature": "self, indent_increment: int=2, width: int | None=None, max_width: int | None=None",
+        "docstring": "This class helps with formatting text-based help pages.  It's\nusually just needed for very special internal cases, but it's also\nexposed so that developers can write their own fancy outputs.\n\nAt present, it always writes into memory.\n\n:param indent_increment: the additional increment for each level.\n:param width: the width for the text.  This defaults to the terminal\n              width clamped to a maximum of 78.",
+        "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b"
+      },
+      {
+        "id": "formatting.HelpFormatter.write_dl",
+        "path": "src/click/formatting.py",
+        "line": 229,
+        "signature": "self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2",
+        "docstring": "Writes a definition list into the buffer.  This is how options\nand commands are usually formatted.\n\n:param rows: a list of two item tuples for the terms and values.\n:param col_max: the maximum width of the first column.\n:param col_spacing: the number of spaces between the first and\n                    second column.",
+        "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b"
+      }
+    ],
+    "documentation_paths": [
+      "docs/api.md"
+    ],
+    "contract": [
+      "Add an opt-in HelpFormatter subclass with write_items. Consume string items once; preserve order and the current formatter indentation.",
+      "Use marker plus one space, or decimal index plus \". \" when numbered. Numbering starts at start and advances for every item. Continuation lines align after the visible prefix.",
+      "Wrap each item with existing Click wrap_text semantics and the formatter width. Preserve ANSI sequences and measure prefix width without ANSI codes. Empty items emit only the indented marker with a newline (no trailing separator space).",
+      "Before consuming items, require a nonempty string marker without CR or LF (ValueError), an integer start excluding bool (ValueError), and space for at least one content character after the first prefix (ValueError). Recheck width for subsequent numbered prefixes. Non-string items raise TypeError.",
+      "Append to the existing buffer and leave current_indent unchanged. Inherited HelpFormatter behavior remains available."
+    ]
+  },
+  "comparisons": [
+    {
+      "symbol": "ListFormatter",
+      "path": "src/click/formatting.py",
+      "signature": "",
+      "ast_sha256": "164089b016b81f5c4399429a33f6b288b0c92dd891bb9e66adcf5584dcd1bd6f",
+      "public_dependencies": [
+        "TypeError",
+        "ValueError",
+        "enumerate",
+        "isinstance",
+        "prefix_at",
+        "self.write",
+        "str",
+        "term_len",
+        "wrap_text"
+      ],
+      "nearest_apis": [
+        {
+          "id": "formatting.HelpFormatter.write_dl",
+          "path": "src/click/formatting.py",
+          "line": 229,
+          "signature": "self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2",
+          "docstring": "Writes a definition list into the buffer.  This is how options\nand commands are usually formatted.\n\n:param rows: a list of two item tuples for the terms and values.\n:param col_max: the maximum width of the first column.\n:param col_spacing: the number of spaces between the first and\n                    second column.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4203,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0631,
+            "calls": 0.25
+          },
+          "review_rank_score": 0.174
+        },
+        {
+          "id": "formatting.HelpFormatter.write_usage",
+          "path": "src/click/formatting.py",
+          "line": 158,
+          "signature": "self, prog: str, args: str='', prefix: str | None=None",
+          "docstring": "Writes a usage line into the buffer.\n\n:param prog: the program name.\n:param args: whitespace separated list of arguments.\n:param prefix: The prefix for the first line. Defaults to\n    ``\"Usage: \"``.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4237,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0594,
+            "calls": 0.2308
+          },
+          "review_rank_score": 0.1699
+        },
+        {
+          "id": "formatting.wrap_text",
+          "path": "src/click/formatting.py",
+          "line": 31,
+          "signature": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False",
+          "docstring": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` character (``\\x08``) to indicate that\nno rewrapping should happen in that block.\n\n:param text: the text that should be rewrapped.\n:param width: the maximum width for the text.\n:param initial_indent: the initial indent that should be placed on the\n                       first line as a string.\n:param subsequent_indent: the indent string that should be placed on\n                          each consecutive line.\n:param preserve_paragraphs: if this flag is set then the wrapping will\n                            intelligently handle paragraphs.\n\n.. versionchanged:: 8.4.0\n    Width is measured in visible characters. ANSI escape sequences in\n    ``text``, ``initial_indent``, or ``subsequent_indent`` no longer\n    count toward the width budget, so styled input wraps based on what\n    the user sees instead of raw byte length.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4468,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.1056,
+            "calls": 0.0417
+          },
+          "review_rank_score": 0.1517
+        },
+        {
+          "id": "termui.prompt",
+          "path": "src/click/termui.py",
+          "line": 168,
+          "signature": "text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True",
+          "docstring": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the text to show for the prompt.\n:param default: the default value to use if no input happens.  If this\n                is not given it will prompt until it's aborted.\n:param hide_input: if this is set to true then the input value will\n                   be hidden.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value. Can be set to a string instead of ``True`` to customize\n    the message.\n:param type: the type to use to check the value against.\n:param value_proc: if this parameter is provided it's a function that\n                   is invoked instead of the type conversion to\n                   convert a value.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n                     If this value is a string, it shows that string\n                     in parentheses instead of the actual value.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n:param show_choices: Show or hide choices if the passed type is a Choice.\n                     For example if type is a Choice of either day or week,\n                     show_choices is true and text is \"Group by\" then the\n                     prompt will be \"Group by (day, week): \".\n\n.. versionchanged:: 8.5.0\n    Generically typed: the return type is narrowed by ``type``,\n    ``value_proc``, or ``default`` instead of being ``Any``. Runtime\n    behavior is unchanged.\n\n.. versionchanged:: 8.3.3\n    ``show_default`` can be a string to show a custom value instead\n    of the actual default, matching the help text behavior.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionadded:: 8.0\n    ``confirmation_prompt`` can be a custom string.\n\n.. versionadded:: 7.0\n    Added the ``show_choices`` parameter.\n\n.. versionadded:: 6.0\n    Added unicode support for cmd.exe on Windows.\n\n.. versionadded:: 4.0\n    Added the `err` parameter.",
+          "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca",
+          "scores": {
+            "ast_shape": 0.4745,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0588,
+            "calls": 0.0
+          },
+          "review_rank_score": 0.1363
+        },
+        {
+          "id": "utils.echo",
+          "path": "src/click/utils.py",
+          "line": 240,
+          "signature": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None",
+          "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed.",
+          "sha256": "4720e22c292047ff1a747546b1ba80e96d1d8e8158e2e21ff01cdddb6498db17",
+          "scores": {
+            "ast_shape": 0.368,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0449,
+            "calls": 0.1053
+          },
+          "review_rank_score": 0.1265
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/support-multiple-versions.md",
+          "line": 24,
+          "heading": "### `ParamType` methods require `ctx`",
+          "sha256": "25df76413aced1b34ec6592888553ab0143ba03a2a2388ef154ac28e1ef8b8fe",
+          "lexical_contract_similarity": 0.0816,
+          "excerpt": "### `ParamType` methods require `ctx`\n\nIn 8.2, several methods of `ParamType` now have a `ctx: click.Context`\nargument. Because this changes the signature of the methods from 8.1, it's not\nobvious how to support both when subclassing or calling.\n\nThis example uses `ParamType.get_metavar`, and the same technique should be\napplicable to other methods such as `get_missing_message`.\n\nUpdate your methods overrides to take the new `ctx` argument. Use the\nfollowing decorator to wrap each method. In 8.1, it will get the context where\npossible and pass it using the 8.2 signature.\n\n```python\nimport functools\nimport typing as t\nimport click\n\nF = t.TypeVar(\"F\", bound=t.Callable[..., t.Any])\n\ndef add_ctx_arg(f: F) -> F:\n    @functools.wraps(f)\n    def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:\n        if \"ctx\" not in kwargs:\n            kwargs[\"ctx\"] = click.get_current_context(silent=True)\n\n        return f(*args, **kwargs)\n\n    return wrapper  # type: ignore[return-value]\n```\n\nHere's an example ``ParamType`` subclass which uses this:\n\n```python\nclass CommaDelimitedString(click.ParamType[str]):\n    @add_ctx_arg\n    def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:\n        return \"TEXT,TEXT,...\"\n```\n"
+        },
+        {
+          "path": "docs/documentation.md",
+          "line": 236,
+          "heading": "## Escaping Click's Wrapping",
+          "sha256": "0a399f17f21a5d5e22ca0ace1751fa60bb8b8c7c680f453f481d3c6c8deb51a4",
+          "lexical_contract_similarity": 0.0714,
+          "excerpt": "## Escaping Click's Wrapping\n\nSometimes Click's wrapping can be a problem, such as when showing code examples where new lines are significant. This behavior can be escaped on a per-paragraph basis by adding a line with only `\\b` . The `\\b` is removed from the rendered help text.\n\nExample:\n\n```{eval-rst}\n.. click:example::\n\n    import click\n\n    @click.command()\n    def cli():\n        \"\"\"First paragraph.\n\n        \\b\n        This is\n        a paragraph\n        without rewrapping.\n\n        And this is a paragraph\n        that will be rewrapped again.\n        \"\"\"\n\n.. click:run::\n    invoke(cli, args=['--help'])\n```\n\nTo change the rendering maximum width, pass `max_content_width` when calling the command.\n\n```bash\ncli(max_content_width=120)\n```\n\n"
+        },
+        {
+          "path": "docs/shell-completion.md",
+          "line": 191,
+          "heading": "## Adding Support for a Shell",
+          "sha256": "6c66b688f7aa71538e1e88352004d3271410f11ba18df82e62a8b2cc43ef542b",
+          "lexical_contract_similarity": 0.0648,
+          "excerpt": "## Adding Support for a Shell\n\nSupport can be added for shells that do not come built in. Be sure to check PyPI to see if there's already a package\nthat adds support for your shell. This topic is very technical, you'll want to look at Click's source to study the\nbuilt-in implementations.\n\nShell support is provided by subclasses of {class}`ShellComplete` registered with {func}`add_completion_class`. When\nClick is invoked in completion mode, it calls {meth}`~ShellComplete.source` to output the completion script, or\n{meth}`~ShellComplete.complete` to output completions. The base class provides default implementations that require\nimplementing some smaller parts.\n\nFirst, you'll need to figure out how your shell's completion system works and write a script to integrate it with Click.\nIt must invoke your program with the environment variable `_{FOO_BAR}_COMPLETE` set to `{shell}_complete` and pass the\ncomplete args and incomplete value. How it passes those values, and the format of the completion response from Click is\nup to you.\n\nIn your subclass, set {attr}`ShellComplete.source_template` to the completion script. The default implementation will\nperform `%` formatting with the following variables:\n\n- `complete_func` - A safe name for the completion function defined in the script.\n- `complete_var` - The environment variable name for passing the `{shell}_complete` instruction.\n- `foo_bar` - The name of the executable being completed.\n\nThe example code is for a made up shell \"My Shell\" or \"mysh\" for short.\n\n```python\nfrom click.shell_completion import add_completion_class\nfrom clic"
+        }
+      ]
+    },
+    {
+      "symbol": "ListFormatter.write_items",
+      "path": "src/click/formatting.py",
+      "signature": "self, items, *, marker='*', numbered=False, start=1",
+      "ast_sha256": "21991ab3563651837b7678f88879ead17fe8456f224d8c6221bd773cd8beef7a",
+      "public_dependencies": [
+        "TypeError",
+        "ValueError",
+        "enumerate",
+        "isinstance",
+        "prefix_at",
+        "self.write",
+        "str",
+        "term_len",
+        "wrap_text"
+      ],
+      "nearest_apis": [
+        {
+          "id": "formatting.HelpFormatter.write_dl",
+          "path": "src/click/formatting.py",
+          "line": 229,
+          "signature": "self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2",
+          "docstring": "Writes a definition list into the buffer.  This is how options\nand commands are usually formatted.\n\n:param rows: a list of two item tuples for the terms and values.\n:param col_max: the maximum width of the first column.\n:param col_spacing: the number of spaces between the first and\n                    second column.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4161,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0667,
+            "calls": 0.25
+          },
+          "review_rank_score": 0.174
+        },
+        {
+          "id": "formatting.HelpFormatter.write_usage",
+          "path": "src/click/formatting.py",
+          "line": 158,
+          "signature": "self, prog: str, args: str='', prefix: str | None=None",
+          "docstring": "Writes a usage line into the buffer.\n\n:param prog: the program name.\n:param args: whitespace separated list of arguments.\n:param prefix: The prefix for the first line. Defaults to\n    ``\"Usage: \"``.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4188,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0632,
+            "calls": 0.2308
+          },
+          "review_rank_score": 0.1698
+        },
+        {
+          "id": "formatting.wrap_text",
+          "path": "src/click/formatting.py",
+          "line": 31,
+          "signature": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False",
+          "docstring": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` character (``\\x08``) to indicate that\nno rewrapping should happen in that block.\n\n:param text: the text that should be rewrapped.\n:param width: the maximum width for the text.\n:param initial_indent: the initial indent that should be placed on the\n                       first line as a string.\n:param subsequent_indent: the indent string that should be placed on\n                          each consecutive line.\n:param preserve_paragraphs: if this flag is set then the wrapping will\n                            intelligently handle paragraphs.\n\n.. versionchanged:: 8.4.0\n    Width is measured in visible characters. ANSI escape sequences in\n    ``text``, ``initial_indent``, or ``subsequent_indent`` no longer\n    count toward the width budget, so styled input wraps based on what\n    the user sees instead of raw byte length.",
+          "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b",
+          "scores": {
+            "ast_shape": 0.4429,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.1103,
+            "calls": 0.0417
+          },
+          "review_rank_score": 0.1522
+        },
+        {
+          "id": "termui.prompt",
+          "path": "src/click/termui.py",
+          "line": 168,
+          "signature": "text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True",
+          "docstring": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the text to show for the prompt.\n:param default: the default value to use if no input happens.  If this\n                is not given it will prompt until it's aborted.\n:param hide_input: if this is set to true then the input value will\n                   be hidden.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value. Can be set to a string instead of ``True`` to customize\n    the message.\n:param type: the type to use to check the value against.\n:param value_proc: if this parameter is provided it's a function that\n                   is invoked instead of the type conversion to\n                   convert a value.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n                     If this value is a string, it shows that string\n                     in parentheses instead of the actual value.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n:param show_choices: Show or hide choices if the passed type is a Choice.\n                     For example if type is a Choice of either day or week,\n                     show_choices is true and text is \"Group by\" then the\n                     prompt will be \"Group by (day, week): \".\n\n.. versionchanged:: 8.5.0\n    Generically typed: the return type is narrowed by ``type``,\n    ``value_proc``, or ``default`` instead of being ``Any``. Runtime\n    behavior is unchanged.\n\n.. versionchanged:: 8.3.3\n    ``show_default`` can be a string to show a custom value instead\n    of the actual default, matching the help text behavior.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionadded:: 8.0\n    ``confirmation_prompt`` can be a custom string.\n\n.. versionadded:: 7.0\n    Added the ``show_choices`` parameter.\n\n.. versionadded:: 6.0\n    Added unicode support for cmd.exe on Windows.\n\n.. versionadded:: 4.0\n    Added the `err` parameter.",
+          "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca",
+          "scores": {
+            "ast_shape": 0.4706,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.061,
+            "calls": 0.0
+          },
+          "review_rank_score": 0.136
+        },
+        {
+          "id": "utils.echo",
+          "path": "src/click/utils.py",
+          "line": 240,
+          "signature": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None",
+          "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed.",
+          "sha256": "4720e22c292047ff1a747546b1ba80e96d1d8e8158e2e21ff01cdddb6498db17",
+          "scores": {
+            "ast_shape": 0.3629,
+            "parameter_names": 0.0,
+            "docstring_contract": 0.0467,
+            "calls": 0.1053
+          },
+          "review_rank_score": 0.1258
+        }
+      ],
+      "nearest_documentation": [
+        {
+          "path": "docs/support-multiple-versions.md",
+          "line": 24,
+          "heading": "### `ParamType` methods require `ctx`",
+          "sha256": "25df76413aced1b34ec6592888553ab0143ba03a2a2388ef154ac28e1ef8b8fe",
+          "lexical_contract_similarity": 0.0775,
+          "excerpt": "### `ParamType` methods require `ctx`\n\nIn 8.2, several methods of `ParamType` now have a `ctx: click.Context`\nargument. Because this changes the signature of the methods from 8.1, it's not\nobvious how to support both when subclassing or calling.\n\nThis example uses `ParamType.get_metavar`, and the same technique should be\napplicable to other methods such as `get_missing_message`.\n\nUpdate your methods overrides to take the new `ctx` argument. Use the\nfollowing decorator to wrap each method. In 8.1, it will get the context where\npossible and pass it using the 8.2 signature.\n\n```python\nimport functools\nimport typing as t\nimport click\n\nF = t.TypeVar(\"F\", bound=t.Callable[..., t.Any])\n\ndef add_ctx_arg(f: F) -> F:\n    @functools.wraps(f)\n    def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:\n        if \"ctx\" not in kwargs:\n            kwargs[\"ctx\"] = click.get_current_context(silent=True)\n\n        return f(*args, **kwargs)\n\n    return wrapper  # type: ignore[return-value]\n```\n\nHere's an example ``ParamType`` subclass which uses this:\n\n```python\nclass CommaDelimitedString(click.ParamType[str]):\n    @add_ctx_arg\n    def get_metavar(self, param: click.Parameter, ctx: click.Context | None) -> str:\n        return \"TEXT,TEXT,...\"\n```\n"
+        },
+        {
+          "path": "docs/documentation.md",
+          "line": 236,
+          "heading": "## Escaping Click's Wrapping",
+          "sha256": "0a399f17f21a5d5e22ca0ace1751fa60bb8b8c7c680f453f481d3c6c8deb51a4",
+          "lexical_contract_similarity": 0.075,
+          "excerpt": "## Escaping Click's Wrapping\n\nSometimes Click's wrapping can be a problem, such as when showing code examples where new lines are significant. This behavior can be escaped on a per-paragraph basis by adding a line with only `\\b` . The `\\b` is removed from the rendered help text.\n\nExample:\n\n```{eval-rst}\n.. click:example::\n\n    import click\n\n    @click.command()\n    def cli():\n        \"\"\"First paragraph.\n\n        \\b\n        This is\n        a paragraph\n        without rewrapping.\n\n        And this is a paragraph\n        that will be rewrapped again.\n        \"\"\"\n\n.. click:run::\n    invoke(cli, args=['--help'])\n```\n\nTo change the rendering maximum width, pass `max_content_width` when calling the command.\n\n```bash\ncli(max_content_width=120)\n```\n\n"
+        },
+        {
+          "path": "docs/faqs.md",
+          "line": 84,
+          "heading": "### `UnicodeEncodeError` on Windows",
+          "sha256": "0604571de9450b14a67ccadddde0e3bc5319b7aafa9b54164f62bd687a2d7ec5",
+          "lexical_contract_similarity": 0.0661,
+          "excerpt": "### `UnicodeEncodeError` on Windows\n\nA Click CLI that uses Unicode characters in its help text or `echo` output can raise `UnicodeEncodeError`:\n\n```pytb\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2023' in position 62: character maps to <undefined>\n```\n\nThis is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is redirected, it cannot use that API, so Python falls back to encoding the stream with the system's code page (often `cp1252`) and `errors=\"strict\"`. That codec cannot represent every Unicode character, so the write fails.\n\n"
+        }
+      ]
+    }
+  ],
+  "corpus": {
+    "definitions": 495,
+    "documentation_sections": 280
+  },
+  "method": "Weighted review ranking: 25% AST node-kind multiset, 25% parameter-name Jaccard, 30% contract/docstring token Jaccard, 20% call-name Jaccard. Documentation uses token Jaccard. Curated behavioral findings are separate from numeric rankings.",
+  "limitations": [
+    "Heuristics do not prove semantic novelty or equivalence.",
+    "AST shape ignores data flow; lexical scores can miss synonyms and rank unrelated APIs.",
+    "Documentation recipes are parsed best-effort without execution.",
+    "Pinned repository only; third-party extensions and live upstream are outside this assessment."
+  ]
+}
